@@ -1,0 +1,113 @@
+/**
+ * config.js —— 运行期配置加载
+ *
+ * ⚠️ v2 新增：此前 `configs/bridge.example.json` 只是"看起来像配置"的文档，
+ *    运行代码里没有任何一处读它 —— 于是文档写的代价权重、实验时长、安全阈值
+ *    与实际执行的硬编码值存在脱节，评委按文档复算会得到不同的数。
+ *    v2 让配置真正生效，并把"配置里的限幅表"与"代码里的限幅表"做一致性校验，
+ *    避免出现第二个事实源。
+ *
+ * 加载优先级（后者覆盖前者）：
+ *   内置默认值  →  configs/bridge.example.json  →  configs/bridge.local.json
+ *
+ * 以 `_` 开头的键是注释，会被忽略。
+ */
+
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { paths } from './store.js';
+import { PARAM_LIMITS } from './protocol.js';
+
+export const DEFAULT_CONFIG = {
+  serial: { port: 'COM5', baud: 115200 },
+  trial: { durationMs: 3000, gapMs: 3000 },
+  safety: { heartbeatMs: 100, watchdogMs: 500, settleMs: 250 },
+  metrics: { settleBand: 0.02, tolFloor: 0.1, ssWindow: 0.3, headWindow: 0.05, fallLimitDeg: 50 },
+  cost: { wOvershoot: 0.4, wSettling: 0.3, wSsErr: 0.2, wEnergy: 0.1 },
+  agents: { maxRounds: 25, stopAfterNoImprovement: 3, repeatPerParamSet: 2 },
+};
+
+/** 深合并：只合并普通对象，数组与标量直接覆盖；忽略 `_` 开头的注释键 */
+function merge(base, patch) {
+  if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return base;
+  const out = { ...base };
+  for (const [k, v] of Object.entries(patch)) {
+    if (k.startsWith('_')) continue;
+    out[k] = (v && typeof v === 'object' && !Array.isArray(v)) ? merge(base[k] ?? {}, v) : v;
+  }
+  return out;
+}
+
+function readJson(file) {
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'));
+  } catch (e) {
+    throw new Error(`配置文件解析失败 ${file}: ${e.message}`);
+  }
+}
+
+/** 校验配置里的参数限幅表与代码里的 PARAM_LIMITS 完全一致 */
+function checkParamLimits(cfg) {
+  const table = cfg.safety?.paramLimits;
+  if (!table) return [];
+  const problems = [];
+  for (const [name, range] of Object.entries(table)) {
+    const code = PARAM_LIMITS[name];
+    if (!code) { problems.push(`配置里的参数「${name}」在代码中不存在`); continue; }
+    if (code[0] !== range[0] || code[1] !== range[1]) {
+      problems.push(`参数「${name}」限幅不一致：配置 [${range}] vs 代码 [${code}]`);
+    }
+  }
+  for (const name of Object.keys(PARAM_LIMITS)) {
+    if (!(name in table)) problems.push(`代码里有参数「${name}」但配置里没列`);
+  }
+  if (problems.length) {
+    throw new Error(
+      '配置与代码的参数限幅表不一致（两侧必须逐值相同，否则会出现"以为下发成功、其实被截断"的静默错误）：\n  - ' +
+      problems.join('\n  - ')
+    );
+  }
+  return [];
+}
+
+let cached = null;
+
+/** @returns {{config: object, source: string}} */
+export function loadConfig() {
+  if (cached) return cached;
+
+  const example = resolve(paths.root, 'configs/bridge.example.json');
+  const local = resolve(paths.root, 'configs/bridge.local.json');
+
+  let cfg = DEFAULT_CONFIG;
+  const used = [];
+
+  const fromExample = readJson(example);
+  if (fromExample) { cfg = merge(cfg, fromExample); used.push('bridge.example.json'); }
+
+  const fromLocal = readJson(local);
+  if (fromLocal) { cfg = merge(cfg, fromLocal); used.push('bridge.local.json'); }
+
+  // Windows/WSL 启动脚本可临时指定串口，命令行 --port 仍拥有更高优先级。
+  if (process.env.PID_PORT) {
+    cfg = merge(cfg, { serial: { port: process.env.PID_PORT } });
+    used.push('PID_PORT');
+  }
+
+  checkParamLimits(cfg);
+
+  const source = used.map((name) => name === 'PID_PORT' ? '环境变量 PID_PORT' : `configs/${name}`).join(' + ');
+  cached = { config: cfg, source: source || '内置默认值' };
+  return cached;
+}
+
+/** 代价函数的权重（供 metrics.js 使用） */
+export function costWeights(cfg = loadConfig().config) {
+  return {
+    overshoot: cfg.cost.wOvershoot,
+    settling: cfg.cost.wSettling,
+    ssErr: cfg.cost.wSsErr,
+    energy: cfg.cost.wEnergy,
+  };
+}

@@ -1,0 +1,71 @@
+{
+  "_说明": "PID-Bridge 运行期配置。v2 起这份文件**真正被运行代码读取**（bridge/lib/config.js）。",
+  "_覆盖规则": "内置默认值 → 本文件 → configs/bridge.local.json（后者覆盖前者，.local.json 已被 .gitignore 排除）",
+  "_注释约定": "以 _ 开头的键一律视为注释，加载时忽略",
+  "_一致性校验": "safety.paramLimits 必须与 bridge/lib/protocol.js 的 PARAM_LIMITS 逐值一致，否则启动即报错——防止出现第二个事实源",
+
+  "serial": {
+    "port": "COM5",
+    "baud": 115200,
+    "_接线": "PC → CH340 → 平衡车左侧串口（USART2 / PA2-TX、PA3-RX）",
+    "_注意": "波特率必须与固件 BlueSerial 一致（改造后为 115200）",
+    "_覆盖": "可用环境变量 PID_PORT 或命令行 --port 临时覆盖"
+  },
+
+  "trial": {
+    "durationMs": 3000,
+    "gapMs": 3000,
+    "_durationMs": "单次采集时长；从 [cmd,Start,1] 之后开始计时（v2 修正：v1 从写参数时就算，白扣 1.2s）",
+    "_gapMs": "两次实验之间的间隔，让机械稳定、电池电压回弹",
+    "_上限": "建议 ≤4000ms。更长的实验受电池电压下降影响，会污染对照结果"
+  },
+
+  "safety": {
+    "heartbeatMs": 100,
+    "watchdogMs": 500,
+    "settleMs": 250,
+    "paramLimits": {
+      "AngleKp": [0, 20],
+      "AngleKi": [0, 5],
+      "AngleKd": [0, 20],
+      "SpeedKp": [0, 20],
+      "SpeedKi": [0, 5],
+      "SpeedKd": [0, 20],
+      "TurnKp": [0, 20],
+      "TurnKi": [0, 10],
+      "TurnKd": [0, 20],
+      "Offset": [0, 30]
+    },
+    "_heartbeatMs": "上位机发心跳的周期",
+    "_watchdogMs": "与固件看门狗阈值一致：设备侧 >500ms 未收到心跳则 RunFlag=0",
+    "_settleMs": "停机/启动后的稳定等待。用于：停机→写参数、写参数→启动、采集结束→停机",
+    "_paramLimits": "必须与 firmware/PATCHES.md 的 PCLAMP 取值逐值一致"
+  },
+
+  "metrics": {
+    "settleBand": 0.02,
+    "tolFloor": 0.1,
+    "ssWindow": 0.3,
+    "headWindow": 0.05,
+    "fallLimitDeg": 50,
+    "_settleBand": "调节时间判据：±2% 阶跃幅值",
+    "_tolFloor": "容差地板（度）。⚠️ 该值是按仿真噪声标定的，首次真车采集后必须复校，否则可能出现'永远不收敛'或'过于宽松'",
+    "_fallLimitDeg": "摔倒判据，与固件 |Angle|>50° 一致"
+  },
+
+  "cost": {
+    "wOvershoot": 0.4,
+    "wSettling": 0.3,
+    "wSsErr": 0.2,
+    "wEnergy": 0.1,
+    "_说明": "代价函数 J 的权重。改动等价于改变'什么叫好参数'，必须同步更新 .agh/skills/pid-tuning/SKILL.md 并在报告中说明，且全程保持一致",
+    "_归一化": "各项归一化常数写在 bridge/lib/metrics.js 的 COST_NORM 里（超调 0.5 / 调节时间 2000ms / 能量 20000），每次 trial 的返回结果都会带上 jWeights 与 jNorm 供复算"
+  },
+
+  "agents": {
+    "maxRounds": 25,
+    "stopAfterNoImprovement": 3,
+    "repeatPerParamSet": 2,
+    "_说明": "与 .agh/skills/pid-tuning/SKILL.md 的硬约束保持一致；本文件是数值的唯一来源，Skill 文档里引用它"
+  }
+}
