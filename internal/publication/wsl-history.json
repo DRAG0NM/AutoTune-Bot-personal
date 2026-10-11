@@ -1,0 +1,68 @@
+{
+  "verified": true,
+  "campaigns": [
+    {
+      "id": "agnes-20261010-a",
+      "version": "v2.3",
+      "reproduced": 13
+    },
+    {
+      "id": "agnes-stage-a-20261010",
+      "version": "stage-a",
+      "reproduced": 9
+    },
+    {
+      "id": "agnes-stage-b-20261010",
+      "version": "stage-b",
+      "reproduced": 7
+    },
+    {
+      "id": "agnes-stage-c-20261010",
+      "version": "stage-c",
+      "reproduced": 9
+    },
+    {
+      "id": "agnes-stage-d-baseline-20261010-agent",
+      "version": "stage-d",
+      "reproduced": 6
+    },
+    {
+      "id": "agnes-stage-d-conditional-integral-20261010-agent",
+      "version": "stage-d",
+      "reproduced": 6
+    },
+    {
+      "id": "agnes-stage-d-derivative-filter-20261010-agent",
+      "version": "stage-d",
+      "reproduced": 6
+    },
+    {
+      "id": "agnes-stage-d2-m2-baseline-20261010",
+      "version": "stage-d2",
+      "reproduced": 4
+    },
+    {
+      "id": "agnes-stage-d2-m2-conditional-integral-20261010",
+      "version": "stage-d2",
+      "reproduced": 4
+    },
+    {
+      "id": "agnes-stage-d2-t-baseline-20261010",
+      "version": "stage-d2",
+      "reproduced": 12
+    },
+    {
+      "id": "agnes-stage-d2-t-conditional-integral-20261010",
+      "version": "stage-d2",
+      "reproduced": 16
+    },
+    {
+      "id": "agnes-stage-d2-t-derivative-filter-20261010",
+      "version": "stage-d2",
+      "reproduced": 18
+    }
+  ],
+  "telemetryRunsReproduced": 110,
+  "gridPointsReproduced": 36,
+  "selftestCasesReproduced": 9
+}

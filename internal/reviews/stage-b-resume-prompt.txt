@@ -1,0 +1,5 @@
+恢复网页工具后，在现有Agnes会话6563b9ce-ac6a-4704-8638-0bc458212e43发消息：
+
+继续之前阶段B任务。上一轮在完成selftest与源码读取后以TRANSPORT错误结束；尚无trial记录。沿用原任务、campaign agnes-stage-b-20261010和configs/campaigns/stage-b.json，源码未变。先确认selftest的allPass结果和runs中本campaign条数，若仍0按首轮无parent开始。由你逐轮自选3至4组搜索参数，读取完整metrics/diagnostics后决定下一组，再冻结候选、按plan顺序3固定验证，最后verify。遵守原预算、禁止硬件/安装/源码写入/git操作。报告工具失败与参数失败的区别，不把上一轮传输错误当仿真失败，不代填结果。
+
+随后取得官方会话导出、完整CSV复算和DS证据审核。不得跳过B证据门槛进入C。

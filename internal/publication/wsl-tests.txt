@@ -1,0 +1,84 @@
+
+> autotune-bot@0.1.0 test
+> node --test
+
+✔ between-sample fall survives CSV round trip and is never a feasible candidate (118.316204ms)
+✔ fixed seed is reproducible; a new seed changes the data (10.995184ms)
+✔ normal candidate stays converged after failure fix (1.680679ms)
+✔ CSV uses named ms column and preserves short excursions (0.885991ms)
+✔ CSV rejects invalid numbers, missing cells, and duplicate/decreasing times (10.754164ms)
+✔ metrics cannot report success for NaN, stale timestamps, or changing target (2.905247ms)
+✔ invalid trial options do not run or create evidence (758.669644ms)
+✔ campaign evidence records conditions, source identity and decisions (59.459447ms)
+✔ grid with only nonconverged candidates reports no optimum, Infinity stays explicit (48.929306ms)
+✔ protocol rejects malformed gains and empty/out-of-range telemetry fields (0.849842ms)
+✔ late single in-band sample is not convergence; energy uses actual intervals (0.361997ms)
+✔ replay cannot claim supplied gains and grid cannot silently drop malformed tokens (92.278723ms)
+✔ campaign export includes failures, recomputes CSV and rejects tampering (218.325111ms)
+✔ campaign verifier rejects controller identity that differs from the frozen plan (172.44348ms)
+✔ campaign rejects duplicate points, invalid parent and changed search conditions before writing (267.165096ms)
+✔ non-sim campaign cannot contaminate sim evidence and declared plan budgets are enforced (306.865992ms)
+✔ trial JSON and persisted index agree on decision eligibility (122.94865ms)
+✔ serial dry-run is not eligible and never creates a last-good state (97.471649ms)
+✔ rollback refuses an unverified default before loading any serial device (145.975834ms)
+✔ diagnostics keeps zero metrics zero and integrates irregular intervals (2.135772ms)
+✔ signed mean cannot hide tail oscillation and no recovery is invented (0.612633ms)
+✔ disturbance peak excludes large initial angle, unavailable events and integral are explicit (1.462175ms)
+✔ CSV-only diagnostic does not invent errInt or overwrite input/output (282.977495ms)
+✔ fake transport executes the host sequence but reports Stop/Start state as unknown (26.139975ms)
+▶ open, write, and drain failures are reported without claiming device state
+  ✔ open failure (1.846233ms)
+  ✔ write failure (5.216539ms)
+  ✔ drain failure (2.239239ms)
+✔ open, write, and drain failures are reported without claiming device state (10.834018ms)
+▶ serial operation timeouts bound open, write, drain, and close callbacks
+  ✔ open callback never arrives (5.310863ms)
+  ✔ write callback never arrives (11.430185ms)
+  ✔ drain callback never arrives (11.78513ms)
+  ✔ close callback never arrives (506.638772ms)
+✔ serial operation timeouts bound open, write, drain, and close callbacks (537.34915ms)
+✔ missing Stop acknowledgement refuses parameter writes and Start with unknown device state (6.641362ms)
+✔ set-parameter path refuses to write gains when Stop is unconfirmed (5.942587ms)
+✔ missing Start acknowledgement refuses sampling continuation and heartbeat (7.963419ms)
+✔ standalone Start without acknowledgement refuses sustained heartbeat and closes (8.476168ms)
+✔ invalid serial gains are rejected before any port is constructed (0.99028ms)
+✔ parameter preparation interruption refuses gains and removes signal listeners (0.861324ms)
+✔ Start preparation interruption refuses sustained heartbeat and cleans up (1.423201ms)
+▶ synchronous driver exceptions are bounded and reported
+  ✔ openThrows (0.53751ms)
+  ✔ writeThrows (2.273944ms)
+  ✔ drainThrows (1.280339ms)
+✔ synchronous driver exceptions are bounded and reported (5.010789ms)
+✔ ACK timeout while a write is hung is handled without an unhandled rejection (37.135136ms)
+▶ telemetry faults abort sampling and attempt final Stop
+  ✔ /首样本超时/ (2.902154ms)
+  ✔ /断流超时/ (1.127209ms)
+  ✔ /tick/ (1.179198ms)
+  ✔ /角度越限/ (2.632336ms)
+✔ telemetry faults abort sampling and attempt final Stop (9.142756ms)
+✔ cleanup close errors cannot be reported as successful set or Stop (0.819986ms)
+✔ missing slider acknowledgement prevents Start and closes the transport (6.509192ms)
+✔ interrupt during preparation prevents parameter writes and Start (1.057477ms)
+✔ telemetry completeness rejects truncation, large gaps, delayed start, and tick anomalies (0.598426ms)
+✔ unexpected close during sampling aborts the trial and keeps device state unknown (1.355151ms)
+✔ start session stop is idempotent and an emergency stop reports unknown state (1.98668ms)
+✔ start session heartbeat failure wakes the waiter and cleans up the host transport (6.792268ms)
+✔ baseline controller is byte-equivalent to the default simulation (15.328946ms)
+✔ conditional integral oracle covers exact boundary, trigger, and release (0.492545ms)
+✔ derivative filter uses the declared 20ms first-order recurrence (0.268459ms)
+✔ controller configuration rejects invalid variants (0.480452ms)
+✔ identity pressure exactly reproduces frozen B CSV bytes (20.408958ms)
+✔ dead zone and lag obey independent one-step plant oracle (2.089595ms)
+✔ measurement delay repeats initial angle then shifts true-state history (6.530792ms)
+✔ invalid pressure and non-sim use reject before creating evidence (465.910272ms)
+✔ t=0 is exact initial state and final state follows exactly N plant intervals (4.936255ms)
+✔ control and disturbance act on the following interval, terminal does not integrate (6.589375ms)
+✔ last-good state distinguishes defaults, legacy values, invalid data, and explicit verification (12.06721ms)
+ℹ tests 68
+ℹ suites 0
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2275.066131

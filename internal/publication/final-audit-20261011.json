@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-11",
+  "repositories": [
+    {
+      "name": "autotune-public",
+      "files": 304,
+      "bytes": 7479544,
+      "textFilesScanned": 289,
+      "zipTextMembersScanned": 0,
+      "secretFindings": [],
+      "brokenMarkdownLinks": [],
+      "ignoredFiles": [],
+      "diffCheckExit": 2,
+      "diffCheckLines": 12,
+      "currentDiffCheckExit": 0,
+      "largestFiles": [
+        {
+          "path": "evidence/01_agh/agnes-stage-d-20261010.jsonl",
+          "bytes": 771620,
+          "sha256": "95104e610de1cd2710ca2d745ae078d0134801d5b294bf766f111c69cc967089"
+        },
+        {
+          "path": "evidence/05_validation/stage-d2-method-exploration.json",
+          "bytes": 661797,
+          "sha256": "b10fff1e74ee0d7166fd67a0b7228f5c567a6087cac75e73efce0b195432ffed"
+        },
+        {
+          "path": "evidence/01_agh/d2-t-derivative-filter.jsonl",
+          "bytes": 600142,
+          "sha256": "1690151c50f86f0c9dd754916f14e2bc205bde90fdf4a7616c8cf77df4928d3b"
+        },
+        {
+          "path": "evidence/01_agh/d2-t-conditional-integral.jsonl",
+          "bytes": 519502,
+          "sha256": "85f84317382d90e7baf217e8dcff68b9229c3fad63d91f272fe9ffb3caf98307"
+        },
+        {
+          "path": "evidence/01_agh/d2-t-baseline.jsonl",
+          "bytes": 421973,
+          "sha256": "a4ce5dcebe92c475662fa4a9911eb39ed9af8fc199645a128e43082cc6643407"
+        }
+      ]
+    },
+    {
+      "name": "autotune-personal",
+      "files": 574,
+      "bytes": 19677844,
+      "textFilesScanned": 552,
+      "zipTextMembersScanned": 158,
+      "secretFindings": [],
+      "brokenMarkdownLinks": [],
+      "ignoredFiles": [],
+      "diffCheckExit": 2,
+      "diffCheckLines": 1461,
+      "currentDiffCheckExit": 0,
+      "largestFiles": [
+        {
+          "path": "internal/reviews/stage-d-session.jsonl",
+          "bytes": 824120,
+          "sha256": "5932133d62887179ed1979fb9b19bd4937cd7bc4872199f81ef45b5c11650c1c"
+        },
+        {
+          "path": "project/evidence/01_agh/agnes-stage-d-20261010.jsonl",
+          "bytes": 774076,
+          "sha256": "67f93daa1b58be371c6ca8a8a2b53146a752827cd3d8a5e7bd67171976ac158e"
+        },
+        {
+          "path": "internal/reviews/recovered-sessions/agnes-stage-d-20261010.jsonl",
+          "bytes": 771620,
+          "sha256": "95104e610de1cd2710ca2d745ae078d0134801d5b294bf766f111c69cc967089"
+        },
+        {
+          "path": "internal/reviews/d2-method-exploration.json",
+          "bytes": 661797,
+          "sha256": "b10fff1e74ee0d7166fd67a0b7228f5c567a6087cac75e73efce0b195432ffed"
+        },
+        {
+          "path": "project/evidence/05_validation/stage-d2-method-exploration.json",
+          "bytes": 661797,
+          "sha256": "b10fff1e74ee0d7166fd67a0b7228f5c567a6087cac75e73efce0b195432ffed"
+        }
+      ]
+    }
+  ]
+}

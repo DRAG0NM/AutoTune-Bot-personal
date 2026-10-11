@@ -1,0 +1,30 @@
+{
+  "sourceHash": "63935653e1912c24b49de1ac0dedbda8d027099ade1833b7b2a795e2ca77e0f7",
+  "files": [
+    "bridge/cli.js",
+    "bridge/backends/sim.js",
+    "bridge/backends/replay.js",
+    "bridge/backends/serial.js",
+    "bridge/lib/metrics.js",
+    "bridge/lib/protocol.js",
+    "bridge/lib/config.js",
+    "bridge/lib/store.js",
+    "configs/bridge.example.json",
+    "bridge/lib/diagnostics.js",
+    "bridge/lib/sim-options.js",
+    "bridge/lib/sim-controller.js"
+  ],
+  "additionalEvidenceFiles": [
+    "tools/verify-campaign.js",
+    "test/bridge.test.js",
+    "test/sim-controller.test.js",
+    "configs/campaigns/stage-d-baseline.json",
+    "configs/campaigns/stage-d-conditional-integral.json",
+    "configs/campaigns/stage-d-derivative-filter.json",
+    "configs/sim/controller-baseline.json",
+    "configs/sim/controller-conditional-integral.json",
+    "configs/sim/controller-derivative-filter.json",
+    "docs/offline-stage-d-20261010.md"
+  ],
+  "createdAt": "2026-10-10T11:38:25Z"
+}

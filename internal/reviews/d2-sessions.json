@@ -1,0 +1,45 @@
+{
+  "d2-t-baseline": {
+    "session": "2d4ffbd8-40b5-4f54-a62a-ce79286e8de9",
+    "campaigns": [
+      "agnes-stage-d2-t-baseline-20261010"
+    ]
+  },
+  "d2-t-conditional-integral": {
+    "session": "f420d259-ae1b-4c42-a6d6-80ee4928ff8f",
+    "campaigns": [
+      "agnes-stage-d2-t-conditional-integral-20261010"
+    ]
+  },
+  "d2-t-derivative-filter": {
+    "session": "22e5673f-a88a-46c6-b566-841ad00eade0",
+    "campaigns": [
+      "agnes-stage-d2-t-derivative-filter-20261010"
+    ]
+  },
+  "d2-m-baseline": {
+    "session": "26ee1856-c5f5-4143-9a56-a57ef9a64cfb",
+    "campaigns": [
+      "agnes-stage-d2-m-baseline-20261010"
+    ],
+    "planPassed": false
+  },
+  "d2-m2-baseline": {
+    "session": "e9d0a81b-49f9-4e67-a003-8596436c3c61",
+    "campaigns": [
+      "agnes-stage-d2-m2-baseline-20261010"
+    ],
+    "verifier": {
+      "verified": true,
+      "planComplete": true,
+      "validationPassed": false,
+      "total": 4
+    }
+  },
+  "d2-m2-conditional-integral": {
+    "session": "abf179cb-d27c-4e08-996b-cff1f227ef7b",
+    "campaigns": [
+      "agnes-stage-d2-m2-conditional-integral-20261010"
+    ]
+  }
+}

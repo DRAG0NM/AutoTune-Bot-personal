@@ -1,0 +1,13 @@
+name: Validate simulation
+on: [push, pull_request]
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.16.0'
+      - run: npm test
+      - run: node bridge/cli.js selftest --json
+      - run: node tools/scan.js --ki 0 --json

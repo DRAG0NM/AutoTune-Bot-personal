@@ -1,0 +1,6 @@
+* text=auto
+*.zip binary
+*.png binary
+archive/source-snapshots/** -text
+archive/versions/** -text
+project/** -text

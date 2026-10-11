@@ -1,0 +1,77 @@
+{
+  "allPass": true,
+  "cases": [
+    {
+      "key": "normal-tuned",
+      "ok": true,
+      "fail": false,
+      "converged": true,
+      "j": 0.1491
+    },
+    {
+      "key": "normal-conservative",
+      "ok": true,
+      "fail": false,
+      "converged": true,
+      "j": 0.2032
+    },
+    {
+      "key": "boundary-high-kd",
+      "ok": true,
+      "fail": false,
+      "converged": true,
+      "j": 0.34
+    },
+    {
+      "key": "boundary-zero-ki",
+      "ok": true,
+      "fail": false,
+      "converged": false,
+      "j": 0.4223
+    },
+    {
+      "key": "fail-no-control",
+      "ok": false,
+      "fail": true,
+      "converged": false,
+      "j": "Infinity"
+    },
+    {
+      "key": "fail-between-samples",
+      "ok": false,
+      "fail": true,
+      "converged": false,
+      "j": "Infinity"
+    },
+    {
+      "key": "fail-underdamped",
+      "ok": true,
+      "fail": false,
+      "converged": false,
+      "j": 0.6185
+    },
+    {
+      "key": "fail-windup",
+      "ok": true,
+      "fail": false,
+      "converged": false,
+      "j": 0.7241
+    },
+    {
+      "key": "replay-sample",
+      "ok": true,
+      "fail": false,
+      "converged": false,
+      "j": 0.7241
+    }
+  ],
+  "protocol": {
+    "cmd:Stop": true,
+    "cmd:Start": true,
+    "cmd:Zero": true,
+    "slider:clamp": true,
+    "telemetry:parse": true,
+    "device-tick:wrap": true
+  },
+  "notes": "Produced by bridge CLI on Windows; independent regression also passed on WSL."
+}

@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# 运行时产物（runs/state 为提交证据，需按需保留；这里默认不忽略 runs 的 CSV）
+state/*.json
+
+# 密钥与凭据 —— 绝不允许进仓库
+.env
+*.key
+*secret*
+configs/*.local.json
+
+# AGH 会话与 home（可能含对话内容与路径）
+AGH_HOME/
+.agh/*.local.*
+*.session.jsonl
+
+# 编辑器/系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# 固件工程编译产物
+firmware/**/Objects/
+firmware/**/Listings/
+firmware/**/*.hex
+firmware/**/*.axf
+firmware/**/*.uvguix.*

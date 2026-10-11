@@ -1,0 +1,2391 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>a3ab4faf-c945-4ea7-abfa-cd31f7e8c9ee</title><style>:root{color-scheme:light dark}body{font:14px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1c211e;background:#fff}.meta,.minor{color:#69707a;font-size:12px}.meta{border-bottom:1px solid #d6dbd5;margin-bottom:1rem;padding-bottom:.5rem}.node{margin:.7rem 0}.user{background:#f3f5f4;border-radius:6px;padding:.6rem}.assistant{padding:.6rem}.tool{border:1px solid #d6dbd5;border-radius:6px;padding:.4rem .6rem;color:#4d555f}.approval{border-left:3px solid #0e6b54;padding:.4rem .6rem}.content{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.label{font-weight:600}.attachment{display:block}.compaction{text-align:center}@media(prefers-color-scheme:dark){body{color:#e7ece8;background:#151816}.user{background:#242925}.tool{border-color:#454c47;color:#c5ccc7}.meta,.minor{color:#abb3ad}}</style></head><body><header class="meta">a3ab4faf-c945-4ea7-abfa-cd31f7e8c9ee · 2026-10-10T01:48:34.412Z · redacted · 63 items</header><main><section class="node user"><div class="label">User · local</div><div class="content">阶段A真实自主仿真，工作区 <local-projects>/hacksong/autotune，campaign=agnes-stage-a-20261010。先读 .agh/skills/pid-tuning/SKILL.md、docs/offline-stage-a-20261010.md、configs/campaigns/stage-a.json、configs/bridge.example.json，确认Node版本，再selftest --json，仅allPass=true继续。DS启动前已STAGE_A_SIM_PASS。只允许读项目、selftest、trial --backend sim、diagnose、verify；禁止serial/ports/set/start/stop/rollback、scan/穷举、改文件/配置/state、安装、凭据、git操作。
+你自主规划每轮参数，逐轮读完整metrics与diagnostics再决定下一组，不能预写全部点。每轮trial必须--plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose search --reason &quot;依据&quot;，显式三gains与--dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --json；首轮无parent，随后串接上一runId。至少3至多6个不同搜索点，Kp[3,8]、Ki{0,0.02}、Kd[4,16]。4/0/8是公开先验，不声称盲搜发现。搜索目的为1500ms的+10deg/s角速度冲量恢复，先要求fail=false、converged=true、diagnostics.disturbance.recovered=true，再比较同工况J与recoveryMs。读施扰峰值、尾meanAbs/RMS、输出观测饱和、积分；未触1000不能排除windup，观测不足不要推断原因。
+达到要求或预算/无改善停止并说明。冻结一个已测非摔倒候选（无可行点明确无冠军），按plan顺序另跑3条purpose=robustness：1 x0=3 seed20261010不传disturb；2 x0=-3 seed20261008 disturb=-10；3 x0=3 seed20261011 disturb=10。保持dur3000 target0、同一冻结gains、plan/campaign/reason，parent连续。不得替换失败场景或验证后再调参。最后运行 node tools/verify-campaign.js --campaign agnes-stage-a-20261010，必须verified与planComplete=true validationCount=3。最终表含runId、参数、J、converged、recovery、理由、停止原因和未验证范围。现在自主完成全流程。</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">
+
+
+
+</div></section>
+<details class="node tool"><summary>skill_read · completed</summary><div class="content">skill_read
+{&quot;name&quot;:&quot;pid-tuning&quot;}
+resourceId: skill/workspace/workspace-agnes/49a247978dd336006bb020771981c877bcb509bb4aa3ee65b68e4c818765d435
+revision: bcb961d1f89849ee7506286d52e5103e1663e66b50b41e506bbc6e6e4d3429b0
+directory: &lt;workspace&gt;/.agh/skills/pid-tuning
+
+Base directory for this Skill: &lt;workspace&gt;/.agh/skills/pid-tuning
+Resolve relative paths this Skill mentions (for example scripts/ or references/) against that directory. Read those files with the read tool and run its scripts with the shell, loading them only as needed; the directory is read-only.
+
+
+# 任务范围与入口
+
+只调角度环 `AngleKp / AngleKi / AngleKd`。先读本文件、`docs/experiment_protocol.md` 和 `configs/bridge.example.json`，再运行 `node bridge/cli.js selftest --json`。仅在 `allPass=true` 时进入试验。
+
+用户要求 sim 时，每次试验必须显式 `--backend sim`；禁止 serial、ports、set、start、stop、rollback，也不安装串口依赖、不改固件、不写 state。仿真失败只能记录并选下一组，不能调用硬件回滚。自检中的纯协议编码检查不操作设备。
+
+# 仿真自主搜索
+
+1. 确认项目路径与 Node 版本。建立本次唯一 campaign，读取历史索引以区别已知先验与新实验；selftest 已公开正常参数样例，不能声称盲搜发现。
+2. 固定搜索工况：target=0、x0=3、duration=3000ms、seed=20261008。参数范围和预算由用户任务指定；未指定时 Kp∈[2,8]、Ki∈{0,0.02,0.05}、Kd∈[2,16]，最多 12 次搜索，另最多 3 次鲁棒性检查。不得重复相同参数与工况，除非一次专门的可复现性检查且说明原因。
+3. 每次先写一句理由，再调用一次 trial；返回后读完整 JSON 的 fail、converged、J、overshoot、settlingMs、ssErr、energy、osc。根据结果决定下一组；不得预写结果、调用网格代替智能体逐轮决策、并行启动试验。
+4. 每轮显式传三个 gains 与 `--campaign`、`--purpose search`、`--reason`；首轮无 parent，后续用上一轮 runId 的 `--parent`。示意：
+
+```bash
+node bridge/cli.js trial --backend sim --gains &quot;AngleKp=&lt;自己决定&gt;,AngleKi=&lt;自己决定&gt;,AngleKd=&lt;自己决定&gt;&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign &lt;本次标识&gt; --purpose search --reason &quot;&lt;依据&gt;&quot; --parent &lt;上一轮runId&gt; --json
+```
+
+5. `fail=true` 或 `converged=false` 都不能成为最优候选；后者即便 J 有限也不可行。选已测收敛候选中 J 最小者。连续 3 个新点无改善可提前停止；没有可行点就明确报告没有最优参数。
+6. 搜索结束固定候选，在不同 seed、负向 x0 或扰动下最多做 3 次 `--purpose robustness`，说明改变的条件。不把不同工况 J 混排成搜索冠军，不将仿真参数提升为实车 last-known-good。
+
+任务显式指定抗扰搜索时，按任务固定冲量幅值/时刻、种子、初态、时长，不能沿用默认无扰动条件。每轮同时读 diagnostics：施扰后peak/recovery、尾段meanAbs/RMS、输出观测饱和和积分状态。若 diagnostics.disturbance.recovered=false 或 metrics.converged=false，不当成可行冠军。找到可行点后再比较同工况J与恢复时间；没有可行点就明确报告。CLI对campaign强制上一轮parent、总预算、重复点与搜索条件一致；robustness也须连接上一轮runId。条件或代码改变必须新建campaign。
+
+验证场景在任务开始前固定；候选冻结后再运行，不看结果替换失败场景。不把固定seed重复算作独立稳定验证。停止时说明预算耗尽/无改善/达到要求/工具故障之一，并保留全部记录。记录简短假设、预期变化与观测结果，不以模型口头DONE替代测量。
+
+诊断的 integral.maxAbs 与观测输出饱和需联合解释：达到积分限幅不是windup的必要或充分条件，未达限幅也不能单独排除windup。需读CSV确认执行器饱和期间误差/积分累积方向和恢复过程；稀疏遥测没有饱和样本不能证明控制步内无饱和。证据不足只报告假设，不把Ki&gt;0的不收敛叫windup。
+
+J 的实际权重来自配置，公式为：
+
+```
+J = wOvershoot * min(overshoot / 0.5, 1)
+  + wSettling * min(settlingMs / 2000, 1)
+  + wSsErr * min(abs(ssErr) / max(abs(step),1), 1)
+  + wEnergy * min(energy / 20000, 1)
+```
+
+energy 是输出平方按实际相邻采样间隔的左端积分；调节时间描述有限观测窗口，并要求至少 300ms 持续带内观测。不要称“永远稳定”。失败 J 为字符串 `&quot;Infinity&quot;`，无定义指标为 null；成功 metrics 含 jWeights/jNorm/tol；所有 trial 的 evaluation 带版本与有效配置。不同版本历史 J 不能直接混比。
+
+# 实车阶段（本轮不执行）
+
+须另有明确硬件授权与现场安全确认。首次上车前完成固件编译、Stop/Start/看门狗/确认帧测试、串口执行路径验证、可靠回滚目标与中断行为检查。当前硬件待修问题见 `docs/optimization-review-20261010.md`；selftest 通过不构成实车验收。
+
+禁止照搬仿真 Kp 起点、从零 Kd 上探或将 sim “最优”直接下车。初始参数来自本车已验证的可用配置。真车重复试验与机械间隔按现场协议和配置执行；不把固定种子重复仿真当独立统计样本。
+
+# 输出与证据
+
+先区分测量事实与原因假设：J/fail/converged 引用原 JSON；解释积分状态时读取 diagnostics 与原始 CSV 的 errInt/输出列，按上文联合证据判断；不能把所有 Ki&gt;0 的不收敛叫 windup。历史样例名称 fail-windup 只是兼容标签，不证明真实饱和。Ki=0、Kd&gt;0 是 PD。`--disturb` 单位 deg/s，在单轮中点施加可重复的角速度冲量，不是角度阶跃或不可重复手推。当前 overshoot 对回零方向定义，不能作为施扰后峰值：抗扰峰值须从原 CSV 的施扰时刻之后另算并标明时间窗口。末段均值包含恢复过程，不能直接判定长期残差，更不能据此建议改固件。少数点只支持这些点的结论，不外推整个参数区间。优先一次改变一个参数以便判断原因；预测与实际命令必须一致。
+
+每轮列参数、runId、J、fail/converged、理由和下一步。最后报告“本次已测候选最优”、指标、预算、完整失败与无改善轨迹、鲁棒性和未验证范围。出厂参数/网格对比须相同源码与工况；未运行就标未测。保留全部 CSV/index，不删失败，不编造人工对照与真车结果。索引证明试验发生，自主决策还须真实 AGH 会话记录证明。
+</div></details>
+<details class="node tool"><summary>read · completed</summary><div class="content">read
+{&quot;path&quot;:&quot;&lt;workspace&gt;/.agh/skills/pid-tuning/SKILL.md&quot;}
+1	---
+2	name: pid-tuning
+3	description: 通过 PID-Bridge 读取真实指标、逐轮决定参数，区分仿真探索与须单独授权的实车实验。
+4	---
+5	
+6	# 任务范围与入口
+7	
+8	只调角度环 `AngleKp / AngleKi / AngleKd`。先读本文件、`docs/experiment_protocol.md` 和 `configs/bridge.example.json`，再运行 `node bridge/cli.js selftest --json`。仅在 `allPass=true` 时进入试验。
+9	
+10	用户要求 sim 时，每次试验必须显式 `--backend sim`；禁止 serial、ports、set、start、stop、rollback，也不安装串口依赖、不改固件、不写 state。仿真失败只能记录并选下一组，不能调用硬件回滚。自检中的纯协议编码检查不操作设备。
+11	
+12	# 仿真自主搜索
+13	
+14	1. 确认项目路径与 Node 版本。建立本次唯一 campaign，读取历史索引以区别已知先验与新实验；selftest 已公开正常参数样例，不能声称盲搜发现。
+15	2. 固定搜索工况：target=0、x0=3、duration=3000ms、seed=20261008。参数范围和预算由用户任务指定；未指定时 Kp∈[2,8]、Ki∈{0,0.02,0.05}、Kd∈[2,16]，最多 12 次搜索，另最多 3 次鲁棒性检查。不得重复相同参数与工况，除非一次专门的可复现性检查且说明原因。
+16	3. 每次先写一句理由，再调用一次 trial；返回后读完整 JSON 的 fail、converged、J、overshoot、settlingMs、ssErr、energy、osc。根据结果决定下一组；不得预写结果、调用网格代替智能体逐轮决策、并行启动试验。
+17	4. 每轮显式传三个 gains 与 `--campaign`、`--purpose search`、`--reason`；首轮无 parent，后续用上一轮 runId 的 `--parent`。示意：
+18	
+19	```bash
+20	node bridge/cli.js trial --backend sim --gains &quot;AngleKp=&lt;自己决定&gt;,AngleKi=&lt;自己决定&gt;,AngleKd=&lt;自己决定&gt;&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign &lt;本次标识&gt; --purpose search --reason &quot;&lt;依据&gt;&quot; --parent &lt;上一轮runId&gt; --json
+21	```
+22	
+23	5. `fail=true` 或 `converged=false` 都不能成为最优候选；后者即便 J 有限也不可行。选已测收敛候选中 J 最小者。连续 3 个新点无改善可提前停止；没有可行点就明确报告没有最优参数。
+24	6. 搜索结束固定候选，在不同 seed、负向 x0 或扰动下最多做 3 次 `--purpose robustness`，说明改变的条件。不把不同工况 J 混排成搜索冠军，不将仿真参数提升为实车 last-known-good。
+25	
+26	任务显式指定抗扰搜索时，按任务固定冲量幅值/时刻、种子、初态、时长，不能沿用默认无扰动条件。每轮同时读 diagnostics：施扰后peak/recovery、尾段meanAbs/RMS、输出观测饱和和积分状态。若 diagnostics.disturbance.recovered=false 或 metrics.converged=false，不当成可行冠军。找到可行点后再比较同工况J与恢复时间；没有可行点就明确报告。CLI对campaign强制上一轮parent、总预算、重复点与搜索条件一致；robustness也须连接上一轮runId。条件或代码改变必须新建campaign。
+27	
+28	验证场景在任务开始前固定；候选冻结后再运行，不看结果替换失败场景。不把固定seed重复算作独立稳定验证。停止时说明预算耗尽/无改善/达到要求/工具故障之一，并保留全部记录。记录简短假设、预期变化与观测结果，不以模型口头DONE替代测量。
+29	
+30	诊断的 integral.maxAbs 与观测输出饱和需联合解释：达到积分限幅不是windup的必要或充分条件，未达限幅也不能单独排除windup。需读CSV确认执行器饱和期间误差/积分累积方向和恢复过程；稀疏遥测没有饱和样本不能证明控制步内无饱和。证据不足只报告假设，不把Ki&gt;0的不收敛叫windup。
+31	
+32	J 的实际权重来自配置，公式为：
+33	
+34	```
+35	J = wOvershoot * min(overshoot / 0.5, 1)
+36	  + wSettling * min(settlingMs / 2000, 1)
+37	  + wSsErr * min(abs(ssErr) / max(abs(step),1), 1)
+38	  + wEnergy * min(energy / 20000, 1)
+39	```
+40	
+41	energy 是输出平方按实际相邻采样间隔的左端积分；调节时间描述有限观测窗口，并要求至少 300ms 持续带内观测。不要称“永远稳定”。失败 J 为字符串 `&quot;Infinity&quot;`，无定义指标为 null；成功 metrics 含 jWeights/jNorm/tol；所有 trial 的 evaluation 带版本与有效配置。不同版本历史 J 不能直接混比。
+42	
+43	# 实车阶段（本轮不执行）
+44	
+45	须另有明确硬件授权与现场安全确认。首次上车前完成固件编译、Stop/Start/看门狗/确认帧测试、串口执行路径验证、可靠回滚目标与中断行为检查。当前硬件待修问题见 `docs/optimization-review-20261010.md`；selftest 通过不构成实车验收。
+46	
+47	禁止照搬仿真 Kp 起点、从零 Kd 上探或将 sim “最优”直接下车。初始参数来自本车已验证的可用配置。真车重复试验与机械间隔按现场协议和配置执行；不把固定种子重复仿真当独立统计样本。
+48	
+49	# 输出与证据
+50	
+51	先区分测量事实与原因假设：J/fail/converged 引用原 JSON；解释积分状态时读取 diagnostics 与原始 CSV 的 errInt/输出列，按上文联合证据判断；不能把所有 Ki&gt;0 的不收敛叫 windup。历史样例名称 fail-windup 只是兼容标签，不证明真实饱和。Ki=0、Kd&gt;0 是 PD。`--disturb` 单位 deg/s，在单轮中点施加可重复的角速度冲量，不是角度阶跃或不可重复手推。当前 overshoot 对回零方向定义，不能作为施扰后峰值：抗扰峰值须从原 CSV 的施扰时刻之后另算并标明时间窗口。末段均值包含恢复过程，不能直接判定长期残差，更不能据此建议改固件。少数点只支持这些点的结论，不外推整个参数区间。优先一次改变一个参数以便判断原因；预测与实际命令必须一致。
+52	
+53	每轮列参数、runId、J、fail/converged、理由和下一步。最后报告“本次已测候选最优”、指标、预算、完整失败与无改善轨迹、鲁棒性和未验证范围。出厂参数/网格对比须相同源码与工况；未运行就标未测。保留全部 CSV/index，不删失败，不编造人工对照与真车结果。索引证明试验发生，自主决策还须真实 AGH 会话记录证明。
+</div></details>
+<details class="node tool"><summary>read · completed</summary><div class="content">read
+{&quot;path&quot;:&quot;&lt;workspace&gt;/docs/offline-stage-a-20261010.md&quot;}
+1	# 阶段A：只读诊断与抗扰反馈（2026-10-10）
+2	
+3	实现范围：独立diagnostics.js/diagnose.js，不改v2.3指标公式、仿真动力学、实车执行层或固件。sim试验JSON新增独立diagnostics和显式disturbanceEvent；验证工具从CSV同时复算指标与诊断。新源码身份包含diagnostics.js，旧campaign原件不追写。
+4	
+5	诊断用实际间隔左端保持计算IAE/ISE和时间加权尾窗；输出限幅默认100，积分限幅1000。积分列缺失时工具标available=false。施扰恢复须最后一次越界之后至少300ms带内，且观测间隔不超过100ms；没有恢复、窗口不足或事件在观测之后均不返回有限恢复时间。观测饱和不等于控制周期全部饱和状态；windup须联合输出/误差/积分判断。
+6	
+7	campaign新增运行前检查：search/robustness与非空reason、上一轮parent、总预算、源码身份、搜索工况和指标配置、同参数同条件重复点；非sim禁止campaign。通过 --plan configs/campaigns/stage-a.json 机械执行最多6搜索和3固定验证场景，验证候选须来自已测非摔倒搜索点并冻结。verify要求验证场景完整才通过。不同代码或搜索条件必须新建campaign；验证可变条件但不能冒充search。并发试验不在本轮支持范围，Agnes顺序执行。无plan的通用campaign总预算代码上限25。
+8	
+9	## 预先固定的阶段A实验
+10	
+11	campaign：agnes-stage-a-20261010。开始前selftest通过。搜索最多6个不同点，至少3点，达到要求后可提前结束；无改善或预算结束须给停止原因。只调AngleKp∈[3,8]、AngleKi∈{0,0.02}、AngleKd∈[4,16]。允许使用历史4/0/8作为公开先验；不声称盲搜。
+12	
+13	搜索目标是1500ms施加+10deg/s角速度冲量后在3s窗口内恢复，条件target0、x0=3、seed20261008、duration3000固定。先筛metrics.fail=false、converged=true且diagnostics.disturbance.recovered=true，再比较同工况J（原v2.3）与recoveryMs，不用无扰动J排名。Agnes自主决定每轮参数，须逐轮读新增诊断、写简短假设/理由和parent。不能调用网格替代决策。
+14	
+15	候选冻结后跑3个预先固定的验证条件：无冲量且seed20261010；x0=-3且冲量-10、seed20261008；x0=3且冲量+10、seed20261011。三个均purpose=robustness，顺序parent串接。无可行候选则明确没有冠军，可以选择一个已测非摔倒诊断候选完成这三项，但不能称验证通过。不因失败替换工况，不把验证结果反馈后的调参仍称独立验证。
+16	
+17	禁止serial/ports/set/start/stop/rollback、改源文件/配置/state、读凭据、安装依赖、升级AGH、commit/push；只允许项目读操作、selftest、trial --backend sim、diagnose和verify-campaign。源代码冻结后执行真实Agnes网页会话，完整导出与CSV复算后再交DS复核。B阶段在A的工具和证据链稳定后开展，参数未收敛不等于工具不稳定。
+18	
+19	历史13条诊断产物：evidence/05_validation/stage-a-historical-diagnostics.json。它是对既有记录的只读新分析，不是新增试验。12条无扰动事件，唯一冲量记录从旧格式按duration/2推导时刻，工具标明legacy-half-duration来源。该条recovered=true/recoveryMs=1050，但整轮converged=false：恢复时窗与含恢复过程的尾均值判据不同，不能把它写成抗扰达标。</div></details>
+<details class="node tool"><summary>read · completed</summary><div class="content">read
+{&quot;path&quot;:&quot;&lt;workspace&gt;/configs/campaigns/stage-a.json&quot;}
+1	{
+2	  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+3	  &quot;objective&quot;: &quot;impulse-recovery&quot;,
+4	  &quot;maxSearch&quot;: 6,
+5	  &quot;gainRanges&quot;: {&quot;AngleKp&quot;:[3,8],&quot;AngleKi&quot;:[0,0.02],&quot;AngleKd&quot;:[4,16]},
+6	  &quot;search&quot;: {&quot;durationMs&quot;:3000,&quot;target&quot;:0,&quot;x0&quot;:3,&quot;seed&quot;:20261008,&quot;disturbance&quot;:10},
+7	  &quot;validation&quot;: [
+8	    {&quot;durationMs&quot;:3000,&quot;target&quot;:0,&quot;x0&quot;:3,&quot;seed&quot;:20261010,&quot;disturbance&quot;:null},
+9	    {&quot;durationMs&quot;:3000,&quot;target&quot;:0,&quot;x0&quot;:-3,&quot;seed&quot;:20261008,&quot;disturbance&quot;:-10},
+10	    {&quot;durationMs&quot;:3000,&quot;target&quot;:0,&quot;x0&quot;:3,&quot;seed&quot;:20261011,&quot;disturbance&quot;:10}
+11	  ]
+12	}</div></details>
+<details class="node tool"><summary>read · completed</summary><div class="content">read
+{&quot;path&quot;:&quot;&lt;workspace&gt;/configs/bridge.example.json&quot;}
+1	{
+2	  &quot;_说明&quot;: &quot;PID-Bridge 运行期配置。v2 起这份文件**真正被运行代码读取**（bridge/lib/config.js）。&quot;,
+3	  &quot;_覆盖规则&quot;: &quot;内置默认值 → 本文件 → configs/bridge.local.json（后者覆盖前者，.local.json 已被 .gitignore 排除）&quot;,
+4	  &quot;_注释约定&quot;: &quot;以 _ 开头的键一律视为注释，加载时忽略&quot;,
+5	  &quot;_一致性校验&quot;: &quot;safety.paramLimits 必须与 bridge/lib/protocol.js 的 PARAM_LIMITS 逐值一致，否则启动即报错——防止出现第二个事实源&quot;,
+6	
+7	  &quot;serial&quot;: {
+8	    &quot;port&quot;: &quot;COM5&quot;,
+9	    &quot;baud&quot;: 115200,
+10	    &quot;_接线&quot;: &quot;PC → CH340 → 平衡车左侧串口（USART2 / PA2-TX、PA3-RX）&quot;,
+11	    &quot;_注意&quot;: &quot;波特率必须与固件 BlueSerial 一致（改造后为 115200）&quot;,
+12	    &quot;_覆盖&quot;: &quot;可用环境变量 PID_PORT 或命令行 --port 临时覆盖&quot;
+13	  },
+14	
+15	  &quot;trial&quot;: {
+16	    &quot;durationMs&quot;: 3000,
+17	    &quot;gapMs&quot;: 3000,
+18	    &quot;_durationMs&quot;: &quot;单次采集时长；从 [cmd,Start,1] 之后开始计时（v2 修正：v1 从写参数时就算，白扣 1.2s）&quot;,
+19	    &quot;_gapMs&quot;: &quot;两次实验之间的间隔，让机械稳定、电池电压回弹&quot;,
+20	    &quot;_上限&quot;: &quot;建议 ≤4000ms。更长的实验受电池电压下降影响，会污染对照结果&quot;
+21	  },
+22	
+23	  &quot;safety&quot;: {
+24	    &quot;heartbeatMs&quot;: 100,
+25	    &quot;watchdogMs&quot;: 500,
+26	    &quot;settleMs&quot;: 250,
+27	    &quot;paramLimits&quot;: {
+28	      &quot;AngleKp&quot;: [0, 20],
+29	      &quot;AngleKi&quot;: [0, 5],
+30	      &quot;AngleKd&quot;: [0, 20],
+31	      &quot;SpeedKp&quot;: [0, 20],
+32	      &quot;SpeedKi&quot;: [0, 5],
+33	      &quot;SpeedKd&quot;: [0, 20],
+34	      &quot;TurnKp&quot;: [0, 20],
+35	      &quot;TurnKi&quot;: [0, 10],
+36	      &quot;TurnKd&quot;: [0, 20],
+37	      &quot;Offset&quot;: [0, 30]
+38	    },
+39	    &quot;_heartbeatMs&quot;: &quot;上位机发心跳的周期&quot;,
+40	    &quot;_watchdogMs&quot;: &quot;与固件看门狗阈值一致：设备侧 &gt;500ms 未收到心跳则 RunFlag=0&quot;,
+41	    &quot;_settleMs&quot;: &quot;停机/启动后的稳定等待。用于：停机→写参数、写参数→启动、采集结束→停机&quot;,
+42	    &quot;_paramLimits&quot;: &quot;必须与 firmware/PATCHES.md 的 PCLAMP 取值逐值一致&quot;
+43	  },
+44	
+45	  &quot;metrics&quot;: {
+46	    &quot;settleBand&quot;: 0.02,
+47	    &quot;tolFloor&quot;: 0.1,
+48	    &quot;ssWindow&quot;: 0.3,
+49	    &quot;headWindow&quot;: 0.05,
+50	    &quot;fallLimitDeg&quot;: 50,
+51	    &quot;minSamples&quot;: 20,
+52	    &quot;settleHoldMs&quot;: 300,
+53	    &quot;_settleBand&quot;: &quot;调节时间判据：±2% 阶跃幅值&quot;,
+54	    &quot;_tolFloor&quot;: &quot;容差地板（度）。⚠️ 该值是按仿真噪声标定的，首次真车采集后必须复校，否则可能出现&#39;永远不收敛&#39;或&#39;过于宽松&#39;&quot;,
+55	    &quot;_fallLimitDeg&quot;: &quot;摔倒判据，与固件 |Angle|&gt;50° 一致&quot;
+56	  },
+57	
+58	  &quot;cost&quot;: {
+59	    &quot;wOvershoot&quot;: 0.4,
+60	    &quot;wSettling&quot;: 0.3,
+61	    &quot;wSsErr&quot;: 0.2,
+62	    &quot;wEnergy&quot;: 0.1,
+63	    &quot;_说明&quot;: &quot;代价函数 J 的权重。改动等价于改变&#39;什么叫好参数&#39;，必须同步更新 .agh/skills/pid-tuning/SKILL.md 并在报告中说明，且全程保持一致&quot;,
+64	    &quot;_归一化&quot;: &quot;各项归一化常数写在 bridge/lib/metrics.js 的 COST_NORM 里（超调 0.5 / 调节时间 2000ms / 能量 20000），每次 trial 的返回结果都会带上 jWeights 与 jNorm 供复算&quot;
+65	  },
+66	
+67	  &quot;agents&quot;: {
+68	    &quot;maxRounds&quot;: 25,
+69	    &quot;stopAfterNoImprovement&quot;: 3,
+70	    &quot;repeatPerParamSet&quot;: 2,
+71	    &quot;_说明&quot;: &quot;与 .agh/skills/pid-tuning/SKILL.md 的硬约束保持一致；本文件是数值的唯一来源，Skill 文档里引用它&quot;
+72	  }
+73	}</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node --version&quot;}
+v24.16.0
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-session</span><div class="content">shell node --version</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js selftest --json&quot;}
+{
+  &quot;allPass&quot;: true,
+  &quot;protocol&quot;: {
+    &quot;cmd:Stop&quot;: true,
+    &quot;cmd:Start&quot;: true,
+    &quot;cmd:Zero&quot;: true,
+    &quot;slider:clamp&quot;: true,
+    &quot;telemetry:parse&quot;: true,
+    &quot;device-tick:wrap&quot;: true
+  },
+  &quot;cases&quot;: [
+    {
+      &quot;key&quot;: &quot;normal-tuned&quot;,
+      &quot;label&quot;: &quot;正常：整定后参数（网格最优附近）&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 4,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 8
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.8933,
+        &quot;step&quot;: -2.8933,
+        &quot;ss&quot;: 0.0011,
+        &quot;overshoot&quot;: 0.0173,
+        &quot;settlingMs&quot;: 900,
+        &quot;ssErr&quot;: 0.0011,
+        &quot;osc&quot;: 2,
+        &quot;energy&quot;: 41,
+        &quot;peakAbs&quot;: 2.996,
+        &quot;j&quot;: 0.1491,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;normal-conservative&quot;,
+      &quot;label&quot;: &quot;正常：偏保守（Kd 较大）&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 4,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 16
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.8977,
+        &quot;step&quot;: -2.8977,
+        &quot;ss&quot;: 0.0035,
+        &quot;overshoot&quot;: 0.0003,
+        &quot;settlingMs&quot;: 1350,
+        &quot;ssErr&quot;: 0.0035,
+        &quot;osc&quot;: 0,
+        &quot;energy&quot;: 43,
+        &quot;peakAbs&quot;: 2.996,
+        &quot;j&quot;: 0.2032,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;boundary-high-kd&quot;,
+      &quot;label&quot;: &quot;边界：Kd 贴上限&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 8,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 20
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.39,
+        &quot;step&quot;: -2.39,
+        &quot;ss&quot;: 0.0009,
+        &quot;overshoot&quot;: 0.2745,
+        &quot;settlingMs&quot;: 800,
+        &quot;ssErr&quot;: 0.0009,
+        &quot;osc&quot;: 8,
+        &quot;energy&quot;: 59,
+        &quot;peakAbs&quot;: 2.972,
+        &quot;j&quot;: 0.34,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;boundary-zero-ki&quot;,
+      &quot;label&quot;: &quot;边界：Ki=0（无积分）&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 6,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 6
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: false,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.6087,
+        &quot;step&quot;: -2.6087,
+        &quot;ss&quot;: -0.0003,
+        &quot;overshoot&quot;: 0.3212,
+        &quot;settlingMs&quot;: 1100,
+        &quot;ssErr&quot;: -0.0003,
+        &quot;osc&quot;: 3,
+        &quot;energy&quot;: 49,
+        &quot;peakAbs&quot;: 2.984,
+        &quot;j&quot;: 0.4223,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;fail-no-control&quot;,
+      &quot;label&quot;: &quot;失败：无控制 → 摔倒&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 0,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 0
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: false,
+        &quot;fail&quot;: true,
+        &quot;converged&quot;: false,
+        &quot;reason&quot;: &quot;仿真摔倒：|angle|=52.567° at 520ms&quot;,
+        &quot;n&quot;: 12,
+        &quot;overshoot&quot;: null,
+        &quot;settlingMs&quot;: null,
+        &quot;ssErr&quot;: null,
+        &quot;osc&quot;: null,
+        &quot;energy&quot;: null,
+        &quot;j&quot;: &quot;In</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=8\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose search --reason \&quot;公开先验4/0/8（selftest已证明无扰动下J=0.1491收敛），作为抗扰搜索基准点测量施扰后恢复能力\&quot; --json&quot;}
+{
+  &quot;runId&quot;: &quot;ad09d4ab-c524-4c82-a6e7-7200a90dd3f1&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:41:55.714Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 8
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-41-55-706Z_e2af8700_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;47ab624ead2c5724ae026c6fe32506abee345a957771ad956058e376ca753b4f&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;公开先验4/0/8（selftest已证明无扰动下J=0.1491收敛），作为抗扰搜索基准点测量施扰后恢复能力&quot;,
+    &quot;parent&quot;: null,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: 10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 71,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: false,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.8933,
+    &quot;step&quot;: -2.8933,
+    &quot;ss&quot;: 0.1747,
+    &quot;overshoot&quot;: 0.0173,
+    &quot;settlingMs&quot;: 2550,
+    &quot;ssErr&quot;: 0.1747,
+    &quot;osc&quot;: 2,
+    &quot;energy&quot;: 49,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.3261,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 1.9529499999999997,
+      &quot;iseDeg2Sec&quot;: 3.1630042500000006
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: 0.18538888888888888,
+      &quot;meanAbsErrorDeg&quot;: 0.18950000000000006,
+      &quot;rmsErrorDeg&quot;: 0.27510977606927906,
+      &quot;rmsOutput&quot;: 1.1772401812903113
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 11.9,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 49.108854999999984,
+      &quot;totalVariation&quot;: 26.480000000000004
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstObservedMs&quot;: 1500,
+      &quot;observedPeakErrorDeg&quot;: 1.069,
+      &quot;recovered&quot;: true,
+      &quot;recoveryMs&quot;: 1050,
+   </div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0.02,AngleKd=8\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose search --reason \&quot;上轮4/0/8施扰后recovered=true但整轮converged=false（ssErr=0.1747&gt;0.1，settlingMs=2550），假设加入Ki=0.02积分项消除扰后残余误差，Kp/Kd不变以单变量归因\&quot; --parent ad09d4ab-c524-4c82-a6e7-7200a90dd3f1 --json&quot;}
+{
+  &quot;runId&quot;: &quot;ec1dd903-2a29-4845-990a-072a2a942018&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:01.839Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0.02,
+    &quot;AngleKd&quot;: 8
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-01-825Z_cd0bfc7b_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;ea54dc69723c6a27a847bf90d08ecdeb2a3eb862d99dff8998a9eaa94bdd87ee&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;上轮4/0/8施扰后recovered=true但整轮converged=false（ssErr=0.1747&gt;0.1，settlingMs=2550），假设加入Ki=0.02积分项消除扰后残余误差，Kp/Kd不变以单变量归因&quot;,
+    &quot;parent&quot;: &quot;ad09d4ab-c524-4c82-a6e7-7200a90dd3f1&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: 10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 187,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: false,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.8817,
+    &quot;step&quot;: -2.8817,
+    &quot;ss&quot;: -0.3662,
+    &quot;overshoot&quot;: 0.6621,
+    &quot;settlingMs&quot;: &quot;Infinity&quot;,
+    &quot;ssErr&quot;: -0.3662,
+    &quot;osc&quot;: 2,
+    &quot;energy&quot;: 91,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.7259,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 3.572400000000001,
+      &quot;iseDeg2Sec&quot;: 5.645187199999999
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: -0.3375555555555555,
+      &quot;meanAbsErrorDeg&quot;: 0.6905555555555556,
+      &quot;rmsErrorDeg&quot;: 0.7612493386240513,
+      &quot;rmsOutput&quot;: 2.941975904425837
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 11.96,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 90.58307999999998,
+      &quot;totalVariation&quot;: 45.35999999999999
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 89.88,
+      &quot;first&quot;: -2.99,
+      &quot;last&quot;: 0.73,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstO</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=6,AngleKi=0,AngleKd=8\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose search --reason \&quot;4/0/8扰后残差0.175且Ki=0.02反而反向漂移（ss=-0.366，假设积分放大扰动后低频摆动，暂不选Ki）；单变量升Kp 4→6增强对扰后余差的比例修正，观察ssErr能否降到0.1内\&quot; --parent ec1dd903-2a29-4845-990a-072a2a942018 --json&quot;}
+{
+  &quot;runId&quot;: &quot;ad4c314f-21cb-4e3e-9078-92c57c93e8ca&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:07.120Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 6,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 8
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-07-113Z_de930530_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;3f4b24e51d2cd9c3d643529b8c6b51b991ca1107d85e529d7bda80ab7cdd502f&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;4/0/8扰后残差0.175且Ki=0.02反而反向漂移（ss=-0.366，假设积分放大扰动后低频摆动，暂不选Ki）；单变量升Kp 4→6增强对扰后余差的比例修正，观察ssErr能否降到0.1内&quot;,
+    &quot;parent&quot;: &quot;ec1dd903-2a29-4845-990a-072a2a942018&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: 10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 82,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.6127,
+    &quot;step&quot;: -2.6127,
+    &quot;ss&quot;: -0.0291,
+    &quot;overshoot&quot;: 0.2878,
+    &quot;settlingMs&quot;: 2300,
+    &quot;ssErr&quot;: -0.0291,
+    &quot;osc&quot;: 6,
+    &quot;energy&quot;: 52,
+    &quot;peakAbs&quot;: 2.984,
+    &quot;j&quot;: 0.5327,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 1.0760000000000005,
+      &quot;iseDeg2Sec&quot;: 1.4636131999999995
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: -0.[REDACTED:id],
+      &quot;meanAbsErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;rmsErrorDeg&quot;: 0.0852101976161174,
+      &quot;rmsOutput&quot;: 0.5204912209741017
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 17.89,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 51.770059999999994,
+      &quot;totalVariation&quot;: 47.180000000000014
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstObservedMs&quot;: 1500,
+      &quot;obs</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=6,AngleKi=0,AngleKd=16\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose search --reason \&quot;6/0/8首点fail=false且converged=true、recovered=true、recoveryMs=800（优于4/0/8的1050），但settlingMs=2300偏长、osc=6；假设加Kd 8→16抑制扰后残余摆动并缩短settling，Kp不变单变量归因\&quot; --parent ad4c314f-21cb-4e3e-9078-92c57c93e8ca --json&quot;}
+{
+  &quot;runId&quot;: &quot;a5cc667c-5cad-48ab-bba9-eb312111a0cc&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:19.984Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 6,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 16
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-19-950Z_7b2c856e_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;001ad8645d835debdb3b93253ffa1269867fcc65f16d6f09be009fa3fe2d3db7&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;6/0/8首点fail=false且converged=true、recovered=true、recoveryMs=800（优于4/0/8的1050），但settlingMs=2300偏长、osc=6；假设加Kd 8→16抑制扰后残余摆动并缩短settling，Kp不变单变量归因&quot;,
+    &quot;parent&quot;: &quot;ad4c314f-21cb-4e3e-9078-92c57c93e8ca&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: 10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 201,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.6287,
+    &quot;step&quot;: -2.6287,
+    &quot;ss&quot;: -0.0208,
+    &quot;overshoot&quot;: 0.1708,
+    &quot;settlingMs&quot;: 2200,
+    &quot;ssErr&quot;: -0.0208,
+    &quot;osc&quot;: 5,
+    &quot;energy&quot;: 46,
+    &quot;peakAbs&quot;: 2.984,
+    &quot;j&quot;: 0.4385,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 0.93805,
+      &quot;iseDeg2Sec&quot;: 1.3996972499999998
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: -0.02211111111111111,
+      &quot;meanAbsErrorDeg&quot;: 0.03111111111111111,
+      &quot;rmsErrorDeg&quot;: 0.04695979367738132,
+      &quot;rmsOutput&quot;: 0.4906231864793093
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 17.82,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 45.80151,
+      &quot;totalVariation&quot;: 48.01
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstObservedMs&quot;: 1500,
+</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=8,AngleKi=0,AngleKd=16\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose search --reason \&quot;6/0/16改善J(0.4385 vs 0.5327)且recoveryMs=700（最优），但settlingMs=2200仍长；假设Kp 6→8进一步压缩扰后余差（selftest无扰动先验示Kp=8振荡上升，需实测确认施扰工况下是否仍可行）\&quot; --parent a5cc667c-5cad-48ab-bba9-eb312111a0cc --json&quot;}
+{
+  &quot;runId&quot;: &quot;e722358c-3b05-4ab6-b107-02cdf2e47bb9&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:27.038Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 8,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 16
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-27-031Z_dc7001ec_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;0ed70769bda314b42c2154ed0b21339fc137dd9e70c148560e72f5188c9983ab&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;6/0/16改善J(0.4385 vs 0.5327)且recoveryMs=700（最优），但settlingMs=2200仍长；假设Kp 6→8进一步压缩扰后余差（selftest无扰动先验示Kp=8振荡上升，需实测确认施扰工况下是否仍可行）&quot;,
+    &quot;parent&quot;: &quot;a5cc667c-5cad-48ab-bba9-eb312111a0cc&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: 10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 79,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: false,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.3777,
+    &quot;step&quot;: -2.3777,
+    &quot;ss&quot;: 0.0035,
+    &quot;overshoot&quot;: 0.3259,
+    &quot;settlingMs&quot;: 2100,
+    &quot;ssErr&quot;: 0.0035,
+    &quot;osc&quot;: 7,
+    &quot;energy&quot;: 67,
+    &quot;peakAbs&quot;: 2.972,
+    &quot;j&quot;: 0.5614,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 0.7887500000000001,
+      &quot;iseDeg2Sec&quot;: 1.0938432500000004
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: 0.0033888888888888888,
+      &quot;meanAbsErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;rmsErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;rmsOutput&quot;: 0.5218982446586479
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 23.81,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 66.73838999999995,
+      &quot;totalVariation&quot;: 70.33999999999999
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstObse</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=7,AngleKi=0,AngleKd=16\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose search --reason \&quot;8/0/16的recoveryMs=600为最优但converged=false（settlingMs=2100仍在带外），6/0/16收敛且J=0.4385；假设Kp 8→7介于两者之间，保留recovery=600量级同时让settling提前回带内（单变量Kp）\&quot; --parent e722358c-3b05-4ab6-b107-02cdf2e47bb9 --json&quot;}
+{
+  &quot;runId&quot;: &quot;5579653c-d7da-4b44-9c7a-29ce676bb723&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:32.754Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 7,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 16
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-32-711Z_062c8ffe_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;07dfe4adceeaccf644621afd660f24930e14b5cf85f62e05b67e4c47f99a524f&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;8/0/16的recoveryMs=600为最优但converged=false（settlingMs=2100仍在带外），6/0/16收敛且J=0.4385；假设Kp 8→7介于两者之间，保留recovery=600量级同时让settling提前回带内（单变量Kp）&quot;,
+    &quot;parent&quot;: &quot;e722358c-3b05-4ab6-b107-02cdf2e47bb9&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: 10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 139,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.501,
+    &quot;step&quot;: -2.501,
+    &quot;ss&quot;: -0.0074,
+    &quot;overshoot&quot;: 0.2551,
+    &quot;settlingMs&quot;: 2150,
+    &quot;ssErr&quot;: -0.0074,
+    &quot;osc&quot;: 6,
+    &quot;energy&quot;: 55,
+    &quot;peakAbs&quot;: 2.978,
+    &quot;j&quot;: 0.5049,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 0.8441,
+      &quot;iseDeg2Sec&quot;: 1.2077871999999992
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: -0.00788888888888889,
+      &quot;meanAbsErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;rmsErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;rmsOutput&quot;: 0.49015303732609883
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 20.82,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 55.115230000000004,
+      &quot;totalVariation&quot;: 58.49000000000001
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstObse</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">6个搜索点已用完。评估：
+
+- 可行候选（fail=false &amp; converged=true &amp; recovered=true）：6/0/8（J=0.5327, recovery=800）、6/0/16（J=0.4385, recovery=700）、7/0/16（J=0.5049, recovery=650）。
+- 无改善点：8/0/16（recovery=600但converged=false）、7/0/16（J劣于6/0/16）。
+- 冠军候选：**6/0/16**（J=0.4385同工况最低，recovery=700，converged=true，recovered=true）。
+
+冻结该候选，按plan顺序执行3条robustness：
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=6,AngleKi=0,AngleKd=16\&quot; --dur 3000 --target 0 --x0 3 --seed 20261010 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose robustness --reason \&quot;冻结候选6/0/16，按plan验证场景1：无扰动(seed20261010)，检查基本收敛是否保持\&quot; --parent 5579653c-d7da-4b44-9c7a-29ce676bb723 --json&quot;}
+{
+  &quot;runId&quot;: &quot;fd5fdce0-8112-4295-974f-8aa6ec7ac7bc&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:42.167Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 6,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 16
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-42-159Z_e391dc9b_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;c6690d6b4b49a4209e5dfc3d57e4a95d0e2fecbe257bdb9d9bb0805a2624f165&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;冻结候选6/0/16，按plan验证场景1：无扰动(seed20261010)，检查基本收敛是否保持&quot;,
+    &quot;parent&quot;: &quot;5579653c-d7da-4b44-9c7a-29ce676bb723&quot;,
+    &quot;purpose&quot;: &quot;robustness&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261010,
+      &quot;disturbance&quot;: null,
+      &quot;disturbanceEvent&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 104,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.6293,
+    &quot;step&quot;: -2.6293,
+    &quot;ss&quot;: -0.0018,
+    &quot;overshoot&quot;: 0.1673,
+    &quot;settlingMs&quot;: 750,
+    &quot;ssErr&quot;: -0.0018,
+    &quot;osc&quot;: 4,
+    &quot;energy&quot;: 43,
+    &quot;peakAbs&quot;: 2.984,
+    &quot;j&quot;: 0.2467,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 0.7067999999999999,
+      &quot;iseDeg2Sec&quot;: 1.289298899999999
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: -0.[REDACTED:id],
+      &quot;meanAbsErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;rmsErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;rmsOutput&quot;: 0.332490601370926
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 17.85,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 42.98358000000002,
+      &quot;totalVariation&quot;: 45.50000000000001
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: null,
+    &quot;limitations&quot;: [
+      &quot;稀疏遥测不能排除采样之间的饱和或高频抖动&quot;,
+      &quot;积分限幅状态不能单独证明或排除windup&quot;,
+      &quot;恢复仅描述有限观测窗口，不代表永久稳定&quot;,
+      &quot;整轮J与反向过冲不等于施扰后的偏差峰值&quot;,
+      &quot;输出能量代理不等于电功率，派生轮速不等于真实运动&quot;
+    ]
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=6,AngleKi=0,AngleKd=16\&quot; --dur 3000 --target 0 --x0 -3 --seed 20261008 --disturb -10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose robustness --reason \&quot;冻结候选6/0/16，按plan验证场景2：负初态x0=-3、反向冲量-10deg/s(seed20261008)，检查对称工况下收敛与抗扰恢复\&quot; --parent fd5fdce0-8112-4295-974f-8aa6ec7ac7bc --json&quot;}
+{
+  &quot;runId&quot;: &quot;761334cc-7e5b-471d-9c53-8d0befd35d2f&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:49.654Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 6,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 16
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-49-645Z_7c5d2198_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;7e40e8c148f54c878670674b7015684b7dc9e49978a127e3ea8818cd6095d30e&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;冻结候选6/0/16，按plan验证场景2：负初态x0=-3、反向冲量-10deg/s(seed20261008)，检查对称工况下收敛与抗扰恢复&quot;,
+    &quot;parent&quot;: &quot;fd5fdce0-8112-4295-974f-8aa6ec7ac7bc&quot;,
+    &quot;purpose&quot;: &quot;robustness&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: -3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: -10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: -10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 88,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: -2.6273,
+    &quot;step&quot;: 2.6273,
+    &quot;ss&quot;: 0.0223,
+    &quot;overshoot&quot;: 0.1656,
+    &quot;settlingMs&quot;: 2200,
+    &quot;ssErr&quot;: 0.0223,
+    &quot;osc&quot;: 6,
+    &quot;energy&quot;: 48,
+    &quot;peakAbs&quot;: 2.983,
+    &quot;j&quot;: 0.4344,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 0.9370499999999998,
+      &quot;iseDeg2Sec&quot;: 1.3988865499999987
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: 0.[REDACTED:id],
+      &quot;meanAbsErrorDeg&quot;: 0.03438888888888889,
+      &quot;rmsErrorDeg&quot;: 0.05063321263975081,
+      &quot;rmsOutput&quot;: 0.6401779266561584
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 18.18,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 48.00203999999998,
+      &quot;totalVariation&quot;: 50.02
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstObservedMs&quot;: 1500,
+      &quot;observedPeakErrorDeg&quot;: 0.707,
+      &quot;r</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=6,AngleKi=0,AngleKd=16\&quot; --dur 3000 --target 0 --x0 3 --seed 20261011 --disturb 10 --plan configs/campaigns/stage-a.json --campaign agnes-stage-a-20261010 --purpose robustness --reason \&quot;冻结候选6/0/16，按plan验证场景3：同搜索条件仅换seed=20261011的正向冲量，检查噪声/随机初态偏移下的抗扰鲁棒性\&quot; --parent 761334cc-7e5b-471d-9c53-8d0befd35d2f --json&quot;}
+{
+  &quot;runId&quot;: &quot;afb17d1a-b107-4e76-ae9a-ddb143ef8a4e&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T01:42:54.607Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 6,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 16
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T01-42-54-598Z_563f8dc6_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;2405e3a174b1f449544967611ce1246902e47b92a4cd33140cca7aba06dc4dc2&quot;,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;冻结候选6/0/16，按plan验证场景3：同搜索条件仅换seed=20261011的正向冲量，检查噪声/随机初态偏移下的抗扰鲁棒性&quot;,
+    &quot;parent&quot;: &quot;761334cc-7e5b-471d-9c53-8d0befd35d2f&quot;,
+    &quot;purpose&quot;: &quot;robustness&quot;
+  },
+  &quot;experimentPlan&quot;: {
+    &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+    &quot;objective&quot;: &quot;impulse-recovery&quot;,
+    &quot;maxSearch&quot;: 6,
+    &quot;gainRanges&quot;: {
+      &quot;AngleKp&quot;: [
+        3,
+        8
+      ],
+      &quot;AngleKi&quot;: [
+        0,
+        0.02
+      ],
+      &quot;AngleKd&quot;: [
+        4,
+        16
+      ]
+    },
+    &quot;search&quot;: {
+      &quot;durationMs&quot;: 3000,
+      &quot;target&quot;: 0,
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10
+    },
+    &quot;validation&quot;: [
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10
+      },
+      {
+        &quot;durationMs&quot;: 3000,
+        &quot;target&quot;: 0,
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10
+      }
+    ]
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261011,
+      &quot;disturbance&quot;: 10,
+      &quot;disturbanceEvent&quot;: {
+        &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+        &quot;atMs&quot;: 1500,
+        &quot;amplitude&quot;: 10,
+        &quot;unit&quot;: &quot;deg/s&quot;
+      },
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 92,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.627,
+    &quot;step&quot;: -2.627,
+    &quot;ss&quot;: -0.0191,
+    &quot;overshoot&quot;: 0.1652,
+    &quot;settlingMs&quot;: 2200,
+    &quot;ssErr&quot;: -0.0191,
+    &quot;osc&quot;: 6,
+    &quot;energy&quot;: 47,
+    &quot;peakAbs&quot;: 2.984,
+    &quot;j&quot;: 0.4339,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;diagnostics&quot;: {
+    &quot;version&quot;: &quot;1.0&quot;,
+    &quot;method&quot;: &quot;left-end zero-order hold&quot;,
+    &quot;quality&quot;: {
+      &quot;samples&quot;: 61,
+      &quot;startMs&quot;: 0,
+      &quot;endMs&quot;: 3000,
+      &quot;spanMs&quot;: 3000,
+      &quot;minGapMs&quot;: 50,
+      &quot;maxGapMs&quot;: 50,
+      &quot;meanGapMs&quot;: 50
+    },
+    &quot;error&quot;: {
+      &quot;iaeDegSec&quot;: 0.9306499999999998,
+      &quot;iseDeg2Sec&quot;: 1.3977423499999997
+    },
+    &quot;tail&quot;: {
+      &quot;startMs&quot;: 2100,
+      &quot;endMs&quot;: 3000,
+      &quot;meanErrorDeg&quot;: -0.[REDACTED:id],
+      &quot;meanAbsErrorDeg&quot;: 0.03250000000000001,
+      &quot;rmsErrorDeg&quot;: 0.04642137917430334,
+      &quot;rmsOutput&quot;: 0.374106342575952
+    },
+    &quot;output&quot;: {
+      &quot;limit&quot;: 100,
+      &quot;observedPeakAbs&quot;: 18.01,
+      &quot;observedSaturatedSamples&quot;: 0,
+      &quot;observedSaturatedFraction&quot;: 0,
+      &quot;energyOutputSquaredSec&quot;: 46.86878999999999,
+      &quot;totalVariation&quot;: 57.339999999999996
+    },
+    &quot;integral&quot;: {
+      &quot;available&quot;: true,
+      &quot;maxAbs&quot;: 0,
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 0,
+      &quot;observedLimitSamples&quot;: 0,
+      &quot;unit&quot;: &quot;degree per control-step sum&quot;,
+      &quot;limit&quot;: 1000
+    },
+    &quot;disturbance&quot;: {
+      &quot;atMs&quot;: 1500,
+      &quot;observed&quot;: true,
+      &quot;firstObservedMs&quot;: 1500,
+      &quot;observedPeakErrorDeg&quot;: 0.71,
+     </div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node tools/verify-campaign.js --campaign agnes-stage-a-20261010&quot;}
+{
+  &quot;verified&quot;: true,
+  &quot;campaign&quot;: &quot;agnes-stage-a-20261010&quot;,
+  &quot;sourceHash&quot;: &quot;08a29422a742646658ddb7ee6d2a91d262b043648d6edbfb8608926d6fd84293&quot;,
+  &quot;total&quot;: 9,
+  &quot;searches&quot;: 6,
+  &quot;distinctSearchPoints&quot;: 6,
+  &quot;planComplete&quot;: true,
+  &quot;validationCount&quot;: 3,
+  &quot;best&quot;: {
+    &quot;runId&quot;: &quot;a5cc667c-5cad-48ab-bba9-eb312111a0cc&quot;,
+    &quot;gains&quot;: {
+      &quot;AngleKp&quot;: 6,
+      &quot;AngleKi&quot;: 0,
+      &quot;AngleKd&quot;: 16
+    },
+    &quot;j&quot;: 0.4385,
+    &quot;converged&quot;: true
+  },
+  &quot;robustness&quot;: [
+    {
+      &quot;runId&quot;: &quot;fd5fdce0-8112-4295-974f-8aa6ec7ac7bc&quot;,
+      &quot;conditions&quot;: {
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null,
+        &quot;disturbanceEvent&quot;: null,
+        &quot;termination&quot;: {
+          &quot;reason&quot;: &quot;duration&quot;,
+          &quot;atMs&quot;: 3000
+        }
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.6293,
+        &quot;step&quot;: -2.6293,
+        &quot;ss&quot;: -0.0018,
+        &quot;overshoot&quot;: 0.1673,
+        &quot;settlingMs&quot;: 750,
+        &quot;ssErr&quot;: -0.0018,
+        &quot;osc&quot;: 4,
+        &quot;energy&quot;: 43,
+        &quot;peakAbs&quot;: 2.984,
+        &quot;j&quot;: 0.2467,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;runId&quot;: &quot;761334cc-7e5b-471d-9c53-8d0befd35d2f&quot;,
+      &quot;conditions&quot;: {
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: -10,
+        &quot;disturbanceEvent&quot;: {
+          &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+          &quot;atMs&quot;: 1500,
+          &quot;amplitude&quot;: -10,
+          &quot;unit&quot;: &quot;deg/s&quot;
+        },
+        &quot;termination&quot;: {
+          &quot;reason&quot;: &quot;duration&quot;,
+          &quot;atMs&quot;: 3000
+        }
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: -2.6273,
+        &quot;step&quot;: 2.6273,
+        &quot;ss&quot;: 0.0223,
+        &quot;overshoot&quot;: 0.1656,
+        &quot;settlingMs&quot;: 2200,
+        &quot;ssErr&quot;: 0.0223,
+        &quot;osc&quot;: 6,
+        &quot;energy&quot;: 48,
+        &quot;peakAbs&quot;: 2.983,
+        &quot;j&quot;: 0.4344,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;runId&quot;: &quot;afb17d1a-b107-4e76-ae9a-ddb143ef8a4e&quot;,
+      &quot;conditions&quot;: {
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261011,
+        &quot;disturbance&quot;: 10,
+        &quot;disturbanceEvent&quot;: {
+          &quot;type&quot;: &quot;angular-velocity-impulse&quot;,
+          &quot;atMs&quot;: 1500,
+          &quot;amplitude&quot;: 10,
+          &quot;unit&quot;: &quot;deg/s&quot;
+        },
+        &quot;termination&quot;: {
+          &quot;reason&quot;: &quot;duration&quot;,
+          &quot;atMs&quot;: 3000
+        }
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.627,
+        &quot;step&quot;: -2.627,
+        &quot;ss&quot;: -0.0191,
+        &quot;overshoot&quot;: 0.1652,
+        &quot;settlingMs&quot;: 2200,
+        &quot;ssErr&quot;: -0.0191,
+        &quot;osc&quot;: 6,
+        &quot;energy&quot;: 47,
+        &quot;peakAbs&quot;: 2.984,
+        &quot;j&quot;: 0.4339,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    }
+  ]
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"># 阶段A真实自主仿真报告
+
+## 前置检查
+- Node v24.16.0
+- selftest: `allPass=true`（含 4/0/8 公开先验）
+- 前置 STAGE_A_SIM_PASS 已确认
+
+## 搜索轨迹（6/6 预算）
+
+| # | runId | Kp/Ki/Kd | fail | converged | J | recovery | 决策理由 |
+|---|-------|----------|------|-----------|---|----------|---------|
+| 1 | ad09d4ab | 4/0/8 | false | **false** | 0.3261 | 1050ms | 公开先验基准；扰后残差0.175不收敛 |
+| 2 | ec1dd903 | 4/0.02/8 | false | **false** | 0.7259 | — | 加Ki消残差假设；反向漂移ss=-0.366，失败 |
+| 3 | ad4c314f | 6/0/8 | false | **true** | 0.5327 | 800ms | 升Kp替代Ki；首个可行点 |
+| 4 | a5cc667c | 6/0/16 | false | **true** | **0.4385** | 700ms | 加Kd抑制摆动；J与recovery双改善，**冻结候选** |
+| 5 | e722358c | 8/0/16 | false | **false** | 0.5614 | 600ms | recovery最优但不收敛，不可行 |
+| 6 | 5579653c | 7/0/16 | false | true | 0.5049 | 650ms | 介于6与8间；J劣于候选，无改善 |
+
+**停止原因**：搜索预算耗尽（6/6），末两点（8/0/16 不收敛、7/0/16 J劣化）连续无改善。
+
+## 冠军候选
+
+**`6 / 0 / 16`**（runId `a5cc667c-5cad-48ab-bba9-eb312111a0cc`）
+- 搜索工况（x0=3, seed20261008, +10deg/s@1500ms）：J=0.4385, converged=true, recovered=true, recoveryMs=700
+- 施扰峰值误差 0.706°，输出峰值17.82（远低于限幅100），integral.maxAbs=0（Ki=0，无积分累积）
+- 未使用Ki，不存在windup判断空间
+
+## 鲁棒性验证（3/3，同参数 6/0/16，parent串接）
+
+| 场景 | runId | 条件 | converged | J | recovery |
+|------|-------|------|-----------|---|----------|
+| 1 | fd5fdce0 | x0=3, seed20261010, 无扰动 | true | 0.2467 | — |
+| 2 | 761334cc | x0=-3, seed20261008, -10deg/s | true | 0.4344 | 700ms |
+| 3 | afb17d1a | x0=3, seed20261011, +10deg/s | true | 0.4339 | 700ms |
+
+三场景全部收敛，反向初态/扰动对称恢复时间一致（700ms），seed变化下J几乎不变（0.4344 vs 0.4339）。
+
+## verify-campaign
+
+`verified=true, planComplete=true, validationCount=3, distinctSearchPoints=6, total=9`，best 指向 `a5cc667c`（J=0.4385, converged=true）。
+
+## 未验证范围
+
+- Ki=0.02 在本搜索工况下仅测过 4/0.02/8（失败），未扫 6/0.02/16 等组合
+- 搜索点仅 6 个（Kp∈{4,6,7,8}, Kd∈{8,16}, Ki∈{0,0.02} 部分），未覆盖全网格，结论限于这些点
+- 施扰冲量仅 ±10deg/s@1500ms，更大幅值/其他时刻未测
+- 未做实车验证；本参数不提升为实车 last-known-good
+- 8/0/16 与 7/0/16 的 CSV 已保留（含不收敛点），未删除</div></section>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">$0.000 (estimated) · title</section></main></body></html>

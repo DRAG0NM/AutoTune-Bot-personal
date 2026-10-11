@@ -1,0 +1,84 @@
+
+> autotune-bot@0.1.0 test
+> node --test
+
+✔ between-sample fall survives CSV round trip and is never a feasible candidate (96.0683ms)
+✔ fixed seed is reproducible; a new seed changes the data (3.0627ms)
+✔ normal candidate stays converged after failure fix (0.7332ms)
+✔ CSV uses named ms column and preserves short excursions (2.5852ms)
+✔ CSV rejects invalid numbers, missing cells, and duplicate/decreasing times (9.3042ms)
+✔ metrics cannot report success for NaN, stale timestamps, or changing target (1.2406ms)
+✔ invalid trial options do not run or create evidence (647.6966ms)
+✔ campaign evidence records conditions, source identity and decisions (61.872ms)
+✔ grid with only nonconverged candidates reports no optimum, Infinity stays explicit (53.5481ms)
+✔ protocol rejects malformed gains and empty/out-of-range telemetry fields (0.4546ms)
+✔ late single in-band sample is not convergence; energy uses actual intervals (0.2084ms)
+✔ replay cannot claim supplied gains and grid cannot silently drop malformed tokens (98.96ms)
+✔ campaign export includes failures, recomputes CSV and rejects tampering (226.7168ms)
+✔ campaign verifier rejects controller identity that differs from the frozen plan (179.6759ms)
+✔ campaign rejects duplicate points, invalid parent and changed search conditions before writing (285.2464ms)
+✔ non-sim campaign cannot contaminate sim evidence and declared plan budgets are enforced (283.8566ms)
+✔ trial JSON and persisted index agree on decision eligibility (94.5767ms)
+✔ serial dry-run is not eligible and never creates a last-good state (72.6437ms)
+✔ rollback refuses an unverified default before loading any serial device (66.3631ms)
+✔ diagnostics keeps zero metrics zero and integrates irregular intervals (1.2376ms)
+✔ signed mean cannot hide tail oscillation and no recovery is invented (1.418ms)
+✔ disturbance peak excludes large initial angle, unavailable events and integral are explicit (0.5399ms)
+✔ CSV-only diagnostic does not invent errInt or overwrite input/output (200.3157ms)
+✔ fake transport executes the host sequence but reports Stop/Start state as unknown (10.0218ms)
+▶ open, write, and drain failures are reported without claiming device state
+  ✔ open failure (0.6931ms)
+  ✔ write failure (1.8643ms)
+  ✔ drain failure (0.9313ms)
+✔ open, write, and drain failures are reported without claiming device state (4.2275ms)
+▶ serial operation timeouts bound open, write, drain, and close callbacks
+  ✔ open callback never arrives (14.3658ms)
+  ✔ write callback never arrives (30.9118ms)
+  ✔ drain callback never arrives (31.7288ms)
+  ✔ close callback never arrives (523.3781ms)
+✔ serial operation timeouts bound open, write, drain, and close callbacks (601.8763ms)
+✔ missing Stop acknowledgement refuses parameter writes and Start with unknown device state (14.2979ms)
+✔ set-parameter path refuses to write gains when Stop is unconfirmed (16.2488ms)
+✔ missing Start acknowledgement refuses sampling continuation and heartbeat (15.7847ms)
+✔ standalone Start without acknowledgement refuses sustained heartbeat and closes (31.7733ms)
+✔ invalid serial gains are rejected before any port is constructed (0.3978ms)
+✔ parameter preparation interruption refuses gains and removes signal listeners (0.3472ms)
+✔ Start preparation interruption refuses sustained heartbeat and cleans up (15.1585ms)
+▶ synchronous driver exceptions are bounded and reported
+  ✔ openThrows (0.2587ms)
+  ✔ writeThrows (0.5484ms)
+  ✔ drainThrows (0.2755ms)
+✔ synchronous driver exceptions are bounded and reported (1.4106ms)
+✔ ACK timeout while a write is hung is handled without an unhandled rejection (45.4137ms)
+▶ telemetry faults abort sampling and attempt final Stop
+  ✔ /首样本超时/ (0.9974ms)
+  ✔ /断流超时/ (0.6195ms)
+  ✔ /tick/ (0.5103ms)
+  ✔ /角度越限/ (0.9889ms)
+✔ telemetry faults abort sampling and attempt final Stop (3.8971ms)
+✔ cleanup close errors cannot be reported as successful set or Stop (0.6157ms)
+✔ missing slider acknowledgement prevents Start and closes the transport (11.2352ms)
+✔ interrupt during preparation prevents parameter writes and Start (0.6318ms)
+✔ telemetry completeness rejects truncation, large gaps, delayed start, and tick anomalies (0.2037ms)
+✔ unexpected close during sampling aborts the trial and keeps device state unknown (0.6298ms)
+✔ start session stop is idempotent and an emergency stop reports unknown state (13.1027ms)
+✔ start session heartbeat failure wakes the waiter and cleans up the host transport (31.9363ms)
+✔ baseline controller is byte-equivalent to the default simulation (6.1908ms)
+✔ conditional integral oracle covers exact boundary, trigger, and release (0.3716ms)
+✔ derivative filter uses the declared 20ms first-order recurrence (0.2209ms)
+✔ controller configuration rejects invalid variants (0.3211ms)
+✔ identity pressure exactly reproduces frozen B CSV bytes (12.1293ms)
+✔ dead zone and lag obey independent one-step plant oracle (1.4835ms)
+✔ measurement delay repeats initial angle then shifts true-state history (2.1947ms)
+✔ invalid pressure and non-sim use reject before creating evidence (317.838ms)
+✔ t=0 is exact initial state and final state follows exactly N plant intervals (1.8554ms)
+✔ control and disturbance act on the following interval, terminal does not integrate (1.3243ms)
+✔ last-good state distinguishes defaults, legacy values, invalid data, and explicit verification (18.5806ms)
+ℹ tests 68
+ℹ suites 0
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2080.4836

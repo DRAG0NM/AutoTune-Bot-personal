@@ -1,0 +1,249 @@
+{
+  "files": [
+    {
+      "path": ".agh/skills/pid-tuning/SKILL.md",
+      "bytes": 4891,
+      "sha256": "5d583a6a53f6b2fb4dc4dcc58b292eedea7857c1cbf88d7205f4d058bf10d22b"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 566,
+      "sha256": "37ab54df5cb5013461350f4a740c46ff30aa1231f46d1fdcc9852cb7d1956add"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9535,
+      "sha256": "4bf60077576c47d054c9f2d1aeb6d25abb676f13eaec165e53ab582fcba753eb"
+    },
+    {
+      "path": "bridge/backends/replay.js",
+      "bytes": 2623,
+      "sha256": "9bc8303e7ec7449c75d30610027e72265461c2e574f3f2436eb660d7fac681d7"
+    },
+    {
+      "path": "bridge/backends/sim.js",
+      "bytes": 8532,
+      "sha256": "fce03b6ba2ed31e3ccb0c75f762d976ef6fdf85a11909f835fd08fe606308d03"
+    },
+    {
+      "path": "bridge/cli.js",
+      "bytes": 20276,
+      "sha256": "54a58774bb3b147247f2b3a657158f957838952fb0c4e8c0ece70d1e84c40625"
+    },
+    {
+      "path": "bridge/lib/config.js",
+      "bytes": 6008,
+      "sha256": "218e1b5649cae83ef851726ff6284ac43207328973fa1a2c32dd15fb5685c568"
+    },
+    {
+      "path": "bridge/lib/metrics.js",
+      "bytes": 7582,
+      "sha256": "e7b8d65520e7ee8d350210f4d0e4a2c6dbf156d608d2ebabe3b47457b5317d63"
+    },
+    {
+      "path": "bridge/lib/protocol.js",
+      "bytes": 5200,
+      "sha256": "eb3425f2cc8bf3ce7d80a3e2ddddea9d62aa6f37f7f57a7d3fcecd16bcf29cd2"
+    },
+    {
+      "path": "bridge/lib/store.js",
+      "bytes": 2739,
+      "sha256": "f03fdd52d6b61021fa114997c7c063486dc18fe0f18ee7092ea57ae447cefe7d"
+    },
+    {
+      "path": "configs/bridge.example.json",
+      "bytes": 3173,
+      "sha256": "6dcf79ca31d525372b70964ade066a8d86449a034e3bb09a4276ac94aaca425d"
+    },
+    {
+      "path": "docs/design_decisions.md",
+      "bytes": 10745,
+      "sha256": "196ce09e71302448606e164a03f451c3a73f61c665be7e17d01cbb41fbb17004"
+    },
+    {
+      "path": "docs/experiment_protocol.md",
+      "bytes": 4224,
+      "sha256": "ae42987a02e2520f4296e6a5875ae193c426a7408ae42105d540723e6e053a6a"
+    },
+    {
+      "path": "evidence/01_agh/README.md",
+      "bytes": 1606,
+      "sha256": "7c2fddf1c1cf369131f6f5a0d2900f14551201a7813a6e57b2b6fd70254ca0c8"
+    },
+    {
+      "path": "evidence/06_testcases/README.md",
+      "bytes": 1380,
+      "sha256": "8e43a3e74b1888f41cd4f25391e5c054b17eb90a0b8ba72f0938ef5bf47870af"
+    },
+    {
+      "path": "package.json",
+      "bytes": 792,
+      "sha256": "bdb013203610f8bdff4e9c4f4784ffb679d795267595390eb21ef7615c829d91"
+    },
+    {
+      "path": "runs/README.md",
+      "bytes": 1024,
+      "sha256": "3e97f9f94e2c0c9631955d841bdb0bb80c228d859ee95bf1d6c693a8fb7d4e19"
+    },
+    {
+      "path": "tools/scan.js",
+      "bytes": 4978,
+      "sha256": "fe5f907c9040676b779a9e8c20e18aa8a725bf611f0e2ebc5beefaafdf9f69c8"
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "bytes": 343,
+      "sha256": "3a65875d26c1ebba78c9ae750ed129d14d229616dfbffcc1c9c3eb8e3e9cee9b"
+    },
+    {
+      "path": "test/bridge.test.js",
+      "bytes": 6831,
+      "sha256": "7e2deeb076d226644a6cc4b3b7712d3bc61b1a55ce1af9d7e15042355c0b9f3d"
+    },
+    {
+      "path": "tools/verify-campaign.js",
+      "bytes": 3898,
+      "sha256": "5307e59550394e7e21eb721173e392ec9454117711c84f6713603604ceab180b"
+    },
+    {
+      "path": "docs/optimization-review-20261010.md",
+      "bytes": 7745,
+      "sha256": "92c7eae6507bbb752a125b4a525c6b636d9e805438b14285ee11ee43f213939b"
+    },
+    {
+      "path": "docs/publication-proposal-20261010.md",
+      "bytes": 2658,
+      "sha256": "874341369c96a8bd181a5032816afe95ebdb96772eabb0b4979ad15b4a466726"
+    },
+    {
+      "path": "evidence/05_validation/report.md",
+      "bytes": 4981,
+      "sha256": "d630b0469d8a494dc2e58782d3f006d7e08b7c102a795f6c64cd170c8c87d15a"
+    },
+    {
+      "path": "evidence/05_validation/grid-v2.3-ki0.json",
+      "bytes": 8734,
+      "sha256": "7707bd17fe785496166b2fd5756c39144fd13e20b8b3f1f7b381e29ace81c5b2"
+    },
+    {
+      "path": "evidence/06_testcases/selftest-v2.3.json",
+      "bytes": 7735,
+      "sha256": "988e294198fb982d3a3245ee5e27280704cdb74a1a3256b278367dd7391209b1"
+    },
+    {
+      "path": "evidence/01_agh/agnes-20261010-a.jsonl",
+      "bytes": 366455,
+      "sha256": "f346ae9fcbe09bd93617f32edb67d52db164741517a428d4949e143c33c82fc4"
+    },
+    {
+      "path": "evidence/01_agh/agnes-20261010-a.html",
+      "bytes": 111334,
+      "sha256": "3c79541087ca12d6e4988edbaf3ad21f2df9d7b95c0023cca51f1ff0fd9ad18b"
+    },
+    {
+      "path": "evidence/01_agh/agnes-20261010-a-audit.json",
+      "bytes": 606,
+      "sha256": "5f73f358c2538ca3da451f3e32247d9055f08c2fd14cbc5c210502865d35195c"
+    },
+    {
+      "path": "evidence/01_agh/source-v2.3.zip",
+      "bytes": 30841,
+      "sha256": "f574af7726a8fc6014291a1dc27dfc8933c7666810ace071969d14bad592c39e"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/index.jsonl",
+      "bytes": 18487,
+      "sha256": "dfb4e834a9088bbfc14aad1e0ff045f9f4bb8e01c45e9e69a765f80abfe3fe31"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/README.md",
+      "bytes": 1051,
+      "sha256": "3f523438a77cca15c47da427c8b7fed480505af00b7c4c455859cb3b3d441677"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-47-55-409Z_d144a097_sim.csv",
+      "bytes": 1712,
+      "sha256": "e04c1f13d2984758e1604c55b989722478dc0ae9efe81bd4723411466b019493"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-48-32-153Z_4ef64e0b_sim.csv",
+      "bytes": 2054,
+      "sha256": "084de3ef82def8c0a315d7f45a3bb7e19409b04a8beeb423c4245cdcef982964"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-49-06-919Z_8ddfd036_sim.csv",
+      "bytes": 1753,
+      "sha256": "7a01ca1531022a23158076adbbfbbd10e49d8cd94eb5b221724024127a442b8e"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-50-51-299Z_744ad2cf_sim.csv",
+      "bytes": 1701,
+      "sha256": "9542f83b6fbf77511e8c9b3ff857e79c14805c41551d9a534cfdd5a04d095396"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-51-46-338Z_4dcf095e_sim.csv",
+      "bytes": 1831,
+      "sha256": "a662e086d87f1b8d750f9b9e7d6e7e445333634de80090f68b10aede87328480"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-52-22-850Z_1d2467f5_sim.csv",
+      "bytes": 1703,
+      "sha256": "cb68d42f37ab76ea55db45eb2af32fa2b267c2de8688ed92bad8dd853de5d989"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-54-06-067Z_f590611d_sim.csv",
+      "bytes": 1755,
+      "sha256": "cc4c3a897a6959076bf0beb1fc4b74d0058c5f8aae8eab6f0a6495880ec80ab9"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-54-36-176Z_24f8068a_sim.csv",
+      "bytes": 1745,
+      "sha256": "be512e01a52539c62931e99e090472d696de16c33da37b0ec5e8a39efe4c5236"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-55-06-188Z_85f53648_sim.csv",
+      "bytes": 1723,
+      "sha256": "fdce0a47729e9064ad82f240100d9e851b0f7832f1946ad99e8416036e61320c"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-55-32-947Z_92308c8a_sim.csv",
+      "bytes": 1694,
+      "sha256": "8a28ef9f84916674aee3ce182a3c326f7cf520c2bdf559dd07396f79151dfaad"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-55-59-676Z_b639db09_sim.csv",
+      "bytes": 1778,
+      "sha256": "476d4a9ac27505160c735b32c56b58d2938832b502076c94e2e0f4ec96a5338d"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-56-27-413Z_bca06ce4_sim.csv",
+      "bytes": 1764,
+      "sha256": "8e110b6f63d26ce08d147856b95c65834e7a6133263d99136eb3cdd513e31dac"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/run_2026-10-10T00-56-47-003Z_abebf807_sim.csv",
+      "bytes": 1720,
+      "sha256": "47ab624ead2c5724ae026c6fe32506abee345a957771ad956058e376ca753b4f"
+    },
+    {
+      "path": "evidence/05_validation/agnes-20261010-a/summary.json",
+      "bytes": 3270,
+      "sha256": "3c2946a7c282305fe314f1c76c0267eb0d04c8c3bb6a834f074fdfd9747c5350"
+    },
+    {
+      "path": "项目优化与仿真复核报告-20261010.md",
+      "bytes": 4613,
+      "sha256": "38fdda95d5d41cfc3e9edb027871d7150ce50dda23eae43675f46648926f32db"
+    }
+  ],
+  "exclude": [
+    "runs/index.jsonl",
+    "runs/run_*.csv",
+    ".local-review/",
+    "AGH source",
+    "credentials",
+    "state",
+    "personal config"
+  ],
+  "status": "Prepared only; no stage, commit or push"
+}

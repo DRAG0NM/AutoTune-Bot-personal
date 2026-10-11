@@ -1,0 +1,16 @@
+{
+  "ki": 0.02,
+  "row": {
+    "kp": 4,
+    "kd": 8,
+    "fail": false,
+    "converged": false,
+    "overshoot": 0.6621,
+    "settlingMs": "Infinity",
+    "osc": 2,
+    "ssErr": 0.2421,
+    "energy": 73,
+    "j": 0.7172
+  },
+  "exit": 0
+}

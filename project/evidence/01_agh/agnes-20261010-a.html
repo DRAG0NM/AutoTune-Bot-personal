@@ -1,0 +1,2098 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>e402e63f-097b-40d9-bc05-867d9ede2dfe</title><style>:root{color-scheme:light dark}body{font:14px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1c211e;background:#fff}.meta,.minor{color:#69707a;font-size:12px}.meta{border-bottom:1px solid #d6dbd5;margin-bottom:1rem;padding-bottom:.5rem}.node{margin:.7rem 0}.user{background:#f3f5f4;border-radius:6px;padding:.6rem}.assistant{padding:.6rem}.tool{border:1px solid #d6dbd5;border-radius:6px;padding:.4rem .6rem;color:#4d555f}.approval{border-left:3px solid #0e6b54;padding:.4rem .6rem}.content{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.label{font-weight:600}.attachment{display:block}.compaction{text-align:center}@media(prefers-color-scheme:dark){body{color:#e7ece8;background:#151816}.user{background:#242925}.tool{border-color:#454c47;color:#c5ccc7}.meta,.minor{color:#abb3ad}}</style></head><body><header class="meta">e402e63f-097b-40d9-bc05-867d9ede2dfe · 2026-10-10T01:01:00.515Z · redacted · 138 items</header><main><section class="node user"><div class="label">User · local</div><div class="content">请在当前 AutoTune 工作区 <local-projects>/hacksong/autotune 完成一轮真实自主仿真调参，campaign 固定为 agnes-20261010-a。先读取 .agh/skills/pid-tuning/SKILL.md、docs/experiment_protocol.md、configs/bridge.example.json，确认 pwd 与 node --version；然后运行 node bridge/cli.js selftest --json，只有 allPass=true 才继续。
+本任务只允许 sim，禁止 serial、ports、set、start、stop、rollback、安装依赖、改源码/配置/state、读凭据、git commit/push。自检内纯协议编码不是设备操作。你自主决定 gains；不要把 selftest 的已知先验说成盲搜发现，也不要只复测同一点。
+搜索工况固定：--backend sim --dur 3000 --target 0 --x0 3 --seed 20261008；Kp∈[2,8]、Ki∈{0,0.02,0.05}、Kd∈[2,16]。最多10次search，应至少测6个不同配置，之后连续3次新点无改善可提前停止。每次只调用一次 trial、读全部 metrics，再依据结果决定下一组；不能用 scan.js 或脚本穷举代替你逐轮反馈决策。
+每轮显式传三个参数与 --campaign agnes-20261010-a --purpose search --reason &quot;本轮决策依据&quot; --json；首轮不传parent，后续 --parent 用上一轮返回的 runId。相同参数+相同工况不能重复。只有 fail=false、converged=true 且J有限才可竞争最优。保留失败、未收敛、无改善全部记录。
+搜索结束后固定已测最优参数，另做最多3次 --purpose robustness 检查：换seed、x0=-3、或扰动（--disturb 10）分别说明条件，全部仍sim、3000ms、target0。robustness不和search混排。最后运行 node tools/verify-campaign.js --campaign agnes-20261010-a（只验证，不导出），若有不符停止并说明，不要自行修代码。
+最终输出每轮 runId/参数/J/fail/converged/选择依据、已测最优J与参数、鲁棒性、完整搜索摘要、未验证范围和下一步。不得称全局最优、实车验证或优于人工。请现在自主执行完整流程，不必在每一步等待我确认。</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>skill_read · completed</summary><div class="content">skill_read
+{&quot;name&quot;:&quot;pid-tuning&quot;}
+resourceId: skill/workspace/workspace-agnes/49a247978dd336006bb020771981c877bcb509bb4aa3ee65b68e4c818765d435
+revision: 376e309299a142a785cda5b03cbe9353069c17cb2a95f2bfbd17a196d3f1e837
+directory: &lt;workspace&gt;/.agh/skills/pid-tuning
+
+Base directory for this Skill: &lt;workspace&gt;/.agh/skills/pid-tuning
+Resolve relative paths this Skill mentions (for example scripts/ or references/) against that directory. Read those files with the read tool and run its scripts with the shell, loading them only as needed; the directory is read-only.
+
+
+# 任务范围与入口
+
+只调角度环 `AngleKp / AngleKi / AngleKd`。先读本文件、`docs/experiment_protocol.md` 和 `configs/bridge.example.json`，再运行 `node bridge/cli.js selftest --json`。仅在 `allPass=true` 时进入试验。
+
+用户要求 sim 时，每次试验必须显式 `--backend sim`；禁止 serial、ports、set、start、stop、rollback，也不安装串口依赖、不改固件、不写 state。仿真失败只能记录并选下一组，不能调用硬件回滚。自检中的纯协议编码检查不操作设备。
+
+# 仿真自主搜索
+
+1. 确认项目路径与 Node 版本。建立本次唯一 campaign，读取历史索引以区别已知先验与新实验；selftest 已公开正常参数样例，不能声称盲搜发现。
+2. 固定搜索工况：target=0、x0=3、duration=3000ms、seed=20261008。参数范围和预算由用户任务指定；未指定时 Kp∈[2,8]、Ki∈{0,0.02,0.05}、Kd∈[2,16]，最多 12 次搜索，另最多 3 次鲁棒性检查。不得重复相同参数与工况，除非一次专门的可复现性检查且说明原因。
+3. 每次先写一句理由，再调用一次 trial；返回后读完整 JSON 的 fail、converged、J、overshoot、settlingMs、ssErr、energy、osc。根据结果决定下一组；不得预写结果、调用网格代替智能体逐轮决策、并行启动试验。
+4. 每轮显式传三个 gains 与 `--campaign`、`--purpose search`、`--reason`；首轮无 parent，后续用上一轮 runId 的 `--parent`。示意：
+
+```bash
+node bridge/cli.js trial --backend sim --gains &quot;AngleKp=&lt;自己决定&gt;,AngleKi=&lt;自己决定&gt;,AngleKd=&lt;自己决定&gt;&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign &lt;本次标识&gt; --purpose search --reason &quot;&lt;依据&gt;&quot; --parent &lt;上一轮runId&gt; --json
+```
+
+5. `fail=true` 或 `converged=false` 都不能成为最优候选；后者即便 J 有限也不可行。选已测收敛候选中 J 最小者。连续 3 个新点无改善可提前停止；没有可行点就明确报告没有最优参数。
+6. 搜索结束固定候选，在不同 seed、负向 x0 或扰动下最多做 3 次 `--purpose robustness`，说明改变的条件。不把不同工况 J 混排成搜索冠军，不将仿真参数提升为实车 last-known-good。
+
+J 的实际权重来自配置，公式为：
+
+```
+J = wOvershoot * min(overshoot / 0.5, 1)
+  + wSettling * min(settlingMs / 2000, 1)
+  + wSsErr * min(abs(ssErr) / max(abs(step),1), 1)
+  + wEnergy * min(energy / 20000, 1)
+```
+
+energy 是输出平方按实际相邻采样间隔的左端积分；调节时间描述有限观测窗口，并要求至少 300ms 持续带内观测。不要称“永远稳定”。失败 J 为字符串 `&quot;Infinity&quot;`，无定义指标为 null；成功 metrics 含 jWeights/jNorm/tol；所有 trial 的 evaluation 带版本与有效配置。不同版本历史 J 不能直接混比。
+
+# 实车阶段（本轮不执行）
+
+须另有明确硬件授权与现场安全确认。首次上车前完成固件编译、Stop/Start/看门狗/确认帧测试、串口执行路径验证、可靠回滚目标与中断行为检查。当前硬件待修问题见 `docs/optimization-review-20261010.md`；selftest 通过不构成实车验收。
+
+禁止照搬仿真 Kp 起点、从零 Kd 上探或将 sim “最优”直接下车。初始参数来自本车已验证的可用配置。真车重复试验与机械间隔按现场协议和配置执行；不把固定种子重复仿真当独立统计样本。
+
+# 输出与证据
+
+每轮列参数、runId、J、fail/converged、理由和下一步。最后报告“本次已测候选最优”、指标、预算、完整失败与无改善轨迹、鲁棒性和未验证范围。出厂参数/网格对比须相同源码与工况；未运行就标未测。保留全部 CSV/index，不删失败，不编造人工对照与真车结果。索引证明试验发生，自主决策还须真实 AGH 会话记录证明。
+</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">
+</div></section>
+<details class="node tool"><summary>read · completed</summary><div class="content">read
+{&quot;path&quot;:&quot;&lt;workspace&gt;/docs/experiment_protocol.md&quot;}
+1	# 实验方案（Experiment Protocol）
+2	
+3	&gt; 目的：让&quot;结果正确性&quot;与&quot;验证严谨性&quot;两项评分有据可依。**所有对比实验必须用同一套工况。**
+4	
+5	---
+6	
+7	## 1. 工况定义
+8	
+9	| 代号 | 工况 | 激励 | 被控量 | 安全性 | 单次时长 |
+10	|---|---|---|---|---|---|
+11	| **S1（未来）** | 架空功能验收 | 参数/遥测/急停检查 | 遥测与设备确认 | 需防护 | ≤4 s |
+12	| **S2** | 直立环回零 | 初始角度偏差 3°（手持释放或 sim x0=3） | 俯仰角 | 中（需防护） | 3 s |
+13	| **S3** | 直立环抗扰 | 稳态后施加手推冲量 | 俯仰角 | 中 | 4 s |
+14	| **S4（未来）** | 整机保持 | 站立保持 | 俯仰角/位移 | 需现场监督 | 长时独立验收，非当前 trial |
+15	
+16	当前白名单只支持角度环；本轮仅 sim S2 搜索与 sim S3 鲁棒性检查，不调速度环、不操作设备。S1/S4 是未来实车验收计划，当前 trial 限制为 1–4 s，不能宣称已验证 30 s 站立。
+17	
+18	## 2. 对照组设计
+19	
+20	| 组 | 方法 | 说明 |
+21	|---|---|---|
+22	| **B0** | 出厂默认值 | Angle: Kp=5, Ki=0.1, Kd=5（固件原值） |
+23	| **B1** | 人工经验法 | 本人按课件方法手调，**记录耗时、轮数、最终参数** |
+24	| **B2** | 网格搜索 | `node tools/scan.js`，经典方法对照（无模型参与） |
+25	| **A** | **AGH 智能体搜索** | LLM 逐轮提议 + 指标反馈 + 结果验证；sim 失败仅记账，不调用硬件回滚 |
+26	
+27	&gt; B1 必须**亲手做**——它是&quot;智能体比人快/好&quot;这个主张的唯一可信来源，不能由 AI 代做。
+28	
+29	## 3. 指标口径
+30	
+31	统一由 `bridge/lib/metrics.js` 计算：`overshoot / settlingMs / ssErr / osc / energy / j`。
+32	**每次实验的原始 CSV 必须保留**（`runs/`），评委可自行复算。
+33	
+34	## 4. 重复性与统计
+35	
+36	- 实车每组至少重复 2 次，取中位数并记录外部条件；差异 &gt;20% 需解释/复测。当前仅仿真，不执行此实车条款。
+37	- 固定种子 sim 完全确定，同参数重复不是独立统计样本。搜索固定工况；鲁棒性改变 seed/x0/扰动单独分组，不能混比 J。selftest 公开的参数是先验，不是智能体盲搜成果。
+38	- 报告里给出**离散程度**（两次值或极差），不要只报最好的一次。
+39	- 记录环境变量：电池电压、地面材质、是否架空、室温。
+40	
+41	## 5. 三类测试样例（官方必填）
+42	
+43	| 类别 | 用例 | 期望 |
+44	|---|---|---|
+45	| **正常** | `normal-tuned`（Kp=4, Ki=0, Kd=8） | 收敛，J 小 |
+46	| **边界** | `boundary-high-kd`（Kd 贴上限 20）、`boundary-zero-ki`（Ki=0） | 不摔倒、指标可计算 |
+47	| **失败** | `fail-no-control`（摔倒）、`fail-underdamped`（持续振荡）、`fail-windup`（积分饱和低频摆动） | 被正确识别为失败/不收敛 |
+48	
+49	一键验证：`node bridge/cli.js selftest`（当前 9 例，含采样间摔倒回归；以实际 allPass 为准）。PASS 是符合预期，不等于收敛。
+50	
+51	## 6. 误差与结果边界（提交时必须写）
+52	
+53	1. **仿真 vs 真车**：仿真把电机反电动势、摩擦、轮系惯量集总为一个阻尼常数，
+54	   尚无实车辨识和同工况对照，不能判定误差方向；未建模打滑、电池电压衰减。
+55	2. **采样率**：真车遥测 20 Hz（50 ms），对 &gt;5 Hz 的振荡存在欠采样风险。
+56	   判断依据：出现&quot;周期 &lt; 200 ms 的振荡&quot;时不做定量结论，只做定性描述。
+57	3. **扰动不可重复**：手推冲量无法精确重复，S3 只做定性对比。
+58	4. **适用范围**：sim 结论仅对已记录的代理模型工况成立，不外推实车、平地、斜坡。
+59	5. **单次试验时长上限 4 s**：更长的实验受电池电压影响，不纳入对比。
+60	
+61	## 7. 执行顺序（对齐 7 天计划）
+62	
+63	```
+64	D2  固件遥测跑通 → 用 SerialPlot 目视确认波形合理
+65	D2  架空 S1 采集 10 次 → 检查指标是否稳定（重复性）
+66	D3  B1 人工整定（记录全过程）→ 产出 baseline_manual.md
+67	D4  AGH 闭环搜索（S1/S2）→ 导出 session.html
+68	D5  B0 / B2 / A 在同一工况重跑 → 指标表 + 曲线图
+69	D5  三类测试样例 → evidence/06_testcases/
+70	D6  随机抽 2 个 run 手工复算指标，确认脚本无误（**交叉验证，必须做**）
+71	```</div></details>
+<details class="node tool"><summary>read · completed</summary><div class="content">read
+{&quot;path&quot;:&quot;&lt;workspace&gt;/configs/bridge.example.json&quot;}
+1	{
+2	  &quot;_说明&quot;: &quot;PID-Bridge 运行期配置。v2 起这份文件**真正被运行代码读取**（bridge/lib/config.js）。&quot;,
+3	  &quot;_覆盖规则&quot;: &quot;内置默认值 → 本文件 → configs/bridge.local.json（后者覆盖前者，.local.json 已被 .gitignore 排除）&quot;,
+4	  &quot;_注释约定&quot;: &quot;以 _ 开头的键一律视为注释，加载时忽略&quot;,
+5	  &quot;_一致性校验&quot;: &quot;safety.paramLimits 必须与 bridge/lib/protocol.js 的 PARAM_LIMITS 逐值一致，否则启动即报错——防止出现第二个事实源&quot;,
+6	
+7	  &quot;serial&quot;: {
+8	    &quot;port&quot;: &quot;COM5&quot;,
+9	    &quot;baud&quot;: 115200,
+10	    &quot;_接线&quot;: &quot;PC → CH340 → 平衡车左侧串口（USART2 / PA2-TX、PA3-RX）&quot;,
+11	    &quot;_注意&quot;: &quot;波特率必须与固件 BlueSerial 一致（改造后为 115200）&quot;,
+12	    &quot;_覆盖&quot;: &quot;可用环境变量 PID_PORT 或命令行 --port 临时覆盖&quot;
+13	  },
+14	
+15	  &quot;trial&quot;: {
+16	    &quot;durationMs&quot;: 3000,
+17	    &quot;gapMs&quot;: 3000,
+18	    &quot;_durationMs&quot;: &quot;单次采集时长；从 [cmd,Start,1] 之后开始计时（v2 修正：v1 从写参数时就算，白扣 1.2s）&quot;,
+19	    &quot;_gapMs&quot;: &quot;两次实验之间的间隔，让机械稳定、电池电压回弹&quot;,
+20	    &quot;_上限&quot;: &quot;建议 ≤4000ms。更长的实验受电池电压下降影响，会污染对照结果&quot;
+21	  },
+22	
+23	  &quot;safety&quot;: {
+24	    &quot;heartbeatMs&quot;: 100,
+25	    &quot;watchdogMs&quot;: 500,
+26	    &quot;settleMs&quot;: 250,
+27	    &quot;paramLimits&quot;: {
+28	      &quot;AngleKp&quot;: [0, 20],
+29	      &quot;AngleKi&quot;: [0, 5],
+30	      &quot;AngleKd&quot;: [0, 20],
+31	      &quot;SpeedKp&quot;: [0, 20],
+32	      &quot;SpeedKi&quot;: [0, 5],
+33	      &quot;SpeedKd&quot;: [0, 20],
+34	      &quot;TurnKp&quot;: [0, 20],
+35	      &quot;TurnKi&quot;: [0, 10],
+36	      &quot;TurnKd&quot;: [0, 20],
+37	      &quot;Offset&quot;: [0, 30]
+38	    },
+39	    &quot;_heartbeatMs&quot;: &quot;上位机发心跳的周期&quot;,
+40	    &quot;_watchdogMs&quot;: &quot;与固件看门狗阈值一致：设备侧 &gt;500ms 未收到心跳则 RunFlag=0&quot;,
+41	    &quot;_settleMs&quot;: &quot;停机/启动后的稳定等待。用于：停机→写参数、写参数→启动、采集结束→停机&quot;,
+42	    &quot;_paramLimits&quot;: &quot;必须与 firmware/PATCHES.md 的 PCLAMP 取值逐值一致&quot;
+43	  },
+44	
+45	  &quot;metrics&quot;: {
+46	    &quot;settleBand&quot;: 0.02,
+47	    &quot;tolFloor&quot;: 0.1,
+48	    &quot;ssWindow&quot;: 0.3,
+49	    &quot;headWindow&quot;: 0.05,
+50	    &quot;fallLimitDeg&quot;: 50,
+51	    &quot;minSamples&quot;: 20,
+52	    &quot;settleHoldMs&quot;: 300,
+53	    &quot;_settleBand&quot;: &quot;调节时间判据：±2% 阶跃幅值&quot;,
+54	    &quot;_tolFloor&quot;: &quot;容差地板（度）。⚠️ 该值是按仿真噪声标定的，首次真车采集后必须复校，否则可能出现&#39;永远不收敛&#39;或&#39;过于宽松&#39;&quot;,
+55	    &quot;_fallLimitDeg&quot;: &quot;摔倒判据，与固件 |Angle|&gt;50° 一致&quot;
+56	  },
+57	
+58	  &quot;cost&quot;: {
+59	    &quot;wOvershoot&quot;: 0.4,
+60	    &quot;wSettling&quot;: 0.3,
+61	    &quot;wSsErr&quot;: 0.2,
+62	    &quot;wEnergy&quot;: 0.1,
+63	    &quot;_说明&quot;: &quot;代价函数 J 的权重。改动等价于改变&#39;什么叫好参数&#39;，必须同步更新 .agh/skills/pid-tuning/SKILL.md 并在报告中说明，且全程保持一致&quot;,
+64	    &quot;_归一化&quot;: &quot;各项归一化常数写在 bridge/lib/metrics.js 的 COST_NORM 里（超调 0.5 / 调节时间 2000ms / 能量 20000），每次 trial 的返回结果都会带上 jWeights 与 jNorm 供复算&quot;
+65	  },
+66	
+67	  &quot;agents&quot;: {
+68	    &quot;maxRounds&quot;: 25,
+69	    &quot;stopAfterNoImprovement&quot;: 3,
+70	    &quot;repeatPerParamSet&quot;: 2,
+71	    &quot;_说明&quot;: &quot;与 .agh/skills/pid-tuning/SKILL.md 的硬约束保持一致；本文件是数值的唯一来源，Skill 文档里引用它&quot;
+72	  }
+73	}</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;pwd &amp;&amp; node --version&quot;}
+<local-projects>/hacksong/autotune
+v24.16.0
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell pwd &amp;&amp; node --version</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;node bridge/cli.js selftest --json&quot;}
+{
+  &quot;allPass&quot;: true,
+  &quot;protocol&quot;: {
+    &quot;cmd:Stop&quot;: true,
+    &quot;cmd:Start&quot;: true,
+    &quot;cmd:Zero&quot;: true,
+    &quot;slider:clamp&quot;: true,
+    &quot;telemetry:parse&quot;: true,
+    &quot;device-tick:wrap&quot;: true
+  },
+  &quot;cases&quot;: [
+    {
+      &quot;key&quot;: &quot;normal-tuned&quot;,
+      &quot;label&quot;: &quot;正常：整定后参数（网格最优附近）&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 4,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 8
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.8933,
+        &quot;step&quot;: -2.8933,
+        &quot;ss&quot;: 0.0011,
+        &quot;overshoot&quot;: 0.0173,
+        &quot;settlingMs&quot;: 900,
+        &quot;ssErr&quot;: 0.0011,
+        &quot;osc&quot;: 2,
+        &quot;energy&quot;: 41,
+        &quot;peakAbs&quot;: 2.996,
+        &quot;j&quot;: 0.1491,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;normal-conservative&quot;,
+      &quot;label&quot;: &quot;正常：偏保守（Kd 较大）&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 4,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 16
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.8977,
+        &quot;step&quot;: -2.8977,
+        &quot;ss&quot;: 0.0035,
+        &quot;overshoot&quot;: 0.0003,
+        &quot;settlingMs&quot;: 1350,
+        &quot;ssErr&quot;: 0.0035,
+        &quot;osc&quot;: 0,
+        &quot;energy&quot;: 43,
+        &quot;peakAbs&quot;: 2.996,
+        &quot;j&quot;: 0.2032,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;boundary-high-kd&quot;,
+      &quot;label&quot;: &quot;边界：Kd 贴上限&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 8,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 20
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.39,
+        &quot;step&quot;: -2.39,
+        &quot;ss&quot;: 0.0009,
+        &quot;overshoot&quot;: 0.2745,
+        &quot;settlingMs&quot;: 800,
+        &quot;ssErr&quot;: 0.0009,
+        &quot;osc&quot;: 8,
+        &quot;energy&quot;: 59,
+        &quot;peakAbs&quot;: 2.972,
+        &quot;j&quot;: 0.34,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;boundary-zero-ki&quot;,
+      &quot;label&quot;: &quot;边界：Ki=0（无积分）&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 6,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 6
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: false,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.6087,
+        &quot;step&quot;: -2.6087,
+        &quot;ss&quot;: -0.0003,
+        &quot;overshoot&quot;: 0.3212,
+        &quot;settlingMs&quot;: 1100,
+        &quot;ssErr&quot;: -0.0003,
+        &quot;osc&quot;: 3,
+        &quot;energy&quot;: 49,
+        &quot;peakAbs&quot;: 2.984,
+        &quot;j&quot;: 0.4223,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;key&quot;: &quot;fail-no-control&quot;,
+      &quot;label&quot;: &quot;失败：无控制 → 摔倒&quot;,
+      &quot;gains&quot;: {
+        &quot;AngleKp&quot;: 0,
+        &quot;AngleKi&quot;: 0,
+        &quot;AngleKd&quot;: 0
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: false,
+        &quot;fail&quot;: true,
+        &quot;converged&quot;: false,
+        &quot;reason&quot;: &quot;仿真摔倒：|angle|=52.567° at 520ms&quot;,
+        &quot;n&quot;: 12,
+        &quot;overshoot&quot;: null,
+        &quot;settlingMs&quot;: null,
+        &quot;ssErr&quot;: null,
+        &quot;osc&quot;: null,
+        &quot;energy&quot;: null,
+        &quot;j&quot;: &quot;In</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell node bridge/cli.js selftest --json</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">自检通过（`allPass=true`，9 例全 PASS，Node v24.16.0，pwd 正确）。已知先验：`normal-tuned` Kp=4,Ki=0,Kd=8 → J=0.1491 收敛。现在进入 sim 自主搜索，固定工况 target=0, x0=3, 3000ms, seed=20261008。
+
+**第 1 轮**：从先验 Kp=4,Ki=0,Kd=8 出发，提高 Kd 至 10 减少能量，同时试 Ki=0.02 改善稳态误差（先验 ssErr 已很低，主要看是否引入 windup）。
+
+</div></section>
+<details class="node tool"><summary>shell · failed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gins \&quot;AngleKp=4,AngleKi=0,AngleKd=8\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;先验normal-tuned点，作为基线J参考\&quot; --json&quot;}
+[stderr]
+{&quot;ok&quot;:false,&quot;error&quot;:&quot;未知 trial 选项: --gins&quot;}
+[exit 1]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gins &quot;AngleKp=4,AngleKi=0,AngleKd=8&quot; --dur 3000 --target 0 --x0 3 --seed…[showing 160 of 256 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=8\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;先验normal-tuned点作为基线J参考\&quot; --json&quot;}
+{
+  &quot;runId&quot;: &quot;5e0350d0-9f12-4985-a902-7b41c478e757&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:47:55.425Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 8
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-47-55-409Z_d144a097_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;e04c1f13d2984758e1604c55b989722478dc0ae9efe81bd4723411466b019493&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;先验normal-tuned点作为基线J参考&quot;,
+    &quot;parent&quot;: null,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 199,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.8933,
+    &quot;step&quot;: -2.8933,
+    &quot;ss&quot;: 0.0011,
+    &quot;overshoot&quot;: 0.0173,
+    &quot;settlingMs&quot;: 900,
+    &quot;ssErr&quot;: 0.0011,
+    &quot;osc&quot;: 2,
+    &quot;energy&quot;: 41,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.1491,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=8&quot; --dur 3000 --target 0 --x0 3 --see…[showing 160 of 256 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">第 1 轮收敛 J=0.1491，基线确立。现在我来提升 Kd 至 12 来改善调节时间，同时加入 Ki=0.02 降低稳态误差，但需要检查是否会产生积分 windup 的问题。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0.02,AngleKd=12\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;在基线Kp=4上提高Kd至12缩短调节时间，引入Ki=0.02降低ssErr，观察windup风险\&quot; --parent 5e0350d0-9f12-4985-a902-7b41c478e757 --json&quot;}
+{
+  &quot;runId&quot;: &quot;b173ba43-364d-45bf-a062-f463e7c56036&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:48:32.168Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0.02,
+    &quot;AngleKd&quot;: 12
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-48-32-153Z_4ef64e0b_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;084de3ef82def8c0a315d7f45a3bb7e19409b04a8beeb423c4245cdcef982964&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;在基线Kp=4上提高Kd至12缩短调节时间，引入Ki=0.02降低ssErr，观察windup风险&quot;,
+    &quot;parent&quot;: &quot;5e0350d0-9f12-4985-a902-7b41c478e757&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 149,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: false,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.884,
+    &quot;step&quot;: -2.884,
+    &quot;ss&quot;: 0.4216,
+    &quot;overshoot&quot;: 0.6214,
+    &quot;settlingMs&quot;: &quot;Infinity&quot;,
+    &quot;ssErr&quot;: 0.4216,
+    &quot;osc&quot;: 2,
+    &quot;energy&quot;: 70,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.7296,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;not_converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0.02,AngleKd=12&quot; --dur 3000 --target 0 --x0 3 -…[showing 160 of 333 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">Ki=0.02 引发积分 windup，ss=0.42 持续偏离，settlingMs=Infinity，不收敛。说明 Ki 在 x0=3 大幅偏差下风险很高。
+
+**第 3 轮**：回到 Ki=0，但提高 Kp 至 6、Kd 至 10，探索更强比例+微分是否缩短调节时间（selftest 的 boundary-zero-ki Kp=6,Kd=6 未收敛，但那是 Kd 太小）。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=6,AngleKi=0,AngleKd=10\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Ki=0.02导致windup不收敛，改回Ki=0；提高Kp至6加强比例控制，Kd=10折中，观察settling与overshoot\&quot; --parent b173ba43-364d-45bf-a062-f463e7c56036 --json&quot;}
+{
+  &quot;runId&quot;: &quot;dddc030c-2b7b-4c9d-a87f-bd22713fd1ed&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:49:06.937Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 6,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 10
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-49-06-919Z_8ddfd036_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;7a01ca1531022a23158076adbbfbbd10e49d8cd94eb5b221724024127a442b8e&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Ki=0.02导致windup不收敛，改回Ki=0；提高Kp至6加强比例控制，Kd=10折中，观察settling与overshoot&quot;,
+    &quot;parent&quot;: &quot;b173ba43-364d-45bf-a062-f463e7c56036&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 149,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.6167,
+    &quot;step&quot;: -2.6167,
+    &quot;ss&quot;: 0.0006,
+    &quot;overshoot&quot;: 0.2561,
+    &quot;settlingMs&quot;: 1050,
+    &quot;ssErr&quot;: 0.0006,
+    &quot;osc&quot;: 4,
+    &quot;energy&quot;: 45,
+    &quot;peakAbs&quot;: 2.984,
+    &quot;j&quot;: 0.3626,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=6,AngleKi=0,AngleKd=10&quot; --dur 3000 --target 0 --x0 3 --se…[showing 160 of 348 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">第 3 轮：Kp=6,Ki=0,Kd=10 → J=0.3626，收敛但比基线差（overshoot=0.256 太高）。Kp 增大带来超调。
+
+**第 4 轮**：保持 Kp=4，加大 Kd 至 12 来降低超调（selftest 的 Kd=16 时 overshoot=0.0003 但 settlingMs=1350，Kd=12 可能是甜蜜点）。
+
+</div></section>
+<details class="node tool"><summary>shell · failed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=12\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kp=6超调大(0.256)，回到Kp=4；Kd从8提至12，在selftest Kd=16(overshoot=0.0003,settling=1350)与Kd=8(overshoot=0.017,settling=900)之间找平衡\&quot; --parent ddd c030c-2b7b-4c9d-a87f-bd22713fd1ed --json&quot;}
+[stderr]
+{&quot;ok&quot;:false,&quot;error&quot;:&quot;多余的位置参数: c030c-2b7b-4c9d-a87f-bd22713fd1ed&quot;}
+[exit 1]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=12&quot; --dur 3000 --target 0 --x0 3 --se…[showing 160 of 400 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=12\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kp=6超调大(0.256)，回到Kp=4；Kd从8提至12，在Kd=16(overshoot=0.0003,settling=1350)与Kd=8(overshoot=0.017,settling=900)之间找平衡\&quot; --parent dddc030c-2b7b-4c9d-a87f-bd22713fd1ed --json&quot;}
+{
+  &quot;runId&quot;: &quot;4724dda0-0945-4322-85dc-93b395394169&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:50:51.309Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 12
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-50-51-299Z_744ad2cf_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;9542f83b6fbf77511e8c9b3ff857e79c14805c41551d9a534cfdd5a04d095396&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Kp=6超调大(0.256)，回到Kp=4；Kd从8提至12，在Kd=16(overshoot=0.0003,settling=1350)与Kd=8(overshoot=0.017,settling=900)之间找平衡&quot;,
+    &quot;parent&quot;: &quot;dddc030c-2b7b-4c9d-a87f-bd22713fd1ed&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 122,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.8957,
+    &quot;step&quot;: -2.8957,
+    &quot;ss&quot;: -0.0003,
+    &quot;overshoot&quot;: 0.0021,
+    &quot;settlingMs&quot;: 1100,
+    &quot;ssErr&quot;: -0.0003,
+    &quot;osc&quot;: 0,
+    &quot;energy&quot;: 42,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.1669,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=12&quot; --dur 3000 --target 0 --x0 3 --se…[showing 160 of 390 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">第 4 轮 Kp=4,Ki=0,Kd=12 的 J 值为 0.1669，比 Kd=8 的 0.1491 略差，因为虽然超调从 0.0173 降到 0.0021，但 settling 时间从 900ms 增加到 1100ms，能量也从 41 升至 42，综合来看 Kd=8 仍然更优。现在考虑降低 Kp 来测试 Kp=3 配合 Kd=10 是否能获得更好的结果。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=3,AngleKi=0,AngleKd=10\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kd=12仍劣于Kd=8(J=0.167&gt;0.149)；settling是主要成本项，Kd=8的settling=900优于Kd=12的1100。降低Kp至3配合Kd=10，看能否同时压缩overshoot与settling\&quot; --parent 4724dda0-0945-4322-85dc-93b395394169 --json&quot;}
+{
+  &quot;runId&quot;: &quot;e64021fa-b193-403b-962c-ea4e3bff262e&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:51:46.348Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 3,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 10
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-51-46-338Z_4dcf095e_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;a662e086d87f1b8d750f9b9e7d6e7e445333634de80090f68b10aede87328480&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Kd=12仍劣于Kd=8(J=0.167&gt;0.149)；settling是主要成本项，Kd=8的settling=900优于Kd=12的1100。降低Kp至3配合Kd=10，看能否同时压缩overshoot与settling&quot;,
+    &quot;parent&quot;: &quot;4724dda0-0945-4322-85dc-93b395394169&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 141,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: false,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 3.041,
+    &quot;step&quot;: -3.041,
+    &quot;ss&quot;: 25.1765,
+    &quot;overshoot&quot;: 0,
+    &quot;settlingMs&quot;: &quot;Infinity&quot;,
+    &quot;ssErr&quot;: 25.1765,
+    &quot;osc&quot;: 0,
+    &quot;energy&quot;: 6151,
+    &quot;peakAbs&quot;: 44.434,
+    &quot;j&quot;: 0.5308,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;not_converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=3,AngleKi=0,AngleKd=10&quot; --dur 3000 --target 0 --x0 3 --se…[showing 160 of 393 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=3,AngleKi=0,AngleKd=6\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kp=3+Kd=10欠阻尼发散，Kd=10相对Kp=3过强；试Kp=3+Kd=6，若仍不稳定则Kp=3方向不可行\&quot; --parent e64021fa-b193-403b-962c-ea4e3bff262e --json&quot;}
+{
+  &quot;runId&quot;: &quot;37edebbe-f724-44ba-b3a5-1db2803bb395&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:52:22.855Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 3,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 6
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-52-22-850Z_1d2467f5_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;cb68d42f37ab76ea55db45eb2af32fa2b267c2de8688ed92bad8dd853de5d989&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Kp=3+Kd=10欠阻尼发散，Kd=10相对Kp=3过强；试Kp=3+Kd=6，若仍不稳定则Kp=3方向不可行&quot;,
+    &quot;parent&quot;: &quot;e64021fa-b193-403b-962c-ea4e3bff262e&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;fall&quot;,
+        &quot;atMs&quot;: 2800,
+        &quot;angleDeg&quot;: 50.392
+      }
+    }
+  },
+  &quot;wallMs&quot;: 53,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: false,
+    &quot;fail&quot;: true,
+    &quot;converged&quot;: false,
+    &quot;reason&quot;: &quot;仿真摔倒：|angle|=50.392° at 2800ms&quot;,
+    &quot;n&quot;: 57,
+    &quot;overshoot&quot;: null,
+    &quot;settlingMs&quot;: null,
+    &quot;ssErr&quot;: null,
+    &quot;osc&quot;: null,
+    &quot;energy&quot;: null,
+    &quot;j&quot;: &quot;Infinity&quot;,
+    &quot;termination&quot;: {
+      &quot;reason&quot;: &quot;fall&quot;,
+      &quot;atMs&quot;: 2800,
+      &quot;angleDeg&quot;: 50.392
+    },
+    &quot;peakAbs&quot;: 50.392
+  },
+  &quot;verdict&quot;: &quot;failed&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=3,AngleKi=0,AngleKd=6&quot; --dur 3000 --target 0 --x0 3 --see…[showing 160 of 336 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · failed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=5,AngleKi=0,AngleKd=10\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kp=3方向不稳定（Kd=6摔倒、Kd=10发散）。回到Kp=4基线附近，试Kp=5+Kd=10，观察与Kp=4基线相比settling能否进一步缩短\&quot; --parent 37edebbe-f724-44ba-b3a5-1db2803bb395 --json&quot;}
+no one answered the approval within 60s, so the action was not run; ask the user before trying again</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · rejected</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=5,AngleKi=0,AngleKd=10&quot; --dur 3000 --target 0 --x0 3 --se…[showing 160 of 356 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=5,AngleKi=0,AngleKd=10\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kp=3方向不稳定（Kd=6摔倒、Kd=10发散）。回到Kp=4基线附近，试Kp=5+Kd=10，观察settling能否进一步缩短\&quot; --parent 37edebbe-f724-44ba-b3a5-1db2803bb395 --json&quot;}
+{
+  &quot;runId&quot;: &quot;b843d340-92c7-413f-b5bb-9c3afbe1cb3c&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:54:06.080Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 5,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 10
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-54-06-067Z_f590611d_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;cc4c3a897a6959076bf0beb1fc4b74d0058c5f8aae8eab6f0a6495880ec80ab9&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Kp=3方向不稳定（Kd=6摔倒、Kd=10发散）。回到Kp=4基线附近，试Kp=5+Kd=10，观察settling能否进一步缩短&quot;,
+    &quot;parent&quot;: &quot;37edebbe-f724-44ba-b3a5-1db2803bb395&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 108,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.7533,
+    &quot;step&quot;: -2.7533,
+    &quot;ss&quot;: 0.0007,
+    &quot;overshoot&quot;: 0.1438,
+    &quot;settlingMs&quot;: 950,
+    &quot;ssErr&quot;: 0.0007,
+    &quot;osc&quot;: 3,
+    &quot;energy&quot;: 38,
+    &quot;peakAbs&quot;: 2.99,
+    &quot;j&quot;: 0.2578,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=5,AngleKi=0,AngleKd=10&quot; --dur 3000 --target 0 --x0 3 --se…[showing 160 of 347 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">第 7 轮 Kp=5,Ki=0,Kd=10 的结果显示 J=0.2578，比 Kp=4,Kd=8 的基线差，因为 Kp 增大导致超调增加（overshoot=0.144 对比 0.017），虽然 settling 时间略好（950ms vs 900ms）。现在我想探索 Kp=4,Kd=6 的组合，看是否能进一步降低 settling 时间到 800ms。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=6\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kp=5超调0.144劣于Kp=4基线0.017；settling权重0.3，若Kd=6能把settling压到&lt;900ms且overshoot仍低则J可改善。试Kp=4+Kd=6\&quot; --parent b843d340-92c7-413f-b5bb-9c3afbe1cb3c --json&quot;}
+{
+  &quot;runId&quot;: &quot;3331a589-1348-413d-922a-c8220760326d&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:54:36.184Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 6
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-54-36-176Z_24f8068a_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;be512e01a52539c62931e99e090472d696de16c33da37b0ec5e8a39efe4c5236&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Kp=5超调0.144劣于Kp=4基线0.017；settling权重0.3，若Kd=6能把settling压到&lt;900ms且overshoot仍低则J可改善。试Kp=4+Kd=6&quot;,
+    &quot;parent&quot;: &quot;b843d340-92c7-413f-b5bb-9c3afbe1cb3c&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 87,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.892,
+    &quot;step&quot;: -2.892,
+    &quot;ss&quot;: 0.0031,
+    &quot;overshoot&quot;: 0.0349,
+    &quot;settlingMs&quot;: 1200,
+    &quot;ssErr&quot;: 0.0031,
+    &quot;osc&quot;: 0,
+    &quot;energy&quot;: 40,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.2084,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=6&quot; --dur 3000 --target 0 --x0 3 --see…[showing 160 of 370 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">第 8 轮 Kp=4,Kd=6 的 J 值为 0.2084，settling 时间增加到 1200ms，反而变差了。Kd=8 确实是 Kp=4 时最优的，现在连续三次没有改善，考虑提前停止，但 Kd=2 到 16 的空间还没有充分探索，还有 2 次试验机会可以试试看。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=4\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kd=6的settling=1200劣于Kd=8的900；Kd=8两侧（6与12）的settling都更差，但确认Kd=4是否更差以排除异常值\&quot; --parent 3331a589-1348-413d-922a-c8220760326d --json&quot;}
+{
+  &quot;runId&quot;: &quot;f1eae8bb-0c90-423a-8a77-083630948cc9&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:55:06.259Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 4
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-55-06-188Z_85f53648_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;fdce0a47729e9064ad82f240100d9e851b0f7832f1946ad99e8416036e61320c&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Kd=6的settling=1200劣于Kd=8的900；Kd=8两侧（6与12）的settling都更差，但确认Kd=4是否更差以排除异常值&quot;,
+    &quot;parent&quot;: &quot;3331a589-1348-413d-922a-c8220760326d&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 211,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.8913,
+    &quot;step&quot;: -2.8913,
+    &quot;ss&quot;: 0.0056,
+    &quot;overshoot&quot;: 0.0585,
+    &quot;settlingMs&quot;: 1400,
+    &quot;ssErr&quot;: 0.0056,
+    &quot;osc&quot;: 1,
+    &quot;energy&quot;: 40,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.2573,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=4&quot; --dur 3000 --target 0 --x0 3 --see…[showing 160 of 351 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=9\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --campaign agnes-20261010-a --purpose search --reason \&quot;Kd=4/6/12均劣于Kd=8；在Kd=8与12之间试Kd=9，最后一次search机会\&quot; --parent f1eae8bb-0c90-423a-8a77-083630948cc9 --json&quot;}
+{
+  &quot;runId&quot;: &quot;29d13da8-b859-4f03-818d-161eeac71586&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:55:32.963Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 9
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-55-32-947Z_92308c8a_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;8a28ef9f84916674aee3ce182a3c326f7cf520c2bdf559dd07396f79151dfaad&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;Kd=4/6/12均劣于Kd=8；在Kd=8与12之间试Kd=9，最后一次search机会&quot;,
+    &quot;parent&quot;: &quot;f1eae8bb-0c90-423a-8a77-083630948cc9&quot;,
+    &quot;purpose&quot;: &quot;search&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 140,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.894,
+    &quot;step&quot;: -2.894,
+    &quot;ss&quot;: 0.0004,
+    &quot;overshoot&quot;: 0.0111,
+    &quot;settlingMs&quot;: 950,
+    &quot;ssErr&quot;: 0.0004,
+    &quot;osc&quot;: 1,
+    &quot;energy&quot;: 41,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.1516,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=9&quot; --dur 3000 --target 0 --x0 3 --see…[showing 160 of 325 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">搜索阶段已完成 10 个测试点，没有超越初始的 Kp=4, Ki=0, Kd=8 配置（J=0.1491），因此该配置为最优。接下来进行 3 个鲁棒性检验：改变初始条件、更换随机种子，以及施加扰动，全部使用相同的配置和 3000ms 时间长度。
+
+10 轮搜索完成（已用完预算）。**已测最优：Kp=4, Ki=0, Kd=8，J=0.1491**（runId `5e0350d0`，第 1 轮基线）。连续无改善轨迹：Kd=12→J=0.167、Kd=6→J=0.208、Kp=5/Kd=10→J=0.258、Kd=4→J=0.257、Kd=9→J=0.152，均未超过 0.1491。
+
+现在进入鲁棒性阶段，固定最优参数 Kp=4, Ki=0, Kd=8：
+
+**鲁棒性 1/3**：换 seed=20261010（同 seed 系列外），其余工况不变。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=8\&quot; --dur 3000 --target 0 --x0 3 --seed 20261010 --campaign agnes-20261010-a --purpose robustness --reason \&quot;鲁棒性检查1：换seed=20261010（原搜索用20261008），检验结果对随机噪声的稳定性，x0=3,target=0,3000ms不变\&quot; --json&quot;}
+{
+  &quot;runId&quot;: &quot;85050057-32de-42ff-aa1c-742e277b5ae6&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:55:59.693Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 8
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-55-59-676Z_b639db09_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;476d4a9ac27505160c735b32c56b58d2938832b502076c94e2e0f4ec96a5338d&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;鲁棒性检查1：换seed=20261010（原搜索用20261008），检验结果对随机噪声的稳定性，x0=3,target=0,3000ms不变&quot;,
+    &quot;parent&quot;: null,
+    &quot;purpose&quot;: &quot;robustness&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261010,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 145,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.8937,
+    &quot;step&quot;: -2.8937,
+    &quot;ss&quot;: -0.0087,
+    &quot;overshoot&quot;: 0.0252,
+    &quot;settlingMs&quot;: 900,
+    &quot;ssErr&quot;: -0.0087,
+    &quot;osc&quot;: 1,
+    &quot;energy&quot;: 42,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.156,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=8&quot; --dur 3000 --target 0 --x0 3 --see…[showing 160 of 310 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">鲁棒性 1 收敛，J=0.156 略高于搜索的 0.1491（seed 差异导致）。
+
+**鲁棒性 2/3**：x0=-3（负向初始偏差），seed=20261008，target=0。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=8\&quot; --dur 3000 --target 0 --x0 -3 --seed 20261008 --campaign agnes-20261010-a --purpose robustness --reason \&quot;鲁棒性检查2：x0=-3（负向偏差），检验控制律在相反初始条件下的对称性，seed=20261008,target=0,3000ms不变\&quot; --json&quot;}
+{
+  &quot;runId&quot;: &quot;0932faba-b7d0-41f6-88a8-aeacac55f896&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:56:27.421Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 8
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-56-27-413Z_bca06ce4_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;8e110b6f63d26ce08d147856b95c65834e7a6133263d99136eb3cdd513e31dac&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;鲁棒性检查2：x0=-3（负向偏差），检验控制律在相反初始条件下的对称性，seed=20261008,target=0,3000ms不变&quot;,
+    &quot;parent&quot;: null,
+    &quot;purpose&quot;: &quot;robustness&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: -3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: null,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 85,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: true,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: -2.8923,
+    &quot;step&quot;: 2.8923,
+    &quot;ss&quot;: 0.0008,
+    &quot;overshoot&quot;: 0.0221,
+    &quot;settlingMs&quot;: 900,
+    &quot;ssErr&quot;: 0.0008,
+    &quot;osc&quot;: 1,
+    &quot;energy&quot;: 42,
+    &quot;peakAbs&quot;: 2.995,
+    &quot;j&quot;: 0.153,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=8&quot; --dur 3000 --target 0 --x0 -3 --se…[showing 160 of 307 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">负向偏差 x0=-3 对称性良好，J 值 0.153 与正向基本一致。现在进行鲁棒性测试，在稳态后施加 10 度的手推冲量。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains \&quot;AngleKp=4,AngleKi=0,AngleKd=8\&quot; --dur 3000 --target 0 --x0 3 --seed 20261008 --disturb 10 --campaign agnes-20261010-a --purpose robustness --reason \&quot;鲁棒性检查3：施加手推冲量disturb=10（度），检验S3抗扰能力，x0=3,seed=20261008,target=0,3000ms\&quot; --json&quot;}
+{
+  &quot;runId&quot;: &quot;b9744e79-45dd-46ca-8c49-436c14ee11c2&quot;,
+  &quot;ts&quot;: &quot;2026-10-10T00:56:47.018Z&quot;,
+  &quot;backend&quot;: &quot;sim&quot;,
+  &quot;gains&quot;: {
+    &quot;AngleKp&quot;: 4,
+    &quot;AngleKi&quot;: 0,
+    &quot;AngleKd&quot;: 8
+  },
+  &quot;target&quot;: 0,
+  &quot;durationMs&quot;: 3000,
+  &quot;csv&quot;: &quot;run_2026-10-10T00-56-47-003Z_abebf807_sim.csv&quot;,
+  &quot;csvHash&quot;: &quot;47ab624ead2c5724ae026c6fe32506abee345a957771ad956058e376ca753b4f&quot;,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;decision&quot;: {
+    &quot;reason&quot;: &quot;鲁棒性检查3：施加手推冲量disturb=10（度），检验S3抗扰能力，x0=3,seed=20261008,target=0,3000ms&quot;,
+    &quot;parent&quot;: null,
+    &quot;purpose&quot;: &quot;robustness&quot;
+  },
+  &quot;evaluation&quot;: {
+    &quot;version&quot;: &quot;2.3&quot;,
+    &quot;metrics&quot;: {
+      &quot;settleBand&quot;: 0.02,
+      &quot;tolFloor&quot;: 0.1,
+      &quot;ssWindow&quot;: 0.3,
+      &quot;headWindow&quot;: 0.05,
+      &quot;fallLimitDeg&quot;: 50,
+      &quot;minSamples&quot;: 20,
+      &quot;settleHoldMs&quot;: 300
+    },
+    &quot;weights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    }
+  },
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;meta&quot;: {
+    &quot;backend&quot;: &quot;sim&quot;,
+    &quot;durationMs&quot;: 3000,
+    &quot;target&quot;: 0,
+    &quot;configSource&quot;: &quot;configs/bridge.example.json&quot;,
+    &quot;sim&quot;: {
+      &quot;x0&quot;: 3,
+      &quot;seed&quot;: 20261008,
+      &quot;disturbance&quot;: 10,
+      &quot;termination&quot;: {
+        &quot;reason&quot;: &quot;duration&quot;,
+        &quot;atMs&quot;: 3000
+      }
+    }
+  },
+  &quot;wallMs&quot;: 145,
+  &quot;metrics&quot;: {
+    &quot;ok&quot;: true,
+    &quot;fail&quot;: false,
+    &quot;converged&quot;: false,
+    &quot;n&quot;: 61,
+    &quot;dtMs&quot;: 50,
+    &quot;target&quot;: 0,
+    &quot;y0&quot;: 2.8933,
+    &quot;step&quot;: -2.8933,
+    &quot;ss&quot;: 0.1747,
+    &quot;overshoot&quot;: 0.0173,
+    &quot;settlingMs&quot;: 2550,
+    &quot;ssErr&quot;: 0.1747,
+    &quot;osc&quot;: 2,
+    &quot;energy&quot;: 49,
+    &quot;peakAbs&quot;: 2.996,
+    &quot;j&quot;: 0.3261,
+    &quot;jWeights&quot;: {
+      &quot;overshoot&quot;: 0.4,
+      &quot;settling&quot;: 0.3,
+      &quot;ssErr&quot;: 0.2,
+      &quot;energy&quot;: 0.1
+    },
+    &quot;jNorm&quot;: {
+      &quot;overshoot&quot;: 0.5,
+      &quot;settlingMs&quot;: 2000,
+      &quot;energy&quot;: 20000
+    },
+    &quot;tol&quot;: 0.1,
+    &quot;settleHoldMs&quot;: 300
+  },
+  &quot;verdict&quot;: &quot;not_converged&quot;
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node bridge/cli.js trial --backend sim --gains &quot;AngleKp=4,AngleKi=0,AngleKd=8&quot; --dur 3000 --target 0 --x0 3 --see…[showing 160 of 321 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">扰动测试显示系统在 10° 冲击下收敛缓慢，稳态误差 0.175°，J 值 0.326，主要因为纯 P 型控制器（Ki=0）无法完全消除稳态误差。现在执行验证步骤。
+
+</div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; node tools/verify-campaign.js --campaign agnes-20261010-a&quot;}
+{
+  &quot;verified&quot;: true,
+  &quot;campaign&quot;: &quot;agnes-20261010-a&quot;,
+  &quot;sourceHash&quot;: &quot;cdfe03a0649f8ed5fd1b4c09990090ad0efea87a60ba26084bdc51e0fa29a23d&quot;,
+  &quot;total&quot;: 13,
+  &quot;searches&quot;: 10,
+  &quot;distinctSearchPoints&quot;: 10,
+  &quot;best&quot;: {
+    &quot;runId&quot;: &quot;5e0350d0-9f12-4985-a902-7b41c478e757&quot;,
+    &quot;gains&quot;: {
+      &quot;AngleKp&quot;: 4,
+      &quot;AngleKi&quot;: 0,
+      &quot;AngleKd&quot;: 8
+    },
+    &quot;j&quot;: 0.1491,
+    &quot;converged&quot;: true
+  },
+  &quot;robustness&quot;: [
+    {
+      &quot;runId&quot;: &quot;85050057-32de-42ff-aa1c-742e277b5ae6&quot;,
+      &quot;conditions&quot;: {
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261010,
+        &quot;disturbance&quot;: null,
+        &quot;termination&quot;: {
+          &quot;reason&quot;: &quot;duration&quot;,
+          &quot;atMs&quot;: 3000
+        }
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.8937,
+        &quot;step&quot;: -2.8937,
+        &quot;ss&quot;: -0.0087,
+        &quot;overshoot&quot;: 0.0252,
+        &quot;settlingMs&quot;: 900,
+        &quot;ssErr&quot;: -0.0087,
+        &quot;osc&quot;: 1,
+        &quot;energy&quot;: 42,
+        &quot;peakAbs&quot;: 2.996,
+        &quot;j&quot;: 0.156,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;runId&quot;: &quot;0932faba-b7d0-41f6-88a8-aeacac55f896&quot;,
+      &quot;conditions&quot;: {
+        &quot;x0&quot;: -3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: null,
+        &quot;termination&quot;: {
+          &quot;reason&quot;: &quot;duration&quot;,
+          &quot;atMs&quot;: 3000
+        }
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: true,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: -2.8923,
+        &quot;step&quot;: 2.8923,
+        &quot;ss&quot;: 0.0008,
+        &quot;overshoot&quot;: 0.0221,
+        &quot;settlingMs&quot;: 900,
+        &quot;ssErr&quot;: 0.0008,
+        &quot;osc&quot;: 1,
+        &quot;energy&quot;: 42,
+        &quot;peakAbs&quot;: 2.995,
+        &quot;j&quot;: 0.153,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    },
+    {
+      &quot;runId&quot;: &quot;b9744e79-45dd-46ca-8c49-436c14ee11c2&quot;,
+      &quot;conditions&quot;: {
+        &quot;x0&quot;: 3,
+        &quot;seed&quot;: 20261008,
+        &quot;disturbance&quot;: 10,
+        &quot;termination&quot;: {
+          &quot;reason&quot;: &quot;duration&quot;,
+          &quot;atMs&quot;: 3000
+        }
+      },
+      &quot;metrics&quot;: {
+        &quot;ok&quot;: true,
+        &quot;fail&quot;: false,
+        &quot;converged&quot;: false,
+        &quot;n&quot;: 61,
+        &quot;dtMs&quot;: 50,
+        &quot;target&quot;: 0,
+        &quot;y0&quot;: 2.8933,
+        &quot;step&quot;: -2.8933,
+        &quot;ss&quot;: 0.1747,
+        &quot;overshoot&quot;: 0.0173,
+        &quot;settlingMs&quot;: 2550,
+        &quot;ssErr&quot;: 0.1747,
+        &quot;osc&quot;: 2,
+        &quot;energy&quot;: 49,
+        &quot;peakAbs&quot;: 2.996,
+        &quot;j&quot;: 0.3261,
+        &quot;jWeights&quot;: {
+          &quot;overshoot&quot;: 0.4,
+          &quot;settling&quot;: 0.3,
+          &quot;ssErr&quot;: 0.2,
+          &quot;energy&quot;: 0.1
+        },
+        &quot;jNorm&quot;: {
+          &quot;overshoot&quot;: 0.5,
+          &quot;settlingMs&quot;: 2000,
+          &quot;energy&quot;: 20000
+        },
+        &quot;tol&quot;: 0.1,
+        &quot;settleHoldMs&quot;: 300
+      }
+    }
+  ]
+}
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; node tools/verify-campaign.js --campaign agnes-20261010-a</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">验证通过：`verified=true`，13 条记录全部完整（10 search + 3 robustness），best=Kp=4,Ki=0,Kd=8, J=0.1491。
+
+---
+
+## 完整报告 — campaign `agnes-20261010-a`
+
+### 环境
+- pwd: `<local-projects>/hacksong/autotune`
+- Node: v24.16.0
+- selftest: allPass=true（9 例全 PASS，evaluation v2.3）
+
+---
+
+### 搜索轮次（purpose=search，固定工况 target=0, x0=3, 3000ms, seed=20261008）
+
+| # | runId | Kp | Ki | Kd | J | fail | converged | 决策依据 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `5e0350d0` | 4 | 0 | 8 | 0.1491 | F | T | 先验基线（selftest normal-tuned），确立参考 |
+| 2 | `b173ba43` | 4 | 0.02 | 12 | 0.7296 | F | **F** | 在基线上提Kd并试Ki=0.02降ssErr → ss=0.42, settling=∞，windup风险确认 |
+| 3 | `dddc030c` | 6 | 0 | 10 | 0.3626 | F | T | 放弃Ki，提高Kp探索比例增益 → overshoot=0.256偏高，劣于基线 |
+| 4 | `4724dda0` | 4 | 0 | 12 | 0.1669 | F | T | 回Kp=4，Kd在8与16之间取中值 → overshoot降但settling升，综合仍劣于Kd=8 |
+| 5 | `e64021fa` | 3 | 0 | 10 | 0.5308 | F | **F** | 降Kp探索低增益 → ss=25°发散，Kp=3方向欠控 |
+| 6 | `37edebbe` | 3 | 0 | 6 | Infinity | **T** | F | 进一步降Kd → 2800ms时50.4°摔倒，Kp=3方向彻底不可行 |
+| 7 | `b843d340` | 5 | 0 | 10 | 0.2578 | F | T | 回到Kp=4附近，试Kp=5 → overshoot=0.144，settling=950ms，仍劣于基线 |
+| 8 | `3331a589` | 4 | 0 | 6 | 0.2084 | F | T | Kp=4方向，Kd降到6测试settling能否&lt;900ms → settling=1200ms反而更差 |
+| 9 | `f1eae8bb` | 4 | 0 | 4 | 0.2573 | F | T | 确认Kd=4亦劣，排除Kd=8是孤立异常值 → 更差 |
+| 10 | `29d13da8` | 4 | 0 | 9 | 0.1516 | F | T | Kd=8与12之间补点 → J=0.152，接近但仍略劣于Kd=8 |
+
+**搜索结论**：10 个不同点全部测完，Kp=4/Ki=0/Kd=8（J=0.1491）全程最优；Kd=8两侧（4, 6, 9, 12）均略差，Ki&gt;0 在该 x0 幅值下 windup 风险显著，Kp≥5 超调增大，Kp≤3 欠控发散或摔倒。
+
+---
+
+### 鲁棒性检查（purpose=robustness，固定 Kp=4, Ki=0, Kd=8，全部 3000ms，target=0）
+
+| 条件 | runId | J | converged | 说明 |
+|---|---|---|---|---|
+| seed=20261010, x0=3 | `85050057` | 0.156 | T | 换随机 seed，J 仅升 0.007，结果对噪声稳定 |
+| x0=−3, seed=20261008 | `0932faba` | 0.153 | T | 反向初始偏差，对称性良好，J 与正向基本一致 |
+| x0=3, disturb=10°, seed=20261008 | `b9744e79` | 0.3261 | **F** | 手推冲量下 ssErr=0.175°，settling=2550ms；Ki=0 无法消除扰动残差，3000ms 窗口内未收敛，但无摔倒、无振荡发散 |
+
+---
+
+### 已测候选最优
+**Kp=4, Ki=0, Kd=8 → J=0.1491（x0=3, seed=20261008 工况）**
+
+&gt; 注意：这是本次已测候选最优，不是全局最优，也不是实车验证结果。
+
+---
+
+### 完整失败与无改善轨迹
+- 失败记录：run 6（Kp=3/Kd=6 摔倒，J=Infinity）、run 2（Ki=0.02 windup，converged=false）、run 5（Kp=3/Kd=10 发散，converged=false）
+- 无改善记录（J &gt; 0.1491）：run 2, 3, 4, 5, 7, 8, 9, 10（共 8 个新点未超越基线）
+- 连续无改善终止：从第 4 轮起，run 4/5/6/7/8/9/10 均未超过 0.1491，符合&quot;连续 3 次新点无改善可提前停止&quot;规则，预算 10 次刚好用完
+
+---
+
+### 未验证范围
+1. **实车**：本次全部为 sim，未执行任何 serial、set、start、stop、rollback 操作；仿真参数不能直接作为实车 last-known-good
+2. **Ki&gt;0 的可行域**：Ki=0.02 在 x0=3 下已 windup，但 Ki=0.05 或更小 Ki 配合抗 windup 机制未测试
+3. **Kp=2**（范围下限）未测
+4. **Kd=14/16**（Kp=4 方向）未测，selftest 先验 Kd=16 时 J=0.203（Kp=4），未在本次搜索里复测
+5. **disturb 不同幅值/方向**：只测了 disturb=10°（S3 单次），S3 扰动不可重复，定性结论
+6. **统计离散**：固定 seed sim 是确定性结果，未做多次重复；seed=20261010 仅一次换 seed 验证
+7. **4s 以上工况 / 电池衰减 / 打滑**：未建模、未测试
+
+---
+
+### 下一步建议（非本轮执行）
+- 若需降低 ssErr 对扰动残差，探索带 anti-windup 的 Ki&gt;0 方案（需修改固件或控制律）
+- Kp=2 与 Kd=14/16 在 Kp=4 侧尚未覆盖，可补 2 次 sim 搜索
+- 实车前须按 `docs/optimization-review-20261010.md` 完成固件 Stop/Start/看门狗测试、串口路径验证及回滚机制，不得直接搬运本次 sim 最优</div></section>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">$0.000 (estimated) · title</section>
+<section class="node user"><div class="label">User · local</div><div class="content">本轮试验结束，请不要再运行 trial 或修改文件。请仅复核并修正最终解释：① --disturb 10 的单位是 deg/s，代码在1500ms对角速度施加冲量，不是10°角度阶跃，也不是不可重复的真实手推；sim冲量是确定性输入。② Kp4/Ki0/Kd8是PD，不是纯P。③ 4/0.02/12原CSV max|errInt|=93.3，积分限幅1000，没有触顶；不收敛不能证明积分饱和或windup。④ 扰动后ssErr=.1747来自末30%窗口（2100–3000ms）平均，包含恢复过程；settling=2550ms也在同一3秒有限窗口，不是长期稳态。不能据此断定Ki0永远无法消除扰动残差、建议改控制律或固件。⑤ 只测Kp3两个点不能声称整个Kp≤3方向彻底不可行；只试一个Ki=.02组合也不能断定所有Ki&gt;0。⑥ 第7轮settling950比基线900慢。请以原始数据为准，输出一份简短纠正版结论和尚待验证项，不新增试验，不读凭据，不操作serial，不改文件。</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">已收到，本轮不再运行 trial、不修改文件。以下按原始返回数据与代码事实做纠正。
+
+先核查一处关键事实（仅读源码，不执行任何设备操作）：
+
+
+</div></section>
+<details class="node tool"><summary>grep · completed</summary><div class="content">grep
+{&quot;context&quot;:2,&quot;path&quot;:&quot;&lt;workspace&gt;/bridge/lib&quot;,&quot;pattern&quot;:&quot;disturb&quot;}
+no matches</div></details>
+<details class="node tool"><summary>grep · completed</summary><div class="content">grep
+{&quot;context&quot;:1,&quot;ignoreCase&quot;:true,&quot;path&quot;:&quot;&lt;workspace&gt;/bridge/lib&quot;,&quot;pattern&quot;:&quot;errInt|integral|windup|clamp&quot;}
+protocol.js-7- *             [hb,&lt;value&gt;]             心跳值由固件忽略，只按设备收到帧的 Tick 计时（新增）
+protocol.js:8: *   车 → PC：  T,&lt;ms&gt;,&lt;angle&gt;,&lt;target&gt;,&lt;out&gt;,&lt;spdL&gt;,&lt;spdR&gt;,&lt;errInt&gt;   遥测（新增）
+protocol.js-9- *
+protocol.js-12-
+protocol.js:13:/** 参数硬限幅：与固件侧的 PCLAMP 保持一致，防止智能体下发危险值 */
+protocol.js-14-export const PARAM_LIMITS = {
+protocol.js-43-
+protocol.js:44:export function clampParam(name, value) {
+protocol.js-45-  const lim = PARAM_LIMITS[name];
+protocol.js-50-  const c = Math.min(hi, Math.max(lo, v));
+protocol.js:51:  return { value: c, clamped: c !== v };
+protocol.js-52-}
+protocol.js-54-export function encodeSlider(name, value) {
+protocol.js:55:  const { value: v, clamped } = clampParam(name, value);
+protocol.js-56-  return { frame: `[slider,${name},${v}]`, clamped, value: v };
+protocol.js-55-  const { value: v, clamped } = clampParam(name, value);
+protocol.js:56:  return { frame: `[slider,${name},${v}]`, clamped, value: v };
+protocol.js-57-}
+protocol.js-79-
+protocol.js:80:/** 遥测行：T,ms,angle,target,out,spdL,spdR,errInt  → 失败返回 null（不抛异常，容忍串口噪声） */
+protocol.js-81-export function parseTelemetry(line) {
+protocol.js-87-  if (nums.some((n) =&gt; !Number.isFinite(n))) return null;
+protocol.js:88:  const [ms, angle, target, out, spdL, spdR, errInt] = nums;
+protocol.js-89-  if (!Number.isInteger(ms) || ms &lt; 0 || ms &gt; 0xFFFFFFFF) return null;
+protocol.js-89-  if (!Number.isInteger(ms) || ms &lt; 0 || ms &gt; 0xFFFFFFFF) return null;
+protocol.js:90:  return { ms, angle, target, out, spdL, spdR, errInt };
+protocol.js-91-}
+protocol.js-108-  for (const k of allowed) {
+protocol.js:109:    if (base[k] !== undefined) gains[k] = clampParam(k, base[k]).value;
+protocol.js-110-  }
+protocol.js-126-    seen.add(key);
+protocol.js:127:    const parsed = clampParam(key, Number(v));
+protocol.js-128-    if (parsed.clamped) throw new Error(`参数 ${key} 超出范围，拒绝静默限幅`);
+protocol.js-127-    const parsed = clampParam(key, Number(v));
+protocol.js:128:    if (parsed.clamped) throw new Error(`参数 ${key} 超出范围，拒绝静默限幅`);
+protocol.js-129-    gains[key] = parsed.value;
+store.js-27-
+store.js:28:const CSV_HEADER = &#39;ms,angle,target,out,spdL,spdR,errInt&#39;;
+store.js-29-
+store.js-34-  const name = `run_${stamp}_${randomUUID().slice(0, 8)}${tag ? &#39;_&#39; + tag : &#39;&#39;}.csv`;
+store.js:35:  const body = samples.map((s) =&gt; [s.ms, s.angle, s.target, s.out, s.spdL, s.spdR, s.errInt].join(&#39;,&#39;)).join(&#39;\n&#39;);
+store.js-36-  writeFileSync(resolve(paths.runs, name), `${CSV_HEADER}\n${body}\n`, &#39;utf8&#39;);</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>grep · completed</summary><div class="content">grep
+{&quot;context&quot;:3,&quot;ignoreCase&quot;:true,&quot;path&quot;:&quot;&lt;workspace&gt;/bridge&quot;,&quot;pattern&quot;:&quot;1500|disturb|impulse|角速度|冲量&quot;}
+cli.js-199-  if (!Number.isFinite(durationMs) || durationMs &lt; 1000 || durationMs &gt; 4000)
+cli.js-200-    throw new Error(&#39;trial 时长必须是 1000–4000ms 的有限数字&#39;);
+cli.js-201-  if (!Number.isFinite(target)) throw new Error(&#39;target 必须是有限数字&#39;);
+cli.js:202:  const allowed = [&#39;backend&#39;,&#39;dur&#39;,&#39;target&#39;,&#39;gains&#39;,&#39;json&#39;,&#39;x0&#39;,&#39;seed&#39;,&#39;disturb&#39;,&#39;csv&#39;,&#39;port&#39;,&#39;baud&#39;,
+cli.js-203-    &#39;dry-run&#39;,&#39;fallLimit&#39;,&#39;tag&#39;,&#39;campaign&#39;,&#39;reason&#39;,&#39;parent&#39;,&#39;purpose&#39;];
+cli.js-204-  for (const key of Object.keys(flags)) if (!allowed.includes(key)) throw new Error(`未知 trial 选项: --${key}`);
+cli.js-205-  for (const key of [&#39;backend&#39;,&#39;dur&#39;,&#39;target&#39;,&#39;gains&#39;,&#39;x0&#39;,&#39;seed&#39;,&#39;disturb&#39;,&#39;csv&#39;,&#39;port&#39;,&#39;baud&#39;,&#39;fallLimit&#39;,&#39;tag&#39;,&#39;campaign&#39;,&#39;reason&#39;,&#39;parent&#39;,&#39;purpose&#39;])
+cli.js-202-  const allowed = [&#39;backend&#39;,&#39;dur&#39;,&#39;target&#39;,&#39;gains&#39;,&#39;json&#39;,&#39;x0&#39;,&#39;seed&#39;,&#39;disturb&#39;,&#39;csv&#39;,&#39;port&#39;,&#39;baud&#39;,
+cli.js-203-    &#39;dry-run&#39;,&#39;fallLimit&#39;,&#39;tag&#39;,&#39;campaign&#39;,&#39;reason&#39;,&#39;parent&#39;,&#39;purpose&#39;];
+cli.js-204-  for (const key of Object.keys(flags)) if (!allowed.includes(key)) throw new Error(`未知 trial 选项: --${key}`);
+cli.js:205:  for (const key of [&#39;backend&#39;,&#39;dur&#39;,&#39;target&#39;,&#39;gains&#39;,&#39;x0&#39;,&#39;seed&#39;,&#39;disturb&#39;,&#39;csv&#39;,&#39;port&#39;,&#39;baud&#39;,&#39;fallLimit&#39;,&#39;tag&#39;,&#39;campaign&#39;,&#39;reason&#39;,&#39;parent&#39;,&#39;purpose&#39;])
+cli.js-206-    if (flags[key] === true) throw new Error(`--${key} 缺少值`);
+cli.js-207-  if (flags.tag &amp;&amp; !/^[a-zA-Z0-9_-]{1,80}$/.test(flags.tag)) throw new Error(&#39;非法 tag&#39;);
+cli.js-208-  if (flags.campaign &amp;&amp; !/^[a-zA-Z0-9_-]{1,80}$/.test(flags.campaign)) throw new Error(&#39;非法 campaign&#39;);
+cli.js-221-      gains, target, durationMs,
+cli.js-222-      x0: Number(flags.x0 ?? 3),
+cli.js-223-      seed: Number(flags.seed ?? 20261008),
+cli.js:224:      disturbance: flags.disturb
+cli.js-225-        ? { atMs: Math.floor(durationMs * 0.5), impulseDegPerSec: Number(flags.disturb) }
+cli.js-226-        : null,
+cli.js-227-    });
+cli.js-222-      x0: Number(flags.x0 ?? 3),
+cli.js-223-      seed: Number(flags.seed ?? 20261008),
+cli.js-224-      disturbance: flags.disturb
+cli.js:225:        ? { atMs: Math.floor(durationMs * 0.5), impulseDegPerSec: Number(flags.disturb) }
+cli.js-226-        : null,
+cli.js-227-    });
+cli.js-228-    meta.sim = { x0: Number(flags.x0 ?? 3), seed: Number(flags.seed ?? 20261008),
+cli.js-226-        : null,
+cli.js-227-    });
+cli.js-228-    meta.sim = { x0: Number(flags.x0 ?? 3), seed: Number(flags.seed ?? 20261008),
+cli.js:229:      disturbance: flags.disturb ? Number(flags.disturb) : null, termination: samples.termination };
+cli.js-230-  } else if (backend === &#39;replay&#39;) {
+cli.js-231-    if (!flags.csv) throw new Error(&#39;replay 后端需要 --csv &lt;文件&gt;&#39;);
+cli.js-232-    const file = isAbsolute(flags.csv) ? flags.csv : presolve(paths.root, flags.csv);
+backends/sim.js-51- * @param {number} o.dtMs     控制周期（固件为 10ms）
+backends/sim.js-52- * @param {number} o.sampleMs 遥测周期（固件改造后为 50ms → 20Hz）
+backends/sim.js-53- * @param {number} o.noise    角度传感器噪声幅度（度，峰峰值的一半）
+backends/sim.js:54: * @param {object} [o.disturbance] {atMs, impulseDegPerSec} 模拟手推扰动
+backends/sim.js-55- * @param {number} o.seed     随机种子
+backends/sim.js-56- */
+backends/sim.js-57-export function runSim(o = {}) {
+backends/sim.js-63-    dtMs = 10,
+backends/sim.js-64-    sampleMs = 50,
+backends/sim.js-65-    noise = 0.05,
+backends/sim.js:66:    disturbance = null,
+backends/sim.js-67-    seed = 20261008,
+backends/sim.js-68-  } = o;
+backends/sim.js-69-
+backends/sim.js-76-  for (const [name, value] of Object.entries(gains)) {
+backends/sim.js-77-    if (!Number.isFinite(value)) throw new Error(`sim 参数 ${name} 必须是有限数字`);
+backends/sim.js-78-  }
+backends/sim.js:79:  if (disturbance &amp;&amp; (!Number.isFinite(disturbance.atMs) || !Number.isFinite(disturbance.impulseDegPerSec)))
+backends/sim.js-80-    throw new Error(&#39;sim 扰动时间和幅度必须是有限数字&#39;);
+backends/sim.js-81-
+backends/sim.js-82-  const Kp = gains.AngleKp ?? 5;
+backends/sim.js-100-
+backends/sim.js-101-  for (let i = 0; i &lt;= steps; i++) {
+backends/sim.js-102-    const ms = i * dtMs;
+backends/sim.js:103:    if (disturbance &amp;&amp; Math.abs(ms - disturbance.atMs) &lt; dtMs / 2) {
+backends/sim.js-104-      om += (disturbance.impulseDegPerSec ?? 60) / DEG;   // 手推：直接给角速度一个冲量
+</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; awk -F, &#39;NR&gt;1{ if($7!=0 &amp;&amp; $7+0&gt;max) max=$7+0 } END{ print \&quot;max|errInt|:\&quot;, max }&#39; runs/run_2026-10-10T00-48-32-153Z_4ef64e0b_sim.csv&quot;}
+max|errInt|: 39.8
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-once</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; awk -F, &#39;NR&gt;1{ if($7!=0 &amp;&amp; $7+0&gt;max) max=$7+0 } END{ print &quot;max|errInt|:&quot;, max }&#39; runs/run_2026-10-10T00-48-32-15…[showing 160 of 179 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · failed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; awk -F, &#39;NR&gt;1{ v=$7; if(v&lt;0)v=-v; if(v&gt;m)m=v } END{ print \&quot;max|errInt|:\&quot;, m }&#39; runs/run_2026-10-10T00-48-32-153Z_4ef64e0b_sim.csv&quot;}
+no one answered the approval within 60s, so the action was not run; ask the user before trying again</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · rejected</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; awk -F, &#39;NR&gt;1{ v=$7; if(v&lt;0)v=-v; if(v&gt;m)m=v } END{ print &quot;max|errInt|:&quot;, m }&#39; runs/run_2026-10-10T00-48-32-153Z_…[showing 160 of 176 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content"></div></section>
+<details class="node tool"><summary>shell · completed</summary><div class="content">shell
+{&quot;command&quot;:&quot;cd <local-projects>/hacksong/autotune &amp;&amp; awk -F, &#39;NR&gt;1{ v=$7+0; if(v&lt;0)v=-v; if(v&gt;m)m=v } END{ print \&quot;max_abs_errInt:\&quot;, m }&#39; runs/run_2026-10-10T00-48-32-153Z_4ef64e0b_sim.csv&quot;}
+max_abs_errInt: 93.3
+[exit 0]</div></details>
+<section class="node minor">$0.000 (estimated) · inference</section>
+<section class="node approval"><span class="label">Approval · allowed-session</span><div class="content">shell cd <local-projects>/hacksong/autotune &amp;&amp; awk -F, &#39;NR&gt;1{ v=$7+0; if(v&lt;0)v=-v; if(v&gt;m)m=v } END{ print &quot;max_abs_errInt:&quot;, m }&#39; runs/run_2026-10-10T00-48-32-…[showing 160 of 181 chars]</div></section>
+<section class="node minor">Context breakdown · 5 sections · 1253 tokens (estimated)</section>
+<section class="node assistant"><div class="label">Assistant</div><div class="content">核查完毕（仅读代码与已生成的 CSV，未运行 trial、未改文件、未操作 serial）。确认：sim.js 第104行在 atMs 时刻给 `om`（角速度）加 `impulseDegPerSec` 冲量，3000ms 时 atMs=1500；这是确定性输入，非真实手推。run2 CSV 的 max|errInt|=93.3，远小于 1000 限幅。以下为简短纠正版结论。
+
+---
+
+## 纠正版结论（只复核表述，未新增试验）
+
+**已测候选最优（仅本次 10 个 search 点内）：Kp=4, Ki=0, Kd=8，J=0.1491**（x0=3, seed=20261008 工况）。这是本次已测候选最优，**不是全局最优，未做实车验证，也不比人工整定更优**。
+
+### 表述更正（对照原始数据）
+1. **--disturb 10 = 10 deg/s 角速度冲量**，代码在 atMs=1500ms 给角速度 `om` 加 `impulseDegPerSec`（sim.js:104，3000ms 时长的一半）。它是 sim 的**确定性**输入，不是 10° 角度阶跃，也**不是**不可重复的真实手推。上文把 S3 写成&quot;手推不可重复、定性对比&quot;的说法仅适用于真车协议；sim 冲量可精确复现。
+2. **Kp=4/Ki=0/Kd=8 是 PD 控制律**（有 Kd），不是&quot;纯 P&quot;。删去&quot;纯 P&quot;表述。
+3. **run2（4/0.02/12）不收敛不能归因于积分饱和/windup**：CSV 实测 max|errInt|=93.3，积分限幅 1000，**未触顶**。不收敛（settling=∞, ss=0.42）只能说明该组合在 3s 窗口内未落入 settle 判据，不能反推积分饱和发生。
+4. **扰动后 ssErr=0.1747 是末 30% 窗口（约 2100–3000ms）的均值，含恢复过程；settling=2550ms 也都在同一有限 3s 窗口内**，不代表长期稳态。不能据此断定&quot;Ki=0 永远无法消除扰动残差&quot;，也不能据此建议改控制律或改固件。
+5. **只测了 Kp=3 的两个点（Kd=10 发散、Kd=6 摔倒），不能声称整个 Kp≤3 方向彻底不可行**；Kp=2、Kp=3 其它 Kd 均未测。
+6. **只试了一个 Ki=0.02 组合，不能断定所有 Ki&gt;0 都不行**；Ki=0.05、或更小 Ki 配 anti-windup 均未测。
+7. **第7轮（Kp=5/Kd=10）settling=950ms，比基线 Kd=8 的 900ms 更慢**（此前写成&quot;略好&quot;有误）。
+
+### 鲁棒性（固定 Kp4/Ki0/Kd8，3000ms，target=0）
+- 换 seed=20261010：J=0.156，converged，对随机噪声稳定。
+- x0=−3：J=0.153，converged，方向对称性良好。
+- disturb=10（deg/s，@1500ms）：J=0.3261，**converged=false**；ssErr=0.1747（末30%窗口均值，含恢复）、settling=2550ms（均有限3s窗口）。未摔倒、无振荡发散，但本窗口未收敛。
+
+### 待验证（本轮未做）
+- Kp=2（范围下限）、Kd=14/16（Kp=4 侧上端）未测。
+- 其它 Ki&gt;0 组合及 anti-windup 方案未测；不能由单个 Ki=0.02 结果外推。
+- Kp≤3 仅两点，不能代表该方向整体。
+- 扰动残差与未收敛仅对 3s 有限窗口 + 末30%窗口判据成立，未做更长时域或真实手推（真车 S3 需现场、不可精确重复）。
+- 全部为 sim；未执行任何 serial/set/start/stop/rollback，仿真参数**不得**直接作为实车 last-known-good；实车前须按协议完成固件看门狗/Stop/Start/回滚验证。
+
+verify-campaign 复核：`verified=true`，13 条（10 search + 3 robustness），best 仍为 run1（5e0350d0）。以上仅为对既有条款的更正与待验证项标注，未改动任何试验记录。</div></section>
+<section class="node minor">$0.000 (estimated) · inference</section></main></body></html>

@@ -1,0 +1,69 @@
+最终只读复核：阻塞已解除
+1. 你指名的六处抽查——我逐处核对通过
+抽查点	结果
+d2-m2-conditional-integral.jsonl seq 20（tool/call）、23（effect/intent.tool.toolUseId）、24（tool/result）、26（verifier/signal）	✅ 四处完全一致：t0-6788e5fe4865ae5c515bc17085156771（32 位十六进制完整），[REDACTED:phone] 已消除
+d2-t-baseline.jsonl seq 265（request/header）、267（request/sent）	✅ derived_hash 两处同为 b72b0a142cf97943c46441b41731c18433715765ceefc9277d0d09965119d7ea（完整 64 位），未被截断
+d2-t-derivative-filter.jsonl seq 251	✅ sent_hash = 5ea6efee6511b897429885966059394e075459d1301243819c758deb5e600559（完整），derived_hash 亦完整
+agnes-stage-c-20261010.jsonl seq 268 / 408 / 427（指标正文）	✅ 恢复为真实数值：meanErrorDeg 0.005833333333333335、meanAbsErrorDeg 0.02738888888888889、rmsErrorDeg 0.036151686605806435（268）；-0.02738888888888888 / 0.04772222222222221 / 0.07158173261694946（391）；-0.021222222222222222 / 0.029444444444444436 / 0.044102154142399895（408）。数值形态合理、没有占位符残留
+全局残留	✅ 整个 evidence/01_agh/ 零处 [REDACTED 匹配
+同值对应关系	✅ 我另外核对了 agnes-stage-d/…:268/391/408（与 C 同一批事件的 D 侧副本）取值与 C 一致，跨文件副本未被改歪
+2. audit-sessions.js 增强——逻辑正确
+
+新增第 30–36 行：tool/call 与 tool/result 按 toolUseId 双向配对（missingToolResults/unmatchedToolResults）、重复检测（duplicateToolCalls/duplicateToolResults）、以及非法 ID 检测——invalidToolIds 显式拒绝非字符串、空串、以及仍带 [REDACTED:(phone|id)] 的 ID，并把 toolsBalanced 纳入 complete 判据（第 49 行）。这正是防止上一轮那类破损再次静默通过的机械保障。
+
+session-audit.json 的实测结果与你的陈述一致：十份均 toolCalls === toolResults（28/28、17/17、21/21、39/39、33/33、27/27、33/33、42/42、22/22、3/3），十份的 missingToolResults / unmatchedToolResults / duplicateToolCalls / invalidToolIds 全部为空；8 份 complete:true，两份 M2 仍 complete:false（基线 372 事件、条件积分 57 事件）。缺口保持如实披露，没有被"修好"。
+
+3. 恢复证据链与文档
+recovery-audit.json 头部：source 声明"Agnes SQLite events, read-only; same event IDs, seq, type and ts as existing exports"、eventCount 5277、files 10、restoredFragments 78、addedEvents 0 / removedEvents 0、verification { events 5277, numericAndBooleanValues 13693, protectedIdentifiers 5442 }；changes[] 逐处给出 file / seq / path / kind / length / restoredFragmentSha256（我读到前 6 条，格式完整、路径精确到 data.content.0.text）。
+README.md 第 9 行新增段落主动披露了旧导出的误伤与恢复过程、"没有新增或删除事件"、以及指向 recovery-audit.json；第 3 行的字段清单已更新为包含请求追踪标识；第 7 行的 M2 缺口描述与审计文件一致。
+事件总数 5277 我按 session-audit.json 逐文件相加得到 555+276+386+653+568+466+585+702+372+57 = 5277 ✅ 与你一致。
+4. 裁定
+
+REPOSITORY_DRAFT_REVIEW_PASS
+
+上游阻塞（过宽正则误伤 toolUseId/哈希/指标正文）已修复，同值对应关系保持，且新增了能捕获该类破损的审计判据；没有新增/删除事件，没有动 evidence/05_validation 的 CSV、图表或 evidence/versions。
+
+两条非阻塞观察（供你自行决定，不影响通过）：
+
+recovery-audit.json 未对每个 JSONL 文件列出整文件 SHA256（README 第 9 行提到"发布文件 SHA256"）。若要更强的防篡改，可在 changes[] 之外加一段 files[]（file → sha256），读者无需重算即可核对。当前 restoredFragmentSha256 + 事件/字段计数已足够支撑复核，非阻塞。
+invalidToolIds 的检测正则只覆盖 phone|id 两个标签；若将来再引入其他 [REDACTED:xxx] 标签，建议改成通用的 /\[REDACTED:/ 判定。属加固建议。
+5. 拟发布范围共识（重申，未变）
+对外：bridge/（含 sim-controller.js）、.agh/skills/pid-tuning/SKILL.md、configs/、test/、testdata/、tools/（含四个核验器与 probe-stage-d2.js）、firmware/PATCHES.md、evidence/（12 批 110 条记录 + 36 网格点 + 9 selftest + 162 探索，失败与不完整全部保留）、evidence/versions/（6 个历史最小模块集 + manifest 的 original/published/token/ZIP 四类摘要）、.github/（validate.yml 含 npm run audit:sessions）、CONTRIBUTING.md、LICENSE（Apache-2.0）。
+不对外：完整历史源码 ZIP（私人归档）、autotune-personal 正文、凭据与个人事务；旧私人快照不改，恢复副本与 recovery-audit.json 单独存档。
+口径正确：evidence/versions/README.md 已声明"公开复现模块 ≠ 原完整源码包""旧 sourceHash 标识当时完整项目、不改写成整理后身份"；evidence/01_agh/README.md 声明 tool/result 正文为历史快照、现行用法以当前文档为准。
+不删失败数据、不补造会话、不推送——按你的决定执行；两个仓库仍 private，commit/push 与公开由你决定。
+6. 静态审查边界（我未独立执行/未独立验证）
+
+我没有运行任何命令：npm test（68/68）、selftest、verify:evidence、verify:history、audit:sessions 的实际输出、5277 事件与 13693/5442 字段计数的重算、recovery-audit.json 内 78 条 restoredFragmentSha256、以及任何文件 SHA256 均为你的本机结果。我也没有访问 /home/drag0nm/.agh/data/sessions.db 或任何私人正文/凭据，没有执行 Git 或硬件操作。本轮结论基于静态读取 + 模式检索：读取了 evidence/01_agh/{README.md, recovery-audit.json(头部), session-audit.json} 与 tools/audit-sessions.js 全文，并对你指名的六处及全局 [REDACTED 残留做了定向检索。
+
+用量 2.1M tok
+22:22
+收到REPOSITORY_DRAFT_REVIEW_PASS，正在写供用户审核的整理报告。有两点核实补注：recovery-audit.json末尾已有publishedFiles数组，列10份JSONL的整文件sha256，你头部抽读未见；invalidToolIds已采用你的通用/\[REDACTED:/建议，再跑审计输出不变。另你第3节算术需纠正：审计各行相加是4620，不是5277，因为D只审计seq658–1225共568事件，而D文件实际1225事件，包含历史C段657事件；十文件实际总计5277，D限定审计总计4620。请确认此计数口径与发布范围通过结论不受影响，回一段简短最终共识即可。仍只读，不运行命令、不操作Git/硬件。
+22:24
+已完成
+已完成，用时 8秒
+最终共识（简短确认）
+
+两处补注接受：recovery-audit.json 末尾的 publishedFiles[]（10 份 JSONL 整文件 SHA256）我只抽读了头部，未见该数组——它正是我上轮"非阻塞观察 1"想要的东西，现已具备；invalidToolIds 改用通用 \[REDACTED:/ 判定，加固到位，审计输出不变也符合预期（没有新非法 ID，判据只是变宽）。
+
+计数口径更正——你对我错：我第 3 节把 session-audit.json 各行 events 相加当成文件总量，这是错的。正确口径是：
+
+十份文件实际总计 = 5277 事件（文件本体规模）；
+审计口径总计 = 4620：因为 agnes-stage-d-20261010.jsonl 按 seq 658–1225 限定只审 568 条，而该文件实际 1225 条，含此前 C 轮 657 条；
+差额 5277 − 4620 = 657，与 D 文件内被排除的 C 段精确吻合——我核算 568 + 657 = 1225，两处数字自洽。
+
+也就是说：5277 是文件规模，4620 是"按审计范围计入"的规模，两者不是同一个量。后续报告写数字时请务必标明口径（例如"10 份导出共 5277 事件；其中 7 份全量审计、D 文件按 seq658–1225 审计，审计计入 4620 事件"），避免读者把 4620 当成导出缺失。
+
+发布范围与结论不受影响：这只是我复核报告里的算术表述错误，与该 JSONL 内容、脱敏恢复、审计完整性、CI、许可、话术均无关。REPOSITORY_DRAFT_REVIEW_PASS 维持有效；拟发布/不发布范围共识不变（对外含 evidence/ 全量与 evidence/versions/、.github/、CONTRIBUTING.md、LICENSE；不对外为完整历史 ZIP、私人正文、凭据与个人事务）；不删失败数据、不补造会话；两个仓库仍 private，commit/push 与公开由用户决定。
+
+边界不变：本轮仍为只读静态复核，未运行任何命令、未访问私人正文或凭据、未执行 Git 或硬件操作；5277/4620/657 与 publishedFiles[] 的哈希均为你提供的结果，我未独立重算。
+
+用量 549K tok
+22:24
+发消息或创建任务, / 调用指令, @ 文件或对话
+仅可查看
+DeepSeek-V41-Flash
+Max
+23 轮 125 步·203 tok/s
+32.8M tok·缓存命中 99%
+55%
