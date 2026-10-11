@@ -934,9 +934,19 @@
       "sha256": "f18ec3eda90e0fc456684d57cfdf3e227f86636dab39c12b538c6f83e192ddf0"
     },
     {
+      "path": "internal/publication/push-record-20261011.md",
+      "bytes": 2055,
+      "sha256": "3962cbd14b38f4459c33f7a02729089dcdfe1a411665f37a544d5ac33f5e9d8e"
+    },
+    {
+      "path": "internal/publication/remote-state-20261011.json",
+      "bytes": 4816,
+      "sha256": "91b7167086d6d652ac1178d5221642182cb318dadd9989484e8dcd1aff91a18d"
+    },
+    {
       "path": "internal/publication/repository-review-20261011.md",
-      "bytes": 8922,
-      "sha256": "1e0c451217cbcd15d464cae42fce397a82274acbf0e41cb0d2ea611a383051b9"
+      "bytes": 9294,
+      "sha256": "141e305751a8f7a028bccc68ad6b84874becf5abcd068adef7a25f11457d6739"
     },
     {
       "path": "internal/publication/windows-evidence.json",
@@ -2879,6 +2889,6 @@
       "sha256": "5ef6c000bf5cab7799527388fd025d9ea01a06fbfe4cf7f046e7e333d9186cde"
     }
   ],
-  "filesCount": 575,
-  "bytes": 19681542
+  "filesCount": 577,
+  "bytes": 19688785
 }
