@@ -1,0 +1,9 @@
+{
+  "phase": "baseline",
+  "quote": "正常离开并在2s内脱离，运行中无辅助，仅最后蓝灯灭后失去动力自然倾倒（停机后现象），停止前无接触，无人工中止，通电期内前后轻微移动保持平衡",
+  "releasedWithin2s": true,
+  "midwayTouch": false,
+  "obstacleContact": false,
+  "recontactBeforeStop": false,
+  "operatorAbort": false
+}

@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "2729e11fece6a65a219a5c85d9309906314d1bc3",
+  "runs": [
+    {
+      "id": 38665294396,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "offline (ubuntu-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "offline (windows-latest)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "mode": "real",
+  "port": "COM4",
+  "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+  "baselineDurationMs": 8000,
+  "tuneDurationMs": 8000,
+  "candidateLimit": 3,
+  "initialAngleDeg": -2.3,
+  "operator": {
+    "hardwareConfirmed": true,
+    "firmwareHashConfirmed": true,
+    "boundaryQuote": "有缓冲垫，有固件断电保护，有保护人员",
+    "vehicleId": "car-01",
+    "ground": "室内瓷砖地",
+    "releaseMethod": "support-departure"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "verified": true,
+  "session": "cedae5af-2686-4e75-bddb-f9079834f642",
+  "events": 373,
+  "toolCalls": 17,
+  "toolResults": 17,
+  "runsReproduced": 7,
+  "runCoverage": 7,
+  "distinctSearchPoints": 4,
+  "best": {
+    "gains": {
+      "AngleKp": 4,
+      "AngleKi": 0,
+      "AngleKd": 8
+    },
+    "j": 0.149
+  },
+  "validationCount": 3,
+  "validationPassed": false,
+  "wallMs": 395289,
+  "coverage": [
+    {
+      "runId": "0db44080-7dcc-45eb-97cc-5d9c4abf374d",
+      "callSeq": 193,
+      "resultSeq": 199
+    },
+    {
+      "runId": "fdd939a6-694e-41c9-8fcd-736ef5b1e1da",
+      "callSeq": 213,
+      "resultSeq": 219
+    },
+    {
+      "runId": "8628f5a8-3b75-4fbe-a626-4a0768ca99ca",
+      "callSeq": 233,
+      "resultSeq": 239
+    },
+    {
+      "runId": "027bddc3-43d0-4e67-874f-3148cbabdda2",
+      "callSeq": 253,
+      "resultSeq": 259
+    },
+    {
+      "runId": "15820bee-bf85-4054-ac86-24783423e25e",
+      "callSeq": 273,
+      "resultSeq": 279
+    },
+    {
+      "runId": "94d9c382-f244-4017-adc8-cc653e229aba",
+      "callSeq": 293,
+      "resultSeq": 299
+    },
+    {
+      "runId": "9da158d9-c853-420c-8132-e9dc867009bf",
+      "callSeq": 312,
+      "resultSeq": 318
+    }
+  ]
+}
+

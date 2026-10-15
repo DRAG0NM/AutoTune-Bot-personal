@@ -1,0 +1,89 @@
+{
+  "schema": "live-export/1",
+  "at": "2026-10-14T14:29:01.841Z",
+  "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+  "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+  "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+  "attempts": [
+    {
+      "phase": "baseline",
+      "started": true,
+      "normalStop": true,
+      "updates": 0,
+      "analysisId": "433e4d32-1e26-48e4-9ef7-65bd7a1d8bc6",
+      "eligible": true
+    },
+    {
+      "phase": "tune",
+      "started": true,
+      "normalStop": false,
+      "updates": 0,
+      "analysisId": "0e2641e4-745c-41e8-80d9-c7de3c792be2",
+      "eligible": false
+    }
+  ],
+  "files": [
+    {
+      "path": "approvals/baseline.json",
+      "sha256": "cdfdf03ce90d3f2b03260b046a528ee0ac56298da9594f8575e47e6da920ae6c"
+    },
+    {
+      "path": "approvals/tune.json",
+      "sha256": "04c762135267e9222f7becefcaf60015c936dc0cb2490bfed2db6e45cda2e56f"
+    },
+    {
+      "path": "baseline/analysis-433e4d32-1e26-48e4-9ef7-65bd7a1d8bc6.json",
+      "sha256": "9c20832ce7d6d4f6025125b855d4837db2ef7dcb978e433261b1b139419b7262"
+    },
+    {
+      "path": "baseline/raw.jsonl",
+      "sha256": "4ce47fe4da8d802de28ac2a760dc0b39a9c87a9660cdd3264a1f707560841d1b"
+    },
+    {
+      "path": "baseline/run.json",
+      "sha256": "e22fcd2c2d6bd6c9436deec9814a78f0cfb0a60aa29e03e0c55dd820ddb5514a"
+    },
+    {
+      "path": "baseline/telemetry.jsonl",
+      "sha256": "d6a74646895e2aa63eae92eaf734a838642eb82bd93936de5d5845dfc6520db6"
+    },
+    {
+      "path": "events.jsonl",
+      "sha256": "45daec2e41dc2807a3afc4fa13b01db9d2bddbe30db559623a8bbb91ce564c5e"
+    },
+    {
+      "path": "observations.jsonl",
+      "sha256": "c7cf24762c1f0f78a86dcfc161fbb1dd2867ba6eaed3770626993ccb97d1b0a4"
+    },
+    {
+      "path": "plan.json",
+      "sha256": "5fe85ee2ad370ac12fa87403ebdeea38c4e24dc55cde2d8ac827b4e0c5906b3f"
+    },
+    {
+      "path": "state.json",
+      "sha256": "90ce885fb340a8a5f04b11f8612cac88c06cdfcee53a3f84d422918c41545086"
+    },
+    {
+      "path": "tune/analysis-0e2641e4-745c-41e8-80d9-c7de3c792be2.json",
+      "sha256": "f6f8606e0926d3110e42474f44772a78151d18920a95fb14fde808965dea5b94"
+    },
+    {
+      "path": "tune/analysis-150c30e4-772b-4184-816b-d0fc99e7a46a.json",
+      "sha256": "841d00bb15268908eda4e8aa836052cd05c37ee7a74002cf103f22b0a48b3c68"
+    },
+    {
+      "path": "tune/raw.jsonl",
+      "sha256": "8fe1017829a9471ceeac3f4ec0dabd9c767d5d5e4895f01b42f5fb4b34b740e6"
+    },
+    {
+      "path": "tune/run.json",
+      "sha256": "92485ec634e9ebc7913d674319d7e4a62196c5326cccdee137b67021231f0aea"
+    },
+    {
+      "path": "tune/telemetry.jsonl",
+      "sha256": "ab0da24dd3abe65813e21123f853e4a8e6424484a65a36cabe9169dbc7525926"
+    }
+  ],
+  "modelEvidence": "须另导出AGH并核对实际用户确认、analyze/adjust调用及模型；本manifest不证明模型参与",
+  "physicalValidation": "两次同次探索，不能替代独立重启重复"
+}

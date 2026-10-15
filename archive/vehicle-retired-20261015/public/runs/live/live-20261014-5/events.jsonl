@@ -1,0 +1,14 @@
+{"at":"2026-10-14T14:22:09.131Z","type":"planned","planHash":"672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d"}
+{"at":"2026-10-14T14:22:55.101Z","type":"approved","phase":"baseline","nonce":"218767a1-6bef-4e33-aed3-cc15a9cb37bd","messageRef":"AGH-user-msg-16","quote":"同意 5 号会话第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达，这次放手后不再碰车"}
+{"at":"2026-10-14T14:22:59.016Z","type":"start-intent","phase":"baseline","nonce":"218767a1-6bef-4e33-aed3-cc15a9cb37bd"}
+{"at":"2026-10-14T14:23:04.338Z","type":"started","phase":"baseline","startTick":1094263}
+{"at":"2026-10-14T14:23:12.217Z","type":"stopped","phase":"baseline","normalStop":true,"reason":"deadline","safetyReasons":[]}
+{"at":"2026-10-14T14:24:10.459Z","type":"observation","phase":"baseline"}
+{"at":"2026-10-14T14:24:13.585Z","type":"analysis","phase":"baseline","id":"433e4d32-1e26-48e4-9ef7-65bd7a1d8bc6","eligible":true}
+{"at":"2026-10-14T14:24:49.226Z","type":"approved","phase":"tune","nonce":"1c044cb3-2ed1-483e-b411-71045772029a","messageRef":"AGH-user-msg-18","quote":"同意 5 号会话第二次在线微调启动，30秒，最多5次，只改Kp或Kd在4.8到5.2范围内、每次一步不超过0.1，保护人员到位，断电保护可触达"}
+{"at":"2026-10-14T14:24:52.024Z","type":"start-intent","phase":"tune","nonce":"1c044cb3-2ed1-483e-b411-71045772029a"}
+{"at":"2026-10-14T14:24:57.822Z","type":"started","phase":"tune","startTick":1207625}
+{"at":"2026-10-14T14:25:06.528Z","type":"stopped","phase":"tune","normalStop":false,"reason":"device-self-stop:fault=5","safetyReasons":["device-self-stop:fault=5"]}
+{"at":"2026-10-14T14:25:06.727Z","type":"analysis","phase":"tune","id":"150c30e4-772b-4184-816b-d0fc99e7a46a","eligible":false}
+{"at":"2026-10-14T14:28:44.533Z","type":"observation","phase":"tune"}
+{"at":"2026-10-14T14:28:55.287Z","type":"analysis","phase":"tune","id":"0e2641e4-745c-41e8-80d9-c7de3c792be2","eligible":false}

@@ -1,0 +1,36 @@
+{
+  "id": "433e4d32-1e26-48e4-9ef7-65bd7a1d8bc6",
+  "createdAt": 1791987853583,
+  "phase": "baseline",
+  "sequence": 0,
+  "eligible": true,
+  "reasons": [],
+  "samples": 31,
+  "tickFrom": 1096320,
+  "tickTo": 1099320,
+  "sampleHostEndMs": 10130.8798,
+  "windowSelection": "first-fixed-3000ms",
+  "metrics": {
+    "rms": 0.3650762182904966,
+    "peak": 0.66,
+    "meanAngle": 0.11193548387096774,
+    "inBandRatio": 1,
+    "trackingRms": 0.3650762182904966,
+    "speedRms": 0.07892932731043271,
+    "differenceRms": 0.05462482007056807,
+    "meanWheelSpeed": 0.004032258064516128,
+    "outPeak": 6.27
+  },
+  "balancePoint": {
+    "identified": false,
+    "angleMeanProxy": 0.11193548387096774,
+    "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+  },
+  "evidence": "operator-reported-release-with-conservative-bound",
+  "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+  "gains": {
+    "AngleKp": 5,
+    "AngleKd": 5
+  },
+  "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d"
+}

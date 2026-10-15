@@ -1,0 +1,4 @@
+{"at":"2026-10-14T14:20:20.269Z","type":"planned","planHash":"672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d"}
+{"at":"2026-10-14T14:20:24.936Z","type":"approved","phase":"baseline","nonce":"990dd986-24df-4f48-827e-6b8bb21cc143","messageRef":"AGH-user-msg-14","quote":"确认第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达"}
+{"at":"2026-10-14T14:20:27.806Z","type":"start-intent","phase":"baseline","nonce":"990dd986-24df-4f48-827e-6b8bb21cc143"}
+{"at":"2026-10-14T14:20:34.118Z","type":"stopped","phase":"baseline","normalStop":false,"reason":"no-frame-over-300ms","safetyReasons":["no-frame-over-300ms","worker-error:Start后运行状态不匹配"]}

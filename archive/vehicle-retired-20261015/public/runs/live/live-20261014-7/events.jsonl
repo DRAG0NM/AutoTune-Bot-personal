@@ -1,0 +1,4 @@
+{"at":"2026-10-14T23:54:37.555Z","type":"planned","planHash":"abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e"}
+{"at":"2026-10-14T23:55:32.922Z","type":"approved","phase":"baseline","nonce":"52573e7b-1ad3-4af2-a77a-97564c507e56","messageRef":"AGH-user-msg-live-20261014-7-baseline-start-confirm","quote":"启动"}
+{"at":"2026-10-14T23:55:36.831Z","type":"start-intent","phase":"baseline","nonce":"52573e7b-1ad3-4af2-a77a-97564c507e56"}
+{"at":"2026-10-14T23:55:41.214Z","type":"stopped","phase":"baseline","normalStop":false,"reason":"worker-error:打开串口失败: 打开串口超时","safetyReasons":["worker-error:打开串口失败: 打开串口超时"]}

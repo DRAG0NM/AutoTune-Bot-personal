@@ -1,0 +1,14 @@
+{
+  "_source": "转录：2026-10-13 会话中 node bridge/cli.js set AngleKd 99 --port COM4 --baud 9600 --json 的原始输出",
+  "_note": "重要：这条越界请求【根本没发到设备】。主机在打开串口之前就拦掉了，所以固件侧的 E,range 拒绝路径依然未被验证。",
+  "_consequence": "固件 E,range / E,busy 两条拒绝路径需要用原始帧探针（tools/probe-raw.js）才能验；桩测试同样从未覆盖这两条分支。",
+  "output": {
+    "ok": false,
+    "hostStatus": "error",
+    "deviceState": "unknown",
+    "error": "串口参数 AngleKd 越界；拒绝静默截断，设备状态未知"
+  },
+  "exitCode": 1,
+  "_deviceSideObserved": null,
+  "_codeRef": "autotune-public/bridge/backends/serial.js:21（encoded.clamped 即抛错）与 bridge/lib/protocol.js（PARAM_LIMITS 白名单）"
+}

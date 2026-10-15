@@ -1,0 +1,59 @@
+
+> autotune-bot@0.2.0 test
+> node --test
+
+✔ PowerShell launcher uses WSL web helper, opens returned session and refuses missing files (2131.7366ms)
+✔ web launch starts server once, injects complete UTF8 files via stdin and returns that session URL (1384.9779ms)
+✔ missing instructions or unrelated occupied port refuse before model submission (259.4825ms)
+✔ failed initial turn records session outcome and never claims injection ready (803.3451ms)
+✔ daemon falling back to shared workspace session refuses before any initialization prompt (665.2528ms)
+✔ between-sample fall survives CSV round trip and is never a feasible candidate (187.072ms)
+✔ fixed seed is reproducible; a new seed changes the data (8.4631ms)
+✔ normal candidate stays converged after failure fix (0.9538ms)
+✔ CSV uses named ms column and preserves short excursions (2.706ms)
+✔ CSV rejects invalid numbers, missing cells, and duplicate/decreasing times (14.3885ms)
+✔ metrics cannot report success for NaN, stale timestamps, or changing target (1.55ms)
+✔ invalid trial options do not run or create evidence (1308.3611ms)
+✔ campaign evidence records conditions, source identity and decisions (154.6117ms)
+✔ grid with only nonconverged candidates reports no optimum, Infinity stays explicit (89.8158ms)
+✔ parameter contract rejects malformed gains and unrelated keys (0.5784ms)
+✔ late single in-band sample is not convergence; energy uses actual intervals (0.3641ms)
+✔ replay cannot claim supplied gains and grid cannot silently drop malformed tokens (188.4498ms)
+✔ campaign export includes failures, recomputes CSV and rejects tampering (464.115ms)
+✔ campaign verifier rejects controller identity that differs from the frozen plan (356.8563ms)
+✔ campaign rejects duplicate points, invalid parent and changed search conditions before writing (537.4714ms)
+✔ non-sim campaign cannot contaminate sim evidence and declared plan budgets are enforced (1266.9371ms)
+✔ trial JSON and persisted index agree on decision eligibility (196.6815ms)
+✔ diagnostics keeps zero metrics zero and integrates irregular intervals (1.8071ms)
+✔ signed mean cannot hide tail oscillation and no recovery is invented (3.0324ms)
+✔ disturbance peak excludes large initial angle, unavailable events and integral are explicit (2.202ms)
+✔ CSV-only diagnostic does not invent errInt or overwrite input/output (390.8034ms)
+✔ objective exposes weighted contributions so raw energy cannot be mistaken for dominant cost (8.7595ms)
+✔ validation refuses nonconverged or nonchampion parameters before writing artifacts (933.3143ms)
+✔ validation cannot change metric thresholds after search (269.3892ms)
+✔ report recomputes oscillation and weighted contributions and accepts legacy missing additive fields (1113.3417ms)
+✔ charts leave gaps when replay has missing actuator-state observations (131.5104ms)
+✔ malformed configuration sections cannot disable round budgets (445.4135ms)
+✔ baseline controller is byte-equivalent to the default simulation (9.2095ms)
+✔ conditional integral oracle covers exact boundary, trigger, and release (1.4012ms)
+✔ derivative filter uses the declared 20ms first-order recurrence (1.3359ms)
+✔ controller configuration rejects invalid variants (1.2603ms)
+✔ identity pressure preserves all measured physics and control fields of frozen B (49.4095ms)
+✔ dead zone and lag obey independent one-step plant oracle (0.9716ms)
+✔ measurement delay repeats initial angle then shifts true-state history (4.2018ms)
+✔ invalid pressure and non-sim use reject before creating evidence (620.1898ms)
+✔ t=0 is exact initial state and final state follows exactly N plant intervals (3.0248ms)
+✔ control and disturbance act on the following interval, terminal does not integrate (1.0808ms)
+✔ simulation project exposes only simulation parameters and rejects removed device commands without output (862.2463ms)
+✔ trial automatically saves physical-state CSV, JSON, response and control charts and portable HTML (146.609ms)
+✔ campaign report includes failed and successful attempts, selects measured feasible point, and rejects CSV tampering (535.9247ms)
+✔ no feasible point still produces a report and altered eligibility is rejected (396.8946ms)
+✔ 60-second simulation preserves control timing; missing replay state remains unknown (289.2178ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4987.0774

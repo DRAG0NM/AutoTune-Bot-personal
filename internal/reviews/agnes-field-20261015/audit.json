@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "live-20261014-7",
+    "startCommandAttempted": false,
+    "startConfirmed": false,
+    "normalStop": false,
+    "error": "打开串口失败: 打开串口超时",
+    "stopReason": "worker-error:打开串口失败: 打开串口超时",
+    "updates": 0,
+    "startSendToStopIntentMs": null,
+    "ackToStopIntentMs": null,
+    "firstFaultDeviceElapsedMs": null,
+    "telemetryCount": 0,
+    "rawDuringT": 0,
+    "rawAfterStopT": 0,
+    "lastFrames": [],
+    "peaks": {
+      "angle": null,
+      "out": null,
+      "spdL": null,
+      "spdR": null,
+      "target": null
+    },
+    "angleMean": null,
+    "observation": [],
+    "gainTx": 0,
+    "rawEvidence": []
+  },
+  {
+    "id": "live-20261014-8",
+    "startCommandAttempted": true,
+    "startConfirmed": true,
+    "normalStop": false,
+    "stopReason": "device-self-stop:fault=8",
+    "terminal": {
+      "tick": 190920,
+      "running": false,
+      "owner": 2,
+      "fault": 2,
+      "leftPWM": 0,
+      "rightPWM": 0,
+      "ready": true
+    },
+    "updates": 0,
+    "registeredDurationMs": 8000,
+    "startSendToStopIntentMs": 4408.705600000001,
+    "ackToStopIntentMs": 4274.4949000000015,
+    "firstFault": {
+      "hostMs": 13784.7193,
+      "tick": 190720,
+      "running": 0,
+      "fault": 8,
+      "line": "S,190720,0,2,8,0,0,1"
+    },
+    "firstFaultDeviceElapsedMs": 4239,
+    "telemetryCount": 42,
+    "rawDuringT": 44,
+    "rawAfterStopT": 0,
+    "lastFrames": [
+      {
+        "ms": 190220,
+        "angle": 1.27,
+        "target": 0,
+        "out": -9.26,
+        "spdL": 0.29,
+        "spdR": 0.39,
+        "errInt": 0,
+        "hostMs": 13309.8314
+      },
+      {
+        "ms": 190320,
+        "angle": 1.43,
+        "target": 0,
+        "out": -10.56,
+        "spdL": 0.34,
+        "spdR": 0.59,
+        "errInt": 0,
+        "hostMs": 13411.8773
+      },
+      {
+        "ms": 190420,
+        "angle": 1.5,
+        "target": 0,
+        "out": -9.84,
+        "spdL": 0.44,
+        "spdR": 0.59,
+        "errInt": 0,
+        "hostMs": 13525.1545
+      },
+      {
+        "ms": 190520,
+        "angle": 1.87,
+        "target": 0,
+        "out": -11.59,
+        "spdL": 0.34,
+        "spdR": 0.69,
+        "errInt": 0,
+        "hostMs": 13628.7236
+      },
+      {
+        "ms": 190620,
+        "angle": 1.92,
+        "target": 0,
+        "out": -12.52,
+        "spdL": 0.78,
+        "spdR": 0.39,
+        "errInt": 0,
+        "hostMs": 13716.9631
+      }
+    ],
+    "peaks": {
+      "angle": 1.92,
+      "out": 12.52,
+      "spdL": 0.78,
+      "spdR": 0.69,
+      "target": 0
+    },
+    "angleMean": 0.43404761904761896,
+    "observation": [
+      {
+        "phase": "baseline",
+        "coverage": "final",
+        "messageRef": "AGH-user-msg-live-20261014-8-baseline-operator-report",
+        "quote": "跑完8后蓝灯灭自然倾倒",
+        "releasedWithin2s": false,
+        "midwayTouch": false,
+        "obstacleContact": false,
+        "recontactBeforeStop": false,
+        "operatorAbort": false,
+        "recordedAt": "2026-10-14T23:59:03.417Z",
+        "source": "operator-report",
+        "postHoc": true
+      }
+    ],
+    "gainTx": 0,
+    "rawEvidence": [
+      {
+        "direction": "TX",
+        "afterStartMs": 0,
+        "data": "[cmd,Start,1]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 86.818,
+        "data": "T,186420,-2.26,0.00,0.00,0.00,0.00,0.00\nOK,Start\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 88.209,
+        "data": "[read,Live]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 211.55,
+        "data": "[hb,1792022221128]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 228.665,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 380.925,
+        "data": "S,186721,1,2,0,6,6,1\nT,186720,0.57,0.00,-6.16,0.10,0.05,0.00\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 415.518,
+        "data": "[hb,1792022221332]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 434.279,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 597.157,
+        "data": "T,186920,0.33,0.00,-4.43,0.00,0.00,0.00\nS,186930,1,2,0,4,4,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 627.275,
+        "data": "[hb,1792022221543]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 649.342,
+        "data": "[hb,1792022221565]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 758.041,
+        "data": "[hb,1792022221674]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 879.857,
+        "data": "[hb,1792022221796]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 987.47,
+        "data": "[hb,1792022221904]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1096.64,
+        "data": "[hb,1792022222013]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1197.646,
+        "data": "[hb,1792022222114]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1320.156,
+        "data": "[hb,1792022222236]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1429.866,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 1591.593,
+        "data": "S,187907,1,2,0,7,7,1\nT,187920,0.92,0.00,-7.61,0.00,0.15,0.00\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1628.504,
+        "data": "[hb,1792022222545]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1651.771,
+        "data": "[hb,1792022222568]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1753.135,
+        "data": "[hb,1792022222669]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1860.303,
+        "data": "[hb,1792022222776]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1966.593,
+        "data": "[hb,1792022222883]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2069.658,
+        "data": "[hb,1792022222986]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2188.791,
+        "data": "[hb,1792022223105]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2303.078,
+        "data": "[hb,1792022223219]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2413.319,
+        "data": "[hb,1792022223329]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2438.443,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 2601.52,
+        "data": "T,188920,-0.20,0.00,4.69,0.00,-0.10,0.00\nS,188935,1,2,0,-5,-5,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2630.284,
+        "data": "[hb,1792022223546]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2654.889,
+        "data": "[hb,1792022223571]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2760.909,
+        "data": "[hb,1792022223677]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2868.782,
+        "data": "[hb,1792022223785]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2994.03,
+        "data": "[hb,1792022223910]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3119.71,
+        "data": "[hb,1792022224036]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3237.397,
+        "data": "[hb,1792022224153]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3357.861,
+        "data": "[hb,1792022224274]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3455.531,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 3606.857,
+        "data": "T,189920,1.10,0.00,-8.74,0.24,0.20,0.00\nS,189935,1,2,0,8,8,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3637.078,
+        "data": "[hb,1792022224553]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3669.474,
+        "data": "[hb,1792022224586]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3777.34,
+        "data": "[hb,1792022224693]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3887.686,
+        "data": "[hb,1792022224804]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4003.817,
+        "data": "[hb,1792022224920]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4116.583,
+        "data": "[hb,1792022225033]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4248.211,
+        "data": "[hb,1792022225164]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 4360.934,
+        "data": "S,190720,0,2,8,0,0,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4362.803,
+        "data": "[cmd,Stop,1]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4465.55,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 4568.435,
+        "data": "S,190920,0,2,2,0,0,1\nS,190958,0,2,2,0,0,1\n"
+      }
+    ]
+  },
+  {
+    "id": "live-20261014-9",
+    "startCommandAttempted": true,
+    "startConfirmed": true,
+    "normalStop": false,
+    "error": "Start后运行状态不匹配",
+    "stopReason": "device-self-stop:fault=5",
+    "terminal": {
+      "tick": 391294,
+      "running": false,
+      "owner": 2,
+      "fault": 0,
+      "leftPWM": 0,
+      "rightPWM": 0,
+      "ready": true
+    },
+    "updates": 0,
+    "registeredDurationMs": 8000,
+    "startSendToStopIntentMs": 371.53639999999996,
+    "ackToStopIntentMs": 271.84829999999965,
+    "firstFault": {
+      "hostMs": 5539.4145,
+      "tick": 391020,
+      "running": 0,
+      "fault": 5,
+      "line": "S,391020,0,2,5,0,0,1"
+    },
+    "firstFaultDeviceElapsedMs": 256,
+    "telemetryCount": 2,
+    "rawDuringT": 3,
+    "rawAfterStopT": 1,
+    "lastFrames": [
+      {
+        "ms": 390820,
+        "angle": -0.81,
+        "target": 0,
+        "out": 5.73,
+        "spdL": -0.2,
+        "spdR": -0.1,
+        "errInt": 0,
+        "hostMs": 5390.0378
+      },
+      {
+        "ms": 390920,
+        "angle": 0.09,
+        "target": 0,
+        "out": -3.38,
+        "spdL": 0.1,
+        "spdR": 0,
+        "errInt": 0,
+        "hostMs": 5472.2321
+      }
+    ],
+    "peaks": {
+      "angle": 0.81,
+      "out": 5.73,
+      "spdL": 0.2,
+      "spdR": 0.1,
+      "target": 0
+    },
+    "angleMean": -0.36000000000000004,
+    "observation": [],
+    "gainTx": 0,
+    "rawEvidence": [
+      {
+        "direction": "TX",
+        "afterStartMs": 0,
+        "data": "[cmd,Start,1]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 86.723,
+        "data": "T,390720,-2.32,0.00,0.00,0.00,0.00,0.00\nOK,Start\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 89.206,
+        "data": "[read,Live]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 231.051,
+        "data": "[hb,1792022425450]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 247.733,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 359.163,
+        "data": "S,391020,0,2,5,0,0,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 385.809,
+        "data": "[hb,1792022425604]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 417.513,
+        "data": "[cmd,Stop,1]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 511.417,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 625.965,
+        "data": "S,391294,0,2,0,0,0,1\n"
+      }
+    ]
+  },
+  {
+    "id": "live-20261015-1",
+    "startCommandAttempted": true,
+    "startConfirmed": true,
+    "normalStop": false,
+    "error": "Start后运行状态不匹配",
+    "stopReason": "device-self-stop:fault=5",
+    "terminal": {
+      "tick": 525076,
+      "running": false,
+      "owner": 2,
+      "fault": 0,
+      "leftPWM": 0,
+      "rightPWM": 0,
+      "ready": true
+    },
+    "updates": 0,
+    "registeredDurationMs": 8000,
+    "startSendToStopIntentMs": 414.28290000000015,
+    "ackToStopIntentMs": 282.2937000000002,
+    "firstFault": {
+      "hostMs": 6015.764,
+      "tick": 524820,
+      "running": 0,
+      "fault": 5,
+      "line": "S,524820,0,2,5,0,0,1"
+    },
+    "firstFaultDeviceElapsedMs": 297,
+    "telemetryCount": 2,
+    "rawDuringT": 4,
+    "rawAfterStopT": 1,
+    "lastFrames": [
+      {
+        "ms": 524620,
+        "angle": 0.05,
+        "target": 0,
+        "out": -3.33,
+        "spdL": -0.2,
+        "spdR": -0.15,
+        "errInt": 0,
+        "hostMs": 5871.6979
+      },
+      {
+        "ms": 524720,
+        "angle": 0.62,
+        "target": 0,
+        "out": -6.05,
+        "spdL": 0.15,
+        "spdR": 0.05,
+        "errInt": 0,
+        "hostMs": 5942.2145
+      }
+    ],
+    "peaks": {
+      "angle": 0.62,
+      "out": 6.05,
+      "spdL": 0.2,
+      "spdR": 0.15,
+      "target": 0
+    },
+    "angleMean": 0.335,
+    "observation": [],
+    "gainTx": 0,
+    "rawEvidence": [
+      {
+        "direction": "TX",
+        "afterStartMs": -173.122,
+        "data": "[read,Live]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 0,
+        "data": "[cmd,Start,1]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 119.576,
+        "data": "OK,Start\nT,524520,-2.26,0.00,0.00,0.00,0.00,0.00\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 120.606,
+        "data": "[read,Live]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 275.603,
+        "data": "[hb,1792022559258]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 290.66,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 401.217,
+        "data": "S,524820,0,2,5,0,0,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 419.736,
+        "data": "[hb,1792022559402]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 449.243,
+        "data": "[cmd,Stop,1]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 530.832,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 608.592,
+        "data": "T,525020,7.48,0.00,0.00,0.00,0.00,0.00\nS,525076,0,2,0,0,0,1\n"
+      }
+    ]
+  },
+  {
+    "id": "live-20261015-2",
+    "startCommandAttempted": true,
+    "startConfirmed": true,
+    "normalStop": false,
+    "stopReason": "device-self-stop:fault=8",
+    "terminal": {
+      "tick": 633120,
+      "running": false,
+      "owner": 2,
+      "fault": 2,
+      "leftPWM": 0,
+      "rightPWM": 0,
+      "ready": true
+    },
+    "updates": 0,
+    "registeredDurationMs": 8000,
+    "startSendToStopIntentMs": 4147.3585,
+    "ackToStopIntentMs": 4080.306700000001,
+    "firstFault": {
+      "hostMs": 9458.9073,
+      "tick": 632920,
+      "running": 0,
+      "fault": 8,
+      "line": "S,632920,0,2,8,0,0,1"
+    },
+    "firstFaultDeviceElapsedMs": 4021,
+    "telemetryCount": 40,
+    "rawDuringT": 41,
+    "rawAfterStopT": 0,
+    "lastFrames": [
+      {
+        "ms": 632420,
+        "angle": 1.38,
+        "target": 0,
+        "out": -10.71,
+        "spdL": 0.49,
+        "spdR": 0.64,
+        "errInt": 0,
+        "hostMs": 8994.5237
+      },
+      {
+        "ms": 632520,
+        "angle": 1.56,
+        "target": 0,
+        "out": -11.05,
+        "spdL": 0.49,
+        "spdR": 0.69,
+        "errInt": 0,
+        "hostMs": 9070.8591
+      },
+      {
+        "ms": 632620,
+        "angle": 1.68,
+        "target": 0,
+        "out": -11.46,
+        "spdL": 0.44,
+        "spdR": 0.73,
+        "errInt": 0,
+        "hostMs": 9188.4286
+      },
+      {
+        "ms": 632720,
+        "angle": 1.71,
+        "target": 0,
+        "out": -11.28,
+        "spdL": 0.69,
+        "spdR": 0.49,
+        "errInt": 0,
+        "hostMs": 9294.2025
+      },
+      {
+        "ms": 632820,
+        "angle": 2.17,
+        "target": 0,
+        "out": -13.81,
+        "spdL": 0.98,
+        "spdR": 0.29,
+        "errInt": 0,
+        "hostMs": 9378.2116
+      }
+    ],
+    "peaks": {
+      "angle": 2.42,
+      "out": 15.13,
+      "spdL": 0.98,
+      "spdR": 0.73,
+      "target": 0
+    },
+    "angleMean": 0.9467500000000001,
+    "observation": [
+      {
+        "phase": "baseline",
+        "coverage": "final",
+        "messageRef": "AGH-user-msg-live-20261015-2-baseline-operator-report",
+        "quote": "一切正常，进行下一步",
+        "releasedWithin2s": false,
+        "midwayTouch": false,
+        "obstacleContact": false,
+        "recontactBeforeStop": false,
+        "operatorAbort": false,
+        "recordedAt": "2026-10-15T00:05:33.966Z",
+        "source": "operator-report",
+        "postHoc": true
+      }
+    ],
+    "gainTx": 0,
+    "rawEvidence": [
+      {
+        "direction": "TX",
+        "afterStartMs": -122.558,
+        "data": "[read,Live]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 0,
+        "data": "[cmd,Start,1]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 55.208,
+        "data": "T,628820,-2.41,0.00,0.00,0.00,0.00,0.00\nOK,Start\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 56.277,
+        "data": "[read,Live]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 217.407,
+        "data": "[hb,1792022663575]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 235.655,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 406.004,
+        "data": "T,629120,0.61,0.00,-6.47,0.20,0.05,0.00\nS,629141,1,2,0,7,7,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 440.887,
+        "data": "[hb,1792022663799]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 460.086,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 592.845,
+        "data": "T,629320,1.23,0.00,-9.10,0.15,0.00,0.00\nS,629348,1,2,0,7,9,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 620.945,
+        "data": "[hb,1792022663979]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 648.609,
+        "data": "[hb,1792022664006]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 760.252,
+        "data": "[hb,1792022664118]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 902.32,
+        "data": "[hb,1792022664260]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1022.778,
+        "data": "[hb,1792022664381]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1154.798,
+        "data": "[hb,1792022664513]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1267.496,
+        "data": "[hb,1792022664625]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1383.662,
+        "data": "[hb,1792022664741]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1443.684,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 1574.316,
+        "data": "T,630320,1.00,0.00,-8.01,0.15,0.00,0.00\nS,630332,1,2,0,6,10,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1598.968,
+        "data": "[hb,1792022664957]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1630.406,
+        "data": "[hb,1792022664988]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1748.987,
+        "data": "[hb,1792022665107]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1854.406,
+        "data": "[hb,1792022665212]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 1957.69,
+        "data": "[hb,1792022665315]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2067.646,
+        "data": "[hb,1792022665425]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2172.107,
+        "data": "[hb,1792022665530]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2287.963,
+        "data": "[hb,1792022665646]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2395.717,
+        "data": "[hb,1792022665753]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2460.294,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 2580.62,
+        "data": "T,631320,1.13,0.00,-8.26,0.20,0.10,0.00\nS,631345,1,2,0,4,6,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2645.863,
+        "data": "[hb,1792022666004]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2670.811,
+        "data": "[hb,1792022666029]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2791.166,
+        "data": "[hb,1792022666149]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2891.937,
+        "data": "[hb,1792022666250]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 2998.447,
+        "data": "[hb,1792022666356]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3102.936,
+        "data": "[hb,1792022666461]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3236.02,
+        "data": "[hb,1792022666594]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3336.725,
+        "data": "[hb,1792022666694]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3447.192,
+        "data": "[hb,1792022666805]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3495.101,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 3566.604,
+        "data": "T,632320,1.10,0.00,-8.96,0.44,0.59,0.00\nS,632379,1,2,0,9,9,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3582.748,
+        "data": "[hb,1792022666941]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3671.843,
+        "data": "[hb,1792022667030]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3773.159,
+        "data": "[hb,1792022667131]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3876.145,
+        "data": "[hb,1792022667234]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 3986.091,
+        "data": "[hb,1792022667344]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4113.926,
+        "data": "[hb,1792022667472]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 4135.365,
+        "data": "S,632920,0,2,8,0,0,1\n"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4136.884,
+        "data": "[cmd,Stop,1]"
+      },
+      {
+        "direction": "TX",
+        "afterStartMs": 4248.393,
+        "data": "[read,Status]"
+      },
+      {
+        "direction": "RX",
+        "afterStartMs": 4335.306,
+        "data": "S,633120,0,2,2,0,0,1\nS,633163,0,2,2,0,0,1\n"
+      }
+    ]
+  }
+]

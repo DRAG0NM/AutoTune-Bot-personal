@@ -1,0 +1,22 @@
+[
+  {
+    "full_name": "DRAG0NM/AutoTune-Bot",
+    "private": true,
+    "visibility": "private",
+    "default_branch": "main",
+    "description": "AGNES/AGH PID tuning assistant for second-order inverted-pendulum simulation, with reproducible CSV, SVG, HTML and model-tool evidence.",
+    "html_url": "https://github.com/DRAG0NM/AutoTune-Bot",
+    "pushed_at": "2026-10-11T14:42:26Z",
+    "size": 1714
+  },
+  {
+    "full_name": "DRAG0NM/AutoTune-Bot-personal",
+    "private": true,
+    "visibility": "private",
+    "default_branch": "main",
+    "description": "Private development records, retired vehicle archives and submission materials for AutoTune-Bot.",
+    "html_url": "https://github.com/DRAG0NM/AutoTune-Bot-personal",
+    "pushed_at": "2026-10-11T14:45:19Z",
+    "size": 3190
+  }
+]

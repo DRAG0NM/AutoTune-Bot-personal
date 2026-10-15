@@ -4,3 +4,5 @@
 archive/source-snapshots/** -text
 archive/versions/** -text
 project/** -text
+archive/** -text
+internal/reviews/** -text

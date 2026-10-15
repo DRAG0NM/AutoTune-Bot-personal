@@ -1,0 +1,11 @@
+{
+  "actor": "operator",
+  "phase": "baseline",
+  "quote": "好/可以/启动",
+  "nonce": "c9efe223-638a-4269-af94-34f23581394e",
+  "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+  "issuedAt": 1792022207058,
+  "used": true,
+  "messageRef": "AGH-user-msg-live-20261014-8-baseline-start-confirm",
+  "usedAt": 1792022211424
+}

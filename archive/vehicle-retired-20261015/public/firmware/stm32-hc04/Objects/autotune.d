@@ -1,0 +1,10 @@
+.\objects\autotune.o: User\AutoTune.c
+.\objects\autotune.o: User\AutoTune.h
+.\objects\autotune.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\autotune.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\autotune.o: User\PID.h
+.\objects\autotune.o: D:\Keil5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\autotune.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\autotune.o: D:\Keil5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\autotune.o: D:\Keil5\ARM\ARMCC\Bin\..\include\float.h
+.\objects\autotune.o: D:\Keil5\ARM\ARMCC\Bin\..\include\errno.h

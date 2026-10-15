@@ -1,0 +1,140 @@
+{
+  "planHash": "f6a7a9bccbeabfcb8e6e9eec5fc3eec31cf7d955063a5fdb4e22229d509d3ae3",
+  "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+  "attempts": [
+    {
+      "phase": "baseline",
+      "approvalNonce": "072fef49-c92f-41be-83e1-f13d10bb95f4",
+      "approvalQuote": "同意第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达",
+      "approvalMessageRef": "AGH-user-msg-10",
+      "registeredAt": "2026-10-14T14:15:16.037Z",
+      "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+      "planHash": "f6a7a9bccbeabfcb8e6e9eec5fc3eec31cf7d955063a5fdb4e22229d509d3ae3",
+      "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+      "startConfirmed": true,
+      "running": false,
+      "sequence": 0,
+      "updates": 0,
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      },
+      "segments": [
+        {
+          "sequence": 0,
+          "appliedTick": 632225,
+          "gains": {
+            "AngleKp": 5,
+            "AngleKd": 5
+          }
+        }
+      ],
+      "safetyReasons": [],
+      "normalStop": true,
+      "operatorEvidence": "explicit-report-required",
+      "version": {
+        "name": "AutoTune-HC04",
+        "version": "1.1.0"
+      },
+      "owner": 2,
+      "parametersBefore": {
+        "AngleKp": 5,
+        "AngleKi": 0.1,
+        "AngleKd": 5,
+        "SpeedKp": 2,
+        "SpeedKi": 0.05,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "parametersApplied": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "durationMs": 8000,
+      "initialAngleDeg": -2.27,
+      "startSendHostMs": 5837.0929,
+      "remainingMs": 0,
+      "savedAt": 1791987329694,
+      "startCommandAttempted": true,
+      "startAckHostMs": 5983.3524,
+      "releaseUpperHostMs": 7983.3524,
+      "appliedTick": 632225,
+      "startTick": 632225,
+      "latestStatus": {
+        "tick": 639842,
+        "running": true,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 8,
+        "rightPWM": 6,
+        "ready": true
+      },
+      "stopReason": "deadline",
+      "stopRequestedHostMs": 13841.2873,
+      "stopAck": {
+        "status": "acknowledged",
+        "acknowledgement": "OK,Stop"
+      },
+      "terminal": {
+        "tick": 640363,
+        "running": false,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 0,
+        "rightPWM": 0,
+        "ready": true
+      },
+      "endedAt": "2026-10-14T14:15:30.196Z",
+      "lockRetained": false,
+      "analysis": {
+        "id": "5d712fb4-7e68-4ee8-8549-09f65c94b39e",
+        "createdAt": 1791987552434,
+        "phase": "baseline",
+        "sequence": 0,
+        "eligible": true,
+        "reasons": [],
+        "samples": 31,
+        "tickFrom": 634220,
+        "tickTo": 637220,
+        "sampleHostEndMs": 10995.8294,
+        "windowSelection": "first-fixed-3000ms",
+        "metrics": {
+          "rms": 0.9903518436361635,
+          "peak": 2.07,
+          "meanAngle": 0.4364516129032257,
+          "inBandRatio": 0.967741935483871,
+          "trackingRms": 0.9903518436361635,
+          "speedRms": 0.17607503898860483,
+          "differenceRms": 0.1521353387294437,
+          "meanWheelSpeed": 0.0924193548387097,
+          "outPeak": 13.89
+        },
+        "balancePoint": {
+          "identified": false,
+          "angleMeanProxy": 0.4364516129032257,
+          "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+        },
+        "evidence": "operator-reported-release-with-conservative-bound",
+        "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+        "gains": {
+          "AngleKp": 5,
+          "AngleKd": 5
+        },
+        "planHash": "f6a7a9bccbeabfcb8e6e9eec5fc3eec31cf7d955063a5fdb4e22229d509d3ae3"
+      }
+    }
+  ],
+  "active": null,
+  "aborted": false
+}

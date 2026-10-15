@@ -1,0 +1,129 @@
+{
+  "at": "2026-10-14T15:29:08.457Z",
+  "sourceHash": "1c92577af02c574ccf01126dddb96c4040435612873acbe9ea3666a4f940c370",
+  "node": {
+    "tests": 134,
+    "pass": 134,
+    "fail": 0,
+    "log": "npm-test-final-2.txt"
+  },
+  "c": {
+    "groups": 5,
+    "exitCode": 0,
+    "evidence": "c-check-record.md"
+  },
+  "firmware": {
+    "version": "1.1.1",
+    "sha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+    "axfSha256": "6CC0B65489CACA861EE3F260E89DA03FAF560F9DB72275153C4784662D0E3AFD",
+    "records": 2206,
+    "programmedBytes": 35240,
+    "msp": "0x20001b40",
+    "resetVector": "0x8000235",
+    "matchedKeilHex": true,
+    "containsVersion": true,
+    "flashed": false
+  },
+  "synced": [
+    {
+      "public": "agent.md",
+      "private": "agent.md",
+      "sha256": "FD39EC2DFB54F6129E858B8380F8D98ABF6478988C22FF853F5276B14E9BEDF0"
+    },
+    {
+      "public": ".agh/skills/pid-live-tuning/SKILL.md",
+      "private": "AGNES-SKILL.md",
+      "sha256": "99891F6B1178C2738F6197E2D69A694B14994A3A321B5D463BC34C7E5EEB92B3"
+    },
+    {
+      "public": "configs/live.example.json",
+      "private": "live.example.json",
+      "sha256": "D975615BC3A4D2E508E07A0F671108A616837E592E27918ECDAC8633343E4DAB"
+    },
+    {
+      "public": "docs/live-tuning-design.md",
+      "private": "DESIGN.md",
+      "sha256": "21CEBDCEAFFDB893E470740AFB2276AD7AFC8D4B585BDC614C95E70189E13513"
+    },
+    {
+      "public": "docs/live-agent-hardening.md",
+      "private": "HARDENING.md",
+      "sha256": "16B4B7B9FFA31E2DF05956D87EF6B8893E24DC9587397324275CC3D3005675B4"
+    },
+    {
+      "public": "firmware/stm32-hc04/AutoTune-HC04-live111.hex",
+      "private": "firmware/AutoTune-HC04-live111.hex",
+      "sha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8"
+    }
+  ],
+  "files": [
+    {
+      "path": "bridge/live-cli.js",
+      "sha256": "519837559BE2EFBDCA6F942FAD008F0C6DE961C507B366107E8606D4CE14E209"
+    },
+    {
+      "path": "bridge/live-worker.js",
+      "sha256": "40868C2078A241493982BB9D6D0CEB96C14DD9D63BFA16270D6245301E1029FF"
+    },
+    {
+      "path": "bridge/lib/live-policy.js",
+      "sha256": "9416DC3A14F074FA603B16CCDFBD70E3E7B4A77343D4AF7BBC603D2A51C993BD"
+    },
+    {
+      "path": "bridge/lib/live-store.js",
+      "sha256": "11D33C1DAE9000AB495E4A7C111143E6BB3F9F10CD8F514BD18C304078BF703E"
+    },
+    {
+      "path": "bridge/lib/live-metrics.js",
+      "sha256": "CD66BBBF33C98BA2BFE5446D46E8FAC60F9EF8D7506F764D5709A6E2E2804D31"
+    },
+    {
+      "path": "bridge/lib/device-readback.js",
+      "sha256": "E45D287BEF6D340979F1EF4B2D3991B0C5F6B8791971C3141D7DB976610E41BB"
+    },
+    {
+      "path": "agent.md",
+      "sha256": "FD39EC2DFB54F6129E858B8380F8D98ABF6478988C22FF853F5276B14E9BEDF0"
+    },
+    {
+      "path": ".agh/skills/pid-live-tuning/SKILL.md",
+      "sha256": "99891F6B1178C2738F6197E2D69A694B14994A3A321B5D463BC34C7E5EEB92B3"
+    },
+    {
+      "path": "tools/start-live-agnes.ps1",
+      "sha256": "A567CB8E7ACFD987433D8081BF6EF0126442D76AD6BA6D60932A3FD5DF7A2DFF"
+    },
+    {
+      "path": "firmware/stm32-hc04/User/AutoTune.h",
+      "sha256": "FC8A9C5FF6A900A0ACDBE3C3EC837D7AEA6339F6ADEE2F6685E1B13AD14EF46A"
+    },
+    {
+      "path": "test/live-cli.test.js",
+      "sha256": "05D74B1C56F3D95BF8C0EDBF59A37B6A8BA6E9D9E973C450BD0F6D717FF99013"
+    },
+    {
+      "path": "test/live-policy.test.js",
+      "sha256": "9BC83155A1359E875ABBD7C160DE466DC2A783D471B5DCA2A3403888DA0B9B08"
+    },
+    {
+      "path": "test/live-metrics.test.js",
+      "sha256": "A8C0F79ABCDD90C8E51934D4706D713437476D56476A807B5E42BAF5C7E27825"
+    },
+    {
+      "path": "test/live-worker.test.js",
+      "sha256": "6F19B59B265ABBE098BF05F5DE8A90A6E7C7B6EDDB3B1A2406737E30002C1BB4"
+    },
+    {
+      "path": "test/live-evidence.test.js",
+      "sha256": "DD925998E72DAEDF7B1EE168FB43D24FC18125E5884D2B14D3AA622AF9CA1801"
+    },
+    {
+      "path": "firmware/stm32-hc04/tests/test_live.c",
+      "sha256": "BC09E46F150D8D7FF4053D5281158B517811406F86263213D5096D03331CA054"
+    }
+  ],
+  "realHardwareOpened": false,
+  "flashed": false,
+  "realMotorStarted": false,
+  "modelInvoked": false
+}

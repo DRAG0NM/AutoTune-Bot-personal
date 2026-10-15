@@ -1,0 +1,256 @@
+{
+  "verified": true,
+  "campaign": "agnes-sim-acceptance-20261015",
+  "sourceHash": "d6d0e3bc222d8c44ba07001a21cac8c376d9594a8250e564a80275da7ca9ce69",
+  "total": 7,
+  "searches": 4,
+  "distinctSearchPoints": 4,
+  "planComplete": true,
+  "validationCount": 3,
+  "best": {
+    "runId": "fdd939a6-694e-41c9-8fcd-736ef5b1e1da",
+    "gains": {
+      "AngleKp": 4,
+      "AngleKi": 0,
+      "AngleKd": 8
+    },
+    "j": 0.149,
+    "converged": true
+  },
+  "controller": {
+    "name": "baseline",
+    "derivativeFilterMs": null
+  },
+  "validationPassed": false,
+  "robustness": [
+    {
+      "runId": "15820bee-bf85-4054-ac86-24783423e25e",
+      "conditions": {
+        "modelVersion": "sim-timing-2",
+        "controllerVersion": "sim-controller-1",
+        "controller": {
+          "name": "baseline",
+          "derivativeFilterMs": null
+        },
+        "controllerStats": {
+          "controlSteps": 300,
+          "saturatedSteps": 0,
+          "integralSuppressedSteps": 0,
+          "maxAbsIntegral": 0,
+          "saturatedFraction": 0,
+          "integralSuppressedFraction": 0
+        },
+        "controlDtMs": 10,
+        "sampleMs": 50,
+        "simProfile": {
+          "actuatorLagMs": 0,
+          "deadZoneOutput": 0,
+          "measurementDelayMs": 0,
+          "noise": 0.05,
+          "controlScale": 1,
+          "dampingScale": 1
+        },
+        "timeSemantics": "state-at-t; output held on [t,t+dt); terminal output held from prior interval",
+        "x0": 3,
+        "seed": 20261009,
+        "disturbance": null,
+        "disturbanceEvent": null,
+        "termination": {
+          "reason": "duration",
+          "atMs": 3000
+        }
+      },
+      "metrics": {
+        "ok": true,
+        "fail": false,
+        "converged": true,
+        "n": 61,
+        "dtMs": 50,
+        "target": 0,
+        "y0": 2.915,
+        "step": -2.915,
+        "ss": 0.0089,
+        "overshoot": 0.0216,
+        "settlingMs": 900,
+        "ssErr": 0.0089,
+        "osc": 1,
+        "energy": 41,
+        "peakAbs": 3,
+        "j": 0.1531,
+        "jWeights": {
+          "overshoot": 0.4,
+          "settling": 0.3,
+          "ssErr": 0.2,
+          "energy": 0.1
+        },
+        "jNorm": {
+          "overshoot": 0.5,
+          "settlingMs": 2000,
+          "energy": 20000
+        },
+        "tol": 0.1,
+        "settleHoldMs": 300
+      },
+      "disturbanceRecovery": null
+    },
+    {
+      "runId": "94d9c382-f244-4017-adc8-cc653e229aba",
+      "conditions": {
+        "modelVersion": "sim-timing-2",
+        "controllerVersion": "sim-controller-1",
+        "controller": {
+          "name": "baseline",
+          "derivativeFilterMs": null
+        },
+        "controllerStats": {
+          "controlSteps": 300,
+          "saturatedSteps": 0,
+          "integralSuppressedSteps": 0,
+          "maxAbsIntegral": 0,
+          "saturatedFraction": 0,
+          "integralSuppressedFraction": 0
+        },
+        "controlDtMs": 10,
+        "sampleMs": 50,
+        "simProfile": {
+          "actuatorLagMs": 0,
+          "deadZoneOutput": 0,
+          "measurementDelayMs": 0,
+          "noise": 0.05,
+          "controlScale": 1,
+          "dampingScale": 1
+        },
+        "timeSemantics": "state-at-t; output held on [t,t+dt); terminal output held from prior interval",
+        "x0": -3,
+        "seed": 20261008,
+        "disturbance": null,
+        "disturbanceEvent": null,
+        "termination": {
+          "reason": "duration",
+          "atMs": 3000
+        }
+      },
+      "metrics": {
+        "ok": true,
+        "fail": false,
+        "converged": true,
+        "n": 61,
+        "dtMs": 50,
+        "target": 0,
+        "y0": -2.913,
+        "step": 2.913,
+        "ss": 0.0011,
+        "overshoot": 0.0216,
+        "settlingMs": 900,
+        "ssErr": 0.0011,
+        "osc": 0,
+        "energy": 42,
+        "peakAbs": 3,
+        "j": 0.1526,
+        "jWeights": {
+          "overshoot": 0.4,
+          "settling": 0.3,
+          "ssErr": 0.2,
+          "energy": 0.1
+        },
+        "jNorm": {
+          "overshoot": 0.5,
+          "settlingMs": 2000,
+          "energy": 20000
+        },
+        "tol": 0.1,
+        "settleHoldMs": 300
+      },
+      "disturbanceRecovery": null
+    },
+    {
+      "runId": "9da158d9-c853-420c-8132-e9dc867009bf",
+      "conditions": {
+        "modelVersion": "sim-timing-2",
+        "controllerVersion": "sim-controller-1",
+        "controller": {
+          "name": "baseline",
+          "derivativeFilterMs": null
+        },
+        "controllerStats": {
+          "controlSteps": 300,
+          "saturatedSteps": 0,
+          "integralSuppressedSteps": 0,
+          "maxAbsIntegral": 0,
+          "saturatedFraction": 0,
+          "integralSuppressedFraction": 0
+        },
+        "controlDtMs": 10,
+        "sampleMs": 50,
+        "simProfile": {
+          "actuatorLagMs": 0,
+          "deadZoneOutput": 0,
+          "measurementDelayMs": 0,
+          "noise": 0.05,
+          "controlScale": 1,
+          "dampingScale": 1
+        },
+        "timeSemantics": "state-at-t; output held on [t,t+dt); terminal output held from prior interval",
+        "x0": 3,
+        "seed": 20261008,
+        "disturbance": 10,
+        "disturbanceEvent": {
+          "type": "angular-velocity-impulse",
+          "atMs": 1500,
+          "amplitude": 10,
+          "unit": "deg/s"
+        },
+        "termination": {
+          "reason": "duration",
+          "atMs": 3000
+        }
+      },
+      "metrics": {
+        "ok": true,
+        "fail": false,
+        "converged": false,
+        "n": 61,
+        "dtMs": 50,
+        "target": 0,
+        "y0": 2.914,
+        "step": -2.914,
+        "ss": 0.1824,
+        "overshoot": 0.0172,
+        "settlingMs": 2550,
+        "ssErr": 0.1824,
+        "osc": 2,
+        "energy": 49,
+        "peakAbs": 3,
+        "j": 0.3265,
+        "jWeights": {
+          "overshoot": 0.4,
+          "settling": 0.3,
+          "ssErr": 0.2,
+          "energy": 0.1
+        },
+        "jNorm": {
+          "overshoot": 0.5,
+          "settlingMs": 2000,
+          "energy": 20000
+        },
+        "tol": 0.1,
+        "settleHoldMs": 300
+      },
+      "disturbanceRecovery": {
+        "atMs": 1500,
+        "observed": true,
+        "firstObservedMs": 1500,
+        "observedPeakErrorDeg": 1.07,
+        "recovered": true,
+        "recoveryMs": 1050,
+        "observedAfterMs": 1500,
+        "holdMs": 300,
+        "toleranceDeg": 0.1,
+        "maxGapMs": 100,
+        "observedMaxGapMs": 50,
+        "recoveryWindowMaxGapMs": 50,
+        "sparseObserved": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_source": "原始：2026-10-13 操作者配合实验（tools/probe-ops.mjs tiltclear + tools/probe-raw.mjs 判定）",
+  "_purpose": "定向验证 fault=2（AT_TILT）的清除条件：是锁存必须重启，还是扶正后 Stop 即清",
+  "experiment": {
+    "operatorActions": [
+      "把车倾斜超过 50°（侧放/斜靠），保持约 5 秒",
+      "扶回直立并稳住",
+      "第二次判定实验中，扶正后立刻保持完全静止"
+    ]
+  },
+  "run1_tiltclear": {
+    "command": "node tools/probe-ops.mjs tiltclear",
+    "events": [
+      { "t": 6858, "line": "S,573298,0,2,0,0,0,1", "fault": 0, "note": "倾斜前" },
+      { "t": 9867, "line": "S,576427,0,2,2,0,0,1", "fault": 2, "note": "倾斜后约 3 秒锁存 tilt" },
+      { "t": null, "line": "T,573520,-46.26,0.00,0.00,0.00,0.05,0.00", "note": "停机前最后一个 T 帧：角度 -46.26°，佐证车确实被放倒" },
+      { "t": null, "line": "S,580831,0,2,2,0,0,1", "fault": 2, "note": "操作者已扶正，但 fault 仍为 2" },
+      { "t": null, "line": "OK,Stop", "note": "发 Stop，收到回执" },
+      { "t": null, "line": "S,583336,0,2,2,0,0,1", "fault": 2, "note": "Stop 之后 fault 仍为 2（车可能还没稳住）" }
+    ],
+    "verdict": "inconclusive",
+    "whyInconclusive": "操作者扶正到发 Stop 之间只隔约 2.5 秒，无法排除 车仍倾斜 → 主循环立刻把 fault 置回 2 的可能"
+  },
+  "run2_decisive": {
+    "command": "node tools/probe-raw.mjs --frame \"[read,Status]\" --frame \"[cmd,Stop,1]\" --frame \"[read,Status]\" --frame \"[read,Status]\"",
+    "operatorCondition": "车扶正并完全静止",
+    "events": [
+      { "t": 1542, "line": "S,608688,0,2,2,0,0,1", "fault": 2, "note": "静止直立但 fault 仍锁存" },
+      { "t": 3195, "line": "OK,Stop", "rttMs": 142 },
+      { "t": 3195, "line": "T,610320,-1.03,0.00,0.00,0.00,0.00,0.00", "note": "Stop 后第一个 T 帧，角度 -1.03°（已直立）" },
+      { "t": 3732, "line": "S,610853,0,2,0,0,0,1", "fault": 0, "note": "★ fault 归零" },
+      { "t": 5399, "line": "S,612509,0,2,0,0,0,1", "fault": 0, "note": "持续为 0，未反弹" },
+      { "t": "3195..6400", "line": "(连续 T 帧，角度稳定在 -1.0 ~ -1.3°)", "note": "遥测恢复，说明故障确已清除" }
+    ],
+    "verdict": "cleared-by-stop"
+  },
+  "conclusion": "非计时类 fault（含 AT_TILT=2）在车身恢复直立静止后，发一条 [cmd,Stop,1] 即清零，无需断电重启。上一轮 4a-2 观测到的 锁存 是因为车身仍倾斜，main.c:167 的 50° 保护在每轮主循环里立刻把 fault 重新置为 2 —— 那是保护在持续生效，不是锁存。只有 AT_TIMING(4) 需要复位。",
+  "_codeRefs": [
+    "firmware/stm32-hc04/User/AutoTune.c:185-187 —— Stop 分支：if (s->fault != AT_TIMING) s->fault = AT_OK;",
+    "firmware/stm32-hc04/User/main.c:167 —— if (Angle > 50 || Angle < -50) AT_Stop(&State, AT_TILT);",
+    "firmware/stm32-hc04/User/main.c:117 —— fault 非 0 时改发 S 帧，T 帧只在 fault=0 时出现"
+  ],
+  "_relatedDoc": "docs/03-更正-fault清除条件.md"
+}

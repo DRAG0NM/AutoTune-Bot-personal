@@ -1,0 +1,103 @@
+{
+  "schema": "live-offline-acceptance/1",
+  "at": "2026-10-14T13:34:55.319Z",
+  "status": "OFFLINE_ACCEPTED_STOPPED_BEFORE_FLASH",
+  "sourceIdentity": "a60478061e7c607c8a814d3d960b7ba263158d5aa1ea6e1c36f575872273faa8",
+  "sourceSha256": {
+    "bridge/live-cli.js": "9817CB66D8D6353D7A49E3CFF416C959DD344F60FEF5DC22CE39C424081B2E64",
+    "bridge/live-worker.js": "3BB4DF42C704E051A1B4EBCF66ECCD253712D19F4BBC867230C1B8B062384F48",
+    "bridge/lib/live-policy.js": "A38A7F7F5B5F9E6B65467C8C4004029AD35873D85B1FF0D8A5F465BA5A2214BF",
+    "bridge/lib/live-metrics.js": "AFA3B1BDB6A3B8732FE462BFE910804ED964DB50482943F8FE10470FC9FDF5B2",
+    "bridge/lib/live-store.js": "1ABD32E016B0EF6098DD78E8A7B7C3BA47929A6B8A36D425CD3574F985EE747D",
+    "bridge/backends/serial.js": "E894267F4BA8976A7C19D45DC05C7598D0BFD08BAE010DCE26BCF65E3FDE4F04",
+    "bridge/lib/device-readback.js": "8D85834087BEA63D1CE84F60E21D6D7614EB114DE84E2819448583BDA8928B56",
+    "bridge/lib/protocol.js": "B94E1B3C8B974FD90FC70704A10E2F22F1E2B6935E1B74D1095DFCC539DCAD26",
+    ".agh/skills/pid-live-tuning/SKILL.md": "A5A4E62F9E05FBB59757F1DBEA3E39A7175590DCE029C5A6C2130E71AE1FAA7B",
+    "configs/live.example.json": "3CE12BB985E6311F5EDEC67880166F0AA3D66D9A699F4E0ECBAF2C20E950D81F",
+    "tools/start-live-agnes.ps1": "F69C85F70B3B8FD31397265E9A3C8D78BA788749124FC327376CCE75EA822357",
+    "firmware/stm32-hc04/User/AutoTune.c": "4F92FEDF7C56A0A601BFE9E80035A6466D1E8E0996E4C44450208F0ABEC2CB72",
+    "firmware/stm32-hc04/User/AutoTune.h": "50E010EC0A41BC45E651BDD55D7B27D8A44C6FF1720AE40F25292ECA30AB5AEA",
+    "firmware/stm32-hc04/User/main.c": "223E1D2363F42EAED5B90A5BCF218DB4AA45D8971727E123D78C0D8D7E27E863",
+    "firmware/stm32-hc04/User/PID.c": "BB719239072BCC2D21CF467CCBCD67B99C9F7D015DFD3937E40A2B677C0A3C9C",
+    "test/live-worker.test.js": "D7FE4BB2719DF09E9751EAB449F1B863C0077FF42EA956C4EA542983946D0BD4",
+    "test/live-policy.test.js": "7C7F6561018EFFCDD0ABF9AE4E2590697596EA4D6A419CF859B31E112C361E5A",
+    "test/live-metrics.test.js": "F87F537079ACE8811242D18E19991EAF7F3A4143AC3E4D6EF515DB0BE1F92DCF",
+    "test/live-cli.test.js": "4F65925A0B8BD05BC14C749890DDF2AE02CDFC5104FCF1F86BDE46CD2EDF30AE",
+    "test/live-transport.test.js": "8F7DB7D318987A2FD8CFD30F8241D15DC6915F30FF5C598A8D3FC7233D1BD2F2",
+    "test/live-readback.test.js": "284458885467FE7C0DDD5B5008BBCCEAA42939078914D08B48E6CA64FC07800D",
+    "firmware/stm32-hc04/tests/test_live.c": "320AA6425B4661CCAEF51FA7D830014C482BC6B351BBD873DB2C256D02FB849C",
+    "firmware/stm32-hc04/tests/run.sh": "7437162E56B24D539F30DCA80A401A15F13F200D7907C50824A8C299A2E3EB37"
+  },
+  "tests": {
+    "codexFinalNode": {
+      "total": 124,
+      "passed": 124,
+      "failed": 0,
+      "exit": 0
+    },
+    "selftest": {
+      "allPass": true,
+      "cases": 9,
+      "exit": 0
+    },
+    "independentChecks": {
+      "total": 26,
+      "passed": 26,
+      "exit": 0
+    },
+    "firmwareHostTests": {
+      "groups": 5,
+      "allPass": true,
+      "exit": 0
+    },
+    "keil": {
+      "compiler": "ARMCC 5.06 update 5 build 528",
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "hex": {
+    "file": "D:/Stranger_things/hacksong/autotune-public/firmware/stm32-hc04/AutoTune-HC04-live1.hex",
+    "sha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+    "records": 2206,
+    "programmedBytes": 35248,
+    "msp": "0x20001b40",
+    "reset": "0x8000235",
+    "allRecordChecksumsValid": true,
+    "flashBoundsValid": true,
+    "eof": true,
+    "flashed": false,
+    "physicalValidation": false
+  },
+  "synchronizedSkill": true,
+  "synchronizedConfig": true,
+  "hardware": {
+    "realComOpenedDuringDevelopment": false,
+    "flashed": false,
+    "realVehicleRunsAdded": 0,
+    "agnesInferenceCallsAdded": 0
+  },
+  "limits": {
+    "startsPerCampaign": 2,
+    "continuousMaxMs": 60000,
+    "maxGainUpdates": 6,
+    "Kp": [
+      4.8,
+      5.2
+    ],
+    "Kd": [
+      4.8,
+      5.2
+    ],
+    "maxStep": 0.1,
+    "Ki": 0
+  },
+  "unverified": [
+    "新固件实车动态行为",
+    "支架条件下可用基线",
+    "蓝牙运行链路根因",
+    "真实AGNES模型对新工具的调用",
+    "独立重启重复改善",
+    "精确物理平衡点辨识"
+  ]
+}

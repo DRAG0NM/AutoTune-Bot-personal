@@ -1,0 +1,11 @@
+{
+  "phase": "baseline",
+  "coverage": "final",
+  "messageRef": "AGH-user-msg-live-20261014-8-baseline-operator-report",
+  "quote": "跑完8后蓝灯灭自然倾倒",
+  "releasedWithin2s": false,
+  "midwayTouch": false,
+  "obstacleContact": false,
+  "recontactBeforeStop": false,
+  "operatorAbort": false
+}

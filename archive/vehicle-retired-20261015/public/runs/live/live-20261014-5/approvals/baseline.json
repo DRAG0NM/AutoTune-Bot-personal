@@ -1,0 +1,11 @@
+{
+  "actor": "operator",
+  "phase": "baseline",
+  "quote": "同意 5 号会话第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达，这次放手后不再碰车",
+  "nonce": "218767a1-6bef-4e33-aed3-cc15a9cb37bd",
+  "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+  "issuedAt": 1791987775099,
+  "used": true,
+  "messageRef": "AGH-user-msg-16",
+  "usedAt": 1791987779014
+}

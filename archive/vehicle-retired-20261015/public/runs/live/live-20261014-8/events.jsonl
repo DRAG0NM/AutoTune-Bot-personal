@@ -1,0 +1,8 @@
+{"at":"2026-10-14T23:56:25.486Z","type":"planned","planHash":"abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e"}
+{"at":"2026-10-14T23:56:47.096Z","type":"approved","phase":"baseline","nonce":"c9efe223-638a-4269-af94-34f23581394e","messageRef":"AGH-user-msg-live-20261014-8-baseline-start-confirm","quote":"好/可以/启动"}
+{"at":"2026-10-14T23:56:51.433Z","type":"start-intent","phase":"baseline","nonce":"c9efe223-638a-4269-af94-34f23581394e"}
+{"at":"2026-10-14T23:57:01.327Z","type":"started","phase":"baseline","startTick":186481}
+{"at":"2026-10-14T23:57:05.513Z","type":"stopped","phase":"baseline","normalStop":false,"reason":"device-self-stop:fault=8","safetyReasons":["device-self-stop:fault=8"]}
+{"at":"2026-10-14T23:58:34.937Z","type":"analysis","phase":"baseline","id":"490076d0-a637-44b9-93a4-8581ceb39169","eligible":false}
+{"at":"2026-10-14T23:59:03.420Z","type":"observation","phase":"baseline"}
+{"at":"2026-10-14T23:59:05.777Z","type":"analysis","phase":"baseline","id":"c4dd9130-0176-4bcc-8486-c3d819f5b734","eligible":false}

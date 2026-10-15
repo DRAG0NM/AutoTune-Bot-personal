@@ -1,0 +1,37 @@
+{
+  "_source": "转录：2026-10-13 4a-2 修正版原始帧探针（系统 TEMP 临时脚本，已删除）",
+  "_note": "先 Stop 认领 owner，再 Start，此后【一条心跳都不发】，观察固件是否自己撤销输出。",
+  "coldStartAttempt": {
+    "_note": "重启后未先发 Stop 直接 Start 的结果（第一次尝试），保留作为 A1 发现的证据",
+    "frameSent": "[cmd,Start,1]",
+    "reply": "E,owner,Start",
+    "interpretation": "owner 为 0，Start 需要 owner 匹配（AutoTune.c:188）"
+  },
+  "command": "probe-nohb2.js COM4 9600 2500",
+  "events": [
+    { "t": 1899, "step": "stop-reply", "line": "OK,Stop" },
+    { "t": 3798, "step": "start-reply", "line": "OK,Start" },
+    { "t": 3798, "line": "T,35820,2.68,0.00,0.00,0.00,0.00,0.00" },
+    { "t": 3895, "line": "T,35920,3.42,0.00,-21.44,0.05,0.10,-13.35" },
+    { "t": 4014, "line": "T,36020,2.12,-3.12,-34.15,2.45,2.55,-58.16" },
+    { "t": 4114, "line": "T,36120,3.06,-8.14,-75.39,5.49,5.49,-147.52" },
+    { "t": 4217, "line": "T,36220,4.06,-16.89,-100.00,11.07,10.78,-330.24" },
+    { "t": 4297, "line": "T,36320,3.91,-20.00,-100.00,13.03,13.23,-570.09" },
+    { "t": 4364, "line": "S,36420,0,2,2,0,0,1", "note": "故障帧：running=0, owner=2, fault=2, PWM=0/0, ready=1" },
+    { "t": 6432, "line": "S,38465,0,2,2,0,0,1", "note": "同一故障状态未再变化，故此后不再重复发送" }
+  ],
+  "_telemetryFieldOrder": "T,<tick>,<angle>,<target>,<out>,<spdL>,<spdR>,<errInt>",
+  "_statusFieldOrder": "S,<tick>,<running>,<owner>,<fault>,<leftPWM>,<rightPWM>,<ready>",
+  "_derived": {
+    "watchdogStopMs": 566,
+    "formula": "4364 - 3798（Start 回执 → 自停故障帧）",
+    "threshold": "AT_HEARTBEAT_MS = 500（AutoTune.h:8）",
+    "telemetryIntervalsMs": [100, 119, 100, 103, 80],
+    "angleDriftDeg": 1.38,
+    "angleDriftNote": "手扶状态，不能当作传感器噪声指标",
+    "outSaturation": -100.0,
+    "outSaturationNote": "角度环 OutMin = -100（AT_Init 设定），停止前最后两帧贴限幅"
+  },
+  "conclusion": "看门狗有效：500 ms 阈值 + 一次 100 ms 遥测节拍 = 566 ms 自停，PWM 归零。",
+  "_open": "观测到 fault=2（AT_TILT）而非预期的 fault=1（AT_HEARTBEAT），两者优先级待复测（发现 D1）"
+}

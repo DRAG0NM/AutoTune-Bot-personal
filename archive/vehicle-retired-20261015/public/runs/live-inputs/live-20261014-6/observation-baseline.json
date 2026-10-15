@@ -1,0 +1,9 @@
+{
+  "phase": "baseline",
+  "quote": "车没有动（口述），正常离开并在2s内脱离，运行中无辅助，仅最后蓝灯灭后失去动力自然倾倒，停止前无接触，无人工中止，前后轻微移动",
+  "releasedWithin2s": true,
+  "midwayTouch": false,
+  "obstacleContact": false,
+  "recontactBeforeStop": false,
+  "operatorAbort": false
+}

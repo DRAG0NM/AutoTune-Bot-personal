@@ -1,0 +1,54 @@
+
+> autotune-bot@0.2.0 test
+> node --test
+
+✔ PowerShell launcher uses WSL web helper, opens returned session and refuses missing files (2028.2814ms)
+✔ web launch starts server once, injects complete UTF8 files via stdin and returns that session URL (1245.3035ms)
+✔ missing instructions or unrelated occupied port refuse before model submission (245.8093ms)
+✔ failed initial turn records session outcome and never claims injection ready (804.8241ms)
+✔ daemon falling back to shared workspace session refuses before any initialization prompt (858.2588ms)
+✔ between-sample fall survives CSV round trip and is never a feasible candidate (201.7853ms)
+✔ fixed seed is reproducible; a new seed changes the data (6.3059ms)
+✔ normal candidate stays converged after failure fix (1.1983ms)
+✔ CSV uses named ms column and preserves short excursions (3.8441ms)
+✔ CSV rejects invalid numbers, missing cells, and duplicate/decreasing times (15.4177ms)
+✔ metrics cannot report success for NaN, stale timestamps, or changing target (1.5332ms)
+✔ invalid trial options do not run or create evidence (1194.4008ms)
+✔ campaign evidence records conditions, source identity and decisions (117.7822ms)
+✔ grid with only nonconverged candidates reports no optimum, Infinity stays explicit (88.5173ms)
+✔ parameter contract rejects malformed gains and unrelated keys (0.5524ms)
+✔ late single in-band sample is not convergence; energy uses actual intervals (0.3497ms)
+✔ replay cannot claim supplied gains and grid cannot silently drop malformed tokens (184.7191ms)
+✔ campaign export includes failures, recomputes CSV and rejects tampering (471.2938ms)
+✔ campaign verifier rejects controller identity that differs from the frozen plan (314.9845ms)
+✔ campaign rejects duplicate points, invalid parent and changed search conditions before writing (1024.3215ms)
+✔ non-sim campaign cannot contaminate sim evidence and declared plan budgets are enforced (1228.0211ms)
+✔ trial JSON and persisted index agree on decision eligibility (198.8711ms)
+✔ diagnostics keeps zero metrics zero and integrates irregular intervals (2.3495ms)
+✔ signed mean cannot hide tail oscillation and no recovery is invented (1.8726ms)
+✔ disturbance peak excludes large initial angle, unavailable events and integral are explicit (1.0806ms)
+✔ CSV-only diagnostic does not invent errInt or overwrite input/output (350.6956ms)
+✔ objective exposes weighted contributions so raw energy cannot be mistaken for dominant cost (7.2066ms)
+✔ baseline controller is byte-equivalent to the default simulation (8.8998ms)
+✔ conditional integral oracle covers exact boundary, trigger, and release (1.1743ms)
+✔ derivative filter uses the declared 20ms first-order recurrence (0.9014ms)
+✔ controller configuration rejects invalid variants (1.3392ms)
+✔ identity pressure preserves all measured physics and control fields of frozen B (38.8995ms)
+✔ dead zone and lag obey independent one-step plant oracle (1.8488ms)
+✔ measurement delay repeats initial angle then shifts true-state history (3.8404ms)
+✔ invalid pressure and non-sim use reject before creating evidence (576.6558ms)
+✔ t=0 is exact initial state and final state follows exactly N plant intervals (3.2368ms)
+✔ control and disturbance act on the following interval, terminal does not integrate (1.295ms)
+✔ simulation project exposes only simulation parameters and rejects removed device commands without output (813.593ms)
+✔ trial automatically saves physical-state CSV, JSON, response and control charts and portable HTML (155.1255ms)
+✔ campaign report includes failed and successful attempts, selects measured feasible point, and rejects CSV tampering (533.1139ms)
+✔ no feasible point still produces a report and altered eligibility is rejected (350.0163ms)
+✔ 60-second simulation preserves control timing; missing replay state remains unknown (245.0008ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5264.5587

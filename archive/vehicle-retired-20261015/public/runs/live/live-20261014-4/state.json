@@ -1,0 +1,90 @@
+{
+  "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+  "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+  "attempts": [
+    {
+      "phase": "baseline",
+      "approvalNonce": "990dd986-24df-4f48-827e-6b8bb21cc143",
+      "approvalQuote": "确认第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达",
+      "approvalMessageRef": "AGH-user-msg-14",
+      "registeredAt": "2026-10-14T14:20:27.805Z",
+      "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+      "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+      "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+      "startConfirmed": true,
+      "running": false,
+      "sequence": 0,
+      "updates": 0,
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      },
+      "segments": [],
+      "safetyReasons": [
+        "no-frame-over-300ms",
+        "worker-error:Start后运行状态不匹配"
+      ],
+      "normalStop": false,
+      "operatorEvidence": "explicit-report-required",
+      "version": {
+        "name": "AutoTune-HC04",
+        "version": "1.1.0"
+      },
+      "owner": 2,
+      "parametersBefore": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "parametersApplied": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "durationMs": 8000,
+      "initialAngleDeg": -2.13,
+      "startSendHostMs": 5586.0474,
+      "remainingMs": 0,
+      "savedAt": 1791987633411,
+      "startCommandAttempted": true,
+      "startAckHostMs": 5739.9197,
+      "releaseUpperHostMs": 7739.9197,
+      "appliedTick": 943717,
+      "startTick": 943717,
+      "stopReason": "no-frame-over-300ms",
+      "stopRequestedHostMs": 5912.5057,
+      "error": "Start后运行状态不匹配",
+      "stopAck": {
+        "status": "acknowledged",
+        "acknowledgement": "OK,Stop"
+      },
+      "terminal": {
+        "tick": 944269,
+        "running": false,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 0,
+        "rightPWM": 0,
+        "ready": true
+      },
+      "endedAt": "2026-10-14T14:20:34.110Z",
+      "lockRetained": false
+    }
+  ],
+  "active": null,
+  "aborted": true
+}

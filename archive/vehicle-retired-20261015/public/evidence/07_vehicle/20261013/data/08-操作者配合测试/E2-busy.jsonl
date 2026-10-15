@@ -1,0 +1,1 @@
+{"ts":"2026-10-13T07:23:13.076Z","label":"E2-busy-reject","sub":"busy","port":"COM4","baud":9600,"verdict":"unexpected","busyReply":"OK,AngleKp","parameterAfter":"P,AngleKp,6.000000","telemetryCount":2,"deviceState":"unknown"}

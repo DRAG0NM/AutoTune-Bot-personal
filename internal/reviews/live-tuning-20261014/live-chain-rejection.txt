@@ -1,0 +1,12 @@
+✔ two phase worker/IPC chain exports both starts and refuses an update without time for its window (15281.3097ms)
+✔ live adjustment confirms actual application tick and fresh next-segment analysis (10072.755ms)
+✔ independent no-frame monitor stops a silent device and blocks balance eligibility (1030.5724ms)
+✔ confirmed rejected candidate keeps prior controller running; unknown ACK stops despite actual device update (12835.8722ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39292.6185

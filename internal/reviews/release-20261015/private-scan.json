@@ -1,0 +1,9 @@
+{
+  "eligibleFiles": 1575,
+  "credentialFileHits": [],
+  "explicitArchiveExceptions": [
+    "archive/vehicle-retired-20261015/public/.local-review/host-readback-20261013/regression.txt",
+    "archive/vehicle-retired-20261015/public/.local-review/host-readback-20261013/REPORT.md",
+    "archive/vehicle-retired-20261015/public/.local-review/host-readback-20261013/selftest.json"
+  ]
+}

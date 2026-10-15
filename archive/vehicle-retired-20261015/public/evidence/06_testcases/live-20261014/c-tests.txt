@@ -1,0 +1,6 @@
+AutoTune protocol and watchdog tests: PASS
+live lease and legacy-busy PASS
+live bounds, sequential queue/apply, no replay, preserved PID state, jump guard, wheel guard and uint32 wrap PASS
+UART queue, wrap, port isolation and error tests: PASS
+MPU6050 NACK, burst decode and invalid-vector tests: PASS
+=== C_SUITE_EXIT_CODE=0 ===

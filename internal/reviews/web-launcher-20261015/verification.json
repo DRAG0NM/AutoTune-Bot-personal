@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-14T23:47:00.445Z",
+  "sourceHash": "d7be8851335e88391fbc4d25863147c0e42db14c3da31d78a14ceeee0a1e45b7",
+  "tests": 137,
+  "pass": 137,
+  "fail": 0,
+  "modelInvoked": false,
+  "serialOpened": false,
+  "files": [
+    {
+      "path": "tools/start-live-agnes.ps1",
+      "sha256": "ad1737fe0e2269b8e83464b951f3018c8647d5910ca1c02a052c3c765d83b681"
+    },
+    {
+      "path": "tools/launch-agnes-web.mjs",
+      "sha256": "15db01ee91f286c6157b52d904ab01f321cd62d69a38d86d508dda25ada0acfb"
+    },
+    {
+      "path": "agent.md",
+      "sha256": "0b5ddf2f96353fd45b7d9ce395faa14553f5bf97c2dd8805a9d693b72b10567b"
+    },
+    {
+      "path": "bridge/lib/live-store.js",
+      "sha256": "02cf5118a8c340e18d0727c99bf332207f97f41c7b5ad0e9323ae69d64c6f051"
+    }
+  ]
+}

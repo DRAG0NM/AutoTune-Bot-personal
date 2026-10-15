@@ -1,0 +1,72 @@
+{
+  "id": "490076d0-a637-44b9-93a4-8581ceb39169",
+  "createdAt": 1792022314926,
+  "phase": "baseline",
+  "sequence": 0,
+  "eligible": false,
+  "decisionEligible": false,
+  "reasons": [
+    "missing-explicit-release-observation",
+    "final-observation-required:midwayTouch",
+    "final-observation-required:obstacleContact",
+    "final-observation-required:recontactBeforeStop",
+    "final-observation-required:operatorAbort",
+    "incomplete-fixed-3000ms-window",
+    "run-did-not-stop-normally"
+  ],
+  "samples": 23,
+  "tickFrom": 188420,
+  "tickTo": 190620,
+  "sampleHostEndMs": 13716.9631,
+  "windowSelection": "first-fixed-3000ms",
+  "observationCoverage": "final-run",
+  "metrics": null,
+  "balancePoint": {
+    "identified": false,
+    "angleMeanProxy": null,
+    "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+  },
+  "evidence": "operator-reported-release-with-conservative-bound",
+  "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+  "gains": {
+    "AngleKp": 5,
+    "AngleKd": 5
+  },
+  "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+  "segments": [
+    {
+      "id": "6fe30427-31e0-41af-9528-c694cabec018",
+      "createdAt": 1792022314931,
+      "phase": "baseline",
+      "sequence": 0,
+      "eligible": false,
+      "decisionEligible": false,
+      "reasons": [
+        "missing-explicit-release-observation",
+        "final-observation-required:midwayTouch",
+        "final-observation-required:obstacleContact",
+        "final-observation-required:recontactBeforeStop",
+        "final-observation-required:operatorAbort",
+        "incomplete-fixed-3000ms-window"
+      ],
+      "samples": 23,
+      "tickFrom": 188420,
+      "tickTo": 190620,
+      "sampleHostEndMs": 13716.9631,
+      "windowSelection": "first-fixed-3000ms",
+      "observationCoverage": "final-run",
+      "metrics": null,
+      "balancePoint": {
+        "identified": false,
+        "angleMeanProxy": null,
+        "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+      },
+      "evidence": "operator-reported-release-with-conservative-bound",
+      "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      }
+    }
+  ]
+}

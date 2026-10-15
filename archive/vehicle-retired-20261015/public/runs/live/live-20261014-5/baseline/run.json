@@ -1,0 +1,92 @@
+{
+  "phase": "baseline",
+  "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+  "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+  "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+  "startConfirmed": true,
+  "running": false,
+  "sequence": 0,
+  "updates": 0,
+  "gains": {
+    "AngleKp": 5,
+    "AngleKd": 5
+  },
+  "segments": [
+    {
+      "sequence": 0,
+      "appliedTick": 1094263,
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      }
+    }
+  ],
+  "safetyReasons": [],
+  "normalStop": true,
+  "operatorEvidence": "explicit-report-required",
+  "version": {
+    "name": "AutoTune-HC04",
+    "version": "1.1.0"
+  },
+  "owner": 2,
+  "parametersBefore": {
+    "AngleKp": 5,
+    "AngleKi": 0,
+    "AngleKd": 5,
+    "SpeedKp": 0,
+    "SpeedKi": 0,
+    "SpeedKd": 0,
+    "TurnKp": 4,
+    "TurnKi": 3,
+    "TurnKd": 0,
+    "Offset": 3
+  },
+  "parametersApplied": {
+    "AngleKp": 5,
+    "AngleKi": 0,
+    "AngleKd": 5,
+    "SpeedKp": 0,
+    "SpeedKi": 0,
+    "SpeedKd": 0,
+    "TurnKp": 4,
+    "TurnKi": 3,
+    "TurnKd": 0,
+    "Offset": 3
+  },
+  "durationMs": 8000,
+  "initialAngleDeg": -2.26,
+  "startSendHostMs": 4941.6995,
+  "remainingMs": 0,
+  "savedAt": 1791987791818,
+  "startCommandAttempted": true,
+  "startAckHostMs": 5033.3436,
+  "releaseUpperHostMs": 7033.3436,
+  "appliedTick": 1094263,
+  "startTick": 1094263,
+  "latestStatus": {
+    "tick": 1101711,
+    "running": true,
+    "owner": 2,
+    "fault": 0,
+    "leftPWM": 6,
+    "rightPWM": 6,
+    "ready": true
+  },
+  "stopReason": "deadline",
+  "stopRequestedHostMs": 12950.1344,
+  "stopAck": {
+    "status": "acknowledged",
+    "acknowledgement": "OK,Stop"
+  },
+  "terminal": {
+    "tick": 1102346,
+    "running": false,
+    "owner": 2,
+    "fault": 0,
+    "leftPWM": 0,
+    "rightPWM": 0,
+    "ready": true
+  },
+  "endedAt": "2026-10-14T14:23:12.212Z",
+  "lockRetained": false
+}

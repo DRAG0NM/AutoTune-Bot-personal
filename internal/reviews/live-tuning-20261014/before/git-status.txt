@@ -1,0 +1,24 @@
+ M .agh/skills/pid-tuning/SKILL.md
+ M README.md
+ M bridge/backends/serial.js
+ M bridge/cli.js
+ M bridge/lib/config.js
+ M bridge/lib/protocol.js
+ M configs/bridge.example.json
+ M docs/architecture.md
+ M docs/experiment_protocol.md
+ M docs/serial.md
+ D docs/superpowers/specs/2026-10-13-vehicle-testing-without-fixture-design.md
+ M docs/troubleshooting.md
+ M evidence/README.md
+ M firmware/PATCHES.md
+ M firmware/README.md
+ M test/cli-index.test.js
+ M test/serial-backend.test.js
+?? bridge/lib/device-readback.js
+?? docs/live-tuning-design.md
+?? docs/superpowers/plans/
+?? docs/vehicle-commissioning.md
+?? evidence/07_vehicle/
+?? firmware/stm32-hc04/
+?? test/serial-inspect.test.js

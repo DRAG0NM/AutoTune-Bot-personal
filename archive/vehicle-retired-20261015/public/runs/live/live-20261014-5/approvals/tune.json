@@ -1,0 +1,11 @@
+{
+  "actor": "operator",
+  "phase": "tune",
+  "quote": "同意 5 号会话第二次在线微调启动，30秒，最多5次，只改Kp或Kd在4.8到5.2范围内、每次一步不超过0.1，保护人员到位，断电保护可触达",
+  "nonce": "1c044cb3-2ed1-483e-b411-71045772029a",
+  "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+  "issuedAt": 1791987889225,
+  "used": true,
+  "messageRef": "AGH-user-msg-18",
+  "usedAt": 1791987892023
+}

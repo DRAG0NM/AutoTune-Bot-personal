@@ -1,0 +1,4 @@
+{"at":"2026-10-15T00:00:01.675Z","type":"planned","planHash":"abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e"}
+{"at":"2026-10-15T00:00:16.781Z","type":"approved","phase":"baseline","nonce":"fb6d0f34-9eb9-42a5-862d-259d6f25f62e","messageRef":"AGH-user-msg-live-20261014-9-baseline-start-confirm","quote":"启动"}
+{"at":"2026-10-15T00:00:19.997Z","type":"start-intent","phase":"baseline","nonce":"fb6d0f34-9eb9-42a5-862d-259d6f25f62e"}
+{"at":"2026-10-15T00:00:25.879Z","type":"stopped","phase":"baseline","normalStop":false,"reason":"device-self-stop:fault=5","safetyReasons":["device-self-stop:fault=5","worker-error:Start后运行状态不匹配"]}

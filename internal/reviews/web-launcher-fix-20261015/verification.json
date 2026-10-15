@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-14T23:53:07.811Z",
+  "sourceHash": "08b827d631f5dfd38c27033e8126b3e3e1062f73169105a4e5f686da36d5610e",
+  "node": {
+    "tests": 138,
+    "pass": 138,
+    "fail": 0
+  },
+  "realWslInitialization": {
+    "sessionId": "d49fc922-37bb-4f2e-883d-9b02ab9b432d",
+    "url": "http://127.0.0.1:4177/?session=d49fc922-37bb-4f2e-883d-9b02ab9b432d",
+    "reason": "completed",
+    "exitCode": 0,
+    "createdIndependentSession": true,
+    "browserOpenCommandExitCode": 0,
+    "modelInvoked": true
+  },
+  "vehicleControlInvoked": false,
+  "files": [
+    {
+      "path": "tools/launch-agnes-web.mjs",
+      "sha256": "5ca4ddbab0128e0a80ded82b45e4bf8f4b15ee889b4702dcb38548a7b577de5c"
+    },
+    {
+      "path": "tools/start-live-agnes.ps1",
+      "sha256": "ed10855ac77c0c96784ddc8fcbc3561e784390148f460486dbcf452f5158bb0a"
+    },
+    {
+      "path": "test/agnes-web-launch.test.js",
+      "sha256": "94322f6bb3fd49a665d0ab59fa03783ac691af8c7282e40c3495b3ea3b2614e7"
+    },
+    {
+      "path": "test/agent-launcher.test.js",
+      "sha256": "6e4d4c65c6c4d78534c9d62538597a31b70d4a891b5bc38baf482d8c4c36ad75"
+    }
+  ]
+}

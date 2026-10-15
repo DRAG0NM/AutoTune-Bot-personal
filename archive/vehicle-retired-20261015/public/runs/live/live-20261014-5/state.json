@@ -1,0 +1,276 @@
+{
+  "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+  "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+  "attempts": [
+    {
+      "phase": "baseline",
+      "approvalNonce": "218767a1-6bef-4e33-aed3-cc15a9cb37bd",
+      "approvalQuote": "同意 5 号会话第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达，这次放手后不再碰车",
+      "approvalMessageRef": "AGH-user-msg-16",
+      "registeredAt": "2026-10-14T14:22:59.014Z",
+      "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+      "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+      "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+      "startConfirmed": true,
+      "running": false,
+      "sequence": 0,
+      "updates": 0,
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      },
+      "segments": [
+        {
+          "sequence": 0,
+          "appliedTick": 1094263,
+          "gains": {
+            "AngleKp": 5,
+            "AngleKd": 5
+          }
+        }
+      ],
+      "safetyReasons": [],
+      "normalStop": true,
+      "operatorEvidence": "explicit-report-required",
+      "version": {
+        "name": "AutoTune-HC04",
+        "version": "1.1.0"
+      },
+      "owner": 2,
+      "parametersBefore": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "parametersApplied": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "durationMs": 8000,
+      "initialAngleDeg": -2.26,
+      "startSendHostMs": 4941.6995,
+      "remainingMs": 0,
+      "savedAt": 1791987791818,
+      "startCommandAttempted": true,
+      "startAckHostMs": 5033.3436,
+      "releaseUpperHostMs": 7033.3436,
+      "appliedTick": 1094263,
+      "startTick": 1094263,
+      "latestStatus": {
+        "tick": 1101711,
+        "running": true,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 6,
+        "rightPWM": 6,
+        "ready": true
+      },
+      "stopReason": "deadline",
+      "stopRequestedHostMs": 12950.1344,
+      "stopAck": {
+        "status": "acknowledged",
+        "acknowledgement": "OK,Stop"
+      },
+      "terminal": {
+        "tick": 1102346,
+        "running": false,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 0,
+        "rightPWM": 0,
+        "ready": true
+      },
+      "endedAt": "2026-10-14T14:23:12.212Z",
+      "lockRetained": false,
+      "analysis": {
+        "id": "433e4d32-1e26-48e4-9ef7-65bd7a1d8bc6",
+        "createdAt": 1791987853583,
+        "phase": "baseline",
+        "sequence": 0,
+        "eligible": true,
+        "reasons": [],
+        "samples": 31,
+        "tickFrom": 1096320,
+        "tickTo": 1099320,
+        "sampleHostEndMs": 10130.8798,
+        "windowSelection": "first-fixed-3000ms",
+        "metrics": {
+          "rms": 0.3650762182904966,
+          "peak": 0.66,
+          "meanAngle": 0.11193548387096774,
+          "inBandRatio": 1,
+          "trackingRms": 0.3650762182904966,
+          "speedRms": 0.07892932731043271,
+          "differenceRms": 0.05462482007056807,
+          "meanWheelSpeed": 0.004032258064516128,
+          "outPeak": 6.27
+        },
+        "balancePoint": {
+          "identified": false,
+          "angleMeanProxy": 0.11193548387096774,
+          "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+        },
+        "evidence": "operator-reported-release-with-conservative-bound",
+        "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+        "gains": {
+          "AngleKp": 5,
+          "AngleKd": 5
+        },
+        "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d"
+      }
+    },
+    {
+      "phase": "tune",
+      "approvalNonce": "1c044cb3-2ed1-483e-b411-71045772029a",
+      "approvalQuote": "同意 5 号会话第二次在线微调启动，30秒，最多5次，只改Kp或Kd在4.8到5.2范围内、每次一步不超过0.1，保护人员到位，断电保护可触达",
+      "approvalMessageRef": "AGH-user-msg-18",
+      "registeredAt": "2026-10-14T14:24:52.023Z",
+      "sourceHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+      "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d",
+      "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+      "startConfirmed": true,
+      "running": false,
+      "sequence": 0,
+      "updates": 0,
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      },
+      "segments": [
+        {
+          "sequence": 0,
+          "appliedTick": 1207625,
+          "gains": {
+            "AngleKp": 5,
+            "AngleKd": 5
+          }
+        }
+      ],
+      "safetyReasons": [
+        "device-self-stop:fault=5"
+      ],
+      "normalStop": false,
+      "operatorEvidence": "explicit-report-required",
+      "version": {
+        "name": "AutoTune-HC04",
+        "version": "1.1.0"
+      },
+      "owner": 2,
+      "parametersBefore": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "parametersApplied": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "durationMs": 30000,
+      "initialAngleDeg": -2.3,
+      "startSendHostMs": 5280.2029,
+      "remainingMs": 0,
+      "savedAt": 1791987906103,
+      "startCommandAttempted": true,
+      "startAckHostMs": 5442.5517,
+      "releaseUpperHostMs": 7442.5517,
+      "appliedTick": 1207625,
+      "startTick": 1207625,
+      "latestStatus": {
+        "tick": 1216273,
+        "running": true,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 5,
+        "rightPWM": 5,
+        "ready": true
+      },
+      "stopReason": "device-self-stop:fault=5",
+      "stopRequestedHostMs": 14208.2205,
+      "stopAck": {
+        "status": "acknowledged",
+        "acknowledgement": "OK,Stop"
+      },
+      "terminal": {
+        "tick": 1216634,
+        "running": false,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 0,
+        "rightPWM": 0,
+        "ready": true
+      },
+      "endedAt": "2026-10-14T14:25:06.522Z",
+      "lockRetained": false,
+      "analysis": {
+        "id": "0e2641e4-745c-41e8-80d9-c7de3c792be2",
+        "createdAt": 1791988135244,
+        "phase": "tune",
+        "sequence": 0,
+        "eligible": false,
+        "reasons": [
+          "run-did-not-stop-normally"
+        ],
+        "samples": 31,
+        "tickFrom": 1209620,
+        "tickTo": 1212620,
+        "sampleHostEndMs": 10435.2307,
+        "windowSelection": "first-fixed-3000ms",
+        "metrics": {
+          "rms": 0.3261851838964308,
+          "peak": 0.63,
+          "meanAngle": -0.004838709677419341,
+          "inBandRatio": 1,
+          "trackingRms": 0.3261851838964308,
+          "speedRms": 0.04622874402569844,
+          "differenceRms": 0.055358071941066185,
+          "meanWheelSpeed": -4.336808689942018e-19,
+          "outPeak": 6.91
+        },
+        "balancePoint": {
+          "identified": false,
+          "angleMeanProxy": -0.004838709677419341,
+          "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+        },
+        "evidence": "operator-reported-release-with-conservative-bound",
+        "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+        "gains": {
+          "AngleKp": 5,
+          "AngleKd": 5
+        },
+        "planHash": "672dc7478eafe92b5e3247911fdad1d51bf5f8f2558a92fa3d5f883a76f2446d"
+      }
+    }
+  ],
+  "active": null,
+  "aborted": true
+}

@@ -1,0 +1,34 @@
+{
+  "_source": "转录：2026-10-13 会话中 node bridge/cli.js inspect --port COM4 --baud 9600 --json 的原始输出，按原文补录",
+  "_note": "首次成功连接时 fault=2（AT_TILT），说明车在本次上电后被测到过 |angle|>50°",
+  "attempts": [
+    {
+      "result": "error",
+      "output": { "hostStatus": "error", "deviceState": "unknown", "error": "打开串口失败: 打开串口超时" },
+      "_cause": "车未上电 / 蓝牙 SPP 未连"
+    },
+    {
+      "result": "complete",
+      "output": {
+        "hostStatus": "complete",
+        "version": "1.0.0",
+        "status": {
+          "tick": 17304,
+          "running": false,
+          "owner": 0,
+          "fault": 2,
+          "leftPWM": 0,
+          "rightPWM": 0,
+          "ready": true
+        },
+        "parameters": {
+          "AngleKp": 5, "AngleKi": 0.1, "AngleKd": 5,
+          "SpeedKp": 2, "SpeedKi": 0.05, "SpeedKd": 0,
+          "TurnKp": 4, "TurnKi": 3, "TurnKd": 0, "Offset": 3
+        },
+        "deviceState": "unknown",
+        "verification": "firmware-reported"
+      }
+    }
+  ]
+}

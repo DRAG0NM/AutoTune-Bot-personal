@@ -1,0 +1,10 @@
+import {spawn} from 'node:child_process';
+import {writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const out=new URL('./',import.meta.url),session='cedae5af-2686-4e75-bddb-f9079834f642';
+const prompt='这是本次仿真迁移的真实AGNES闭环验收。现在开始，无需再询问：墙钟预算5分钟，总轮数最多7（搜索最多4，预声明验证3），每轮模拟3秒，目标先收敛再降低J。只操作当前autotune-public的runs，不修改源码或指令、不要接触历史或硬件。请按已经收到的agent/Skill/手册：自检，创建唯一agnes-sim-acceptance开头campaign和冻结plan，真实运行基线5/0.1/5，读结果后再决定不同PID候选，至少实际执行2组不同参数。逐轮反馈，不用预排参数脚本，不运行demo/scan。如工具问题可修复本次runs计划的格式但首轮执行后不可改plan；不得编辑工具。选本次已测可行最优冻结后按3个验证场景执行，最后report并核对输出，保存CSV与图表，报告有无实际调参、验证完成/失败、文件路径与会话ID。验证条件采用示例计划。Kp4/Ki0/Kd8是历史已知先验，引用时注明。预算耗尽也要生成报告，不能把无改参、失败或未完成验证称成功。';
+writeFileSync(new URL('agent-acceptance-prompt.txt',out),prompt);
+const child=spawn('wsl.exe',['-d','Ubuntu-24.04','--exec','node','/home/drag0nm/agh/packages/cli/dist/local/agnes.mjs','--cwd','/mnt/d/Stranger_things/hacksong/autotune-public','--profile','local-dev','--resume',session,'--mode','json'],{windowsHide:true,stdio:['pipe','pipe','pipe']});
+let stdout='',stderr='';child.stdout.setEncoding('utf8');child.stderr.setEncoding('utf8');child.stdout.on('data',s=>stdout+=s);child.stderr.on('data',s=>stderr+=s);child.stdin.end(prompt,'utf8');
+const timer=setTimeout(()=>child.kill('SIGINT'),330000);
+child.on('close',code=>{clearTimeout(timer);writeFileSync(new URL('agent-acceptance-result.jsonl',out),stdout);writeFileSync(new URL('agent-acceptance-stderr.txt',out),stderr);console.log(JSON.stringify({code,session,output:fileURLToPath(new URL('agent-acceptance-result.jsonl',out)),bytes:stdout.length}));process.exitCode=code??1;});

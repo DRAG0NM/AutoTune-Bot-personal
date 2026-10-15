@@ -1,0 +1,12 @@
+{
+  "version": "1.1.1",
+  "sha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+  "axfSha256": "6CC0B65489CACA861EE3F260E89DA03FAF560F9DB72275153C4784662D0E3AFD",
+  "records": 2206,
+  "programmedBytes": 35240,
+  "msp": "0x20001b40",
+  "resetVector": "0x8000235",
+  "matchedKeilHex": true,
+  "containsVersion": true,
+  "flashed": false
+}

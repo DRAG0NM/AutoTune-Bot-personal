@@ -1,0 +1,170 @@
+{
+  "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+  "sourceHash": "08b827d631f5dfd38c27033e8126b3e3e1062f73169105a4e5f686da36d5610e",
+  "attempts": [
+    {
+      "phase": "baseline",
+      "approvalNonce": "fc7165fb-e1c2-4cf0-ad0e-d3057ce96a15",
+      "approvalQuote": "启动",
+      "approvalMessageRef": "AGH-user-msg-live-20261015-2-baseline-start-confirm",
+      "registeredAt": "2026-10-15T00:04:17.969Z",
+      "sourceHash": "08b827d631f5dfd38c27033e8126b3e3e1062f73169105a4e5f686da36d5610e",
+      "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+      "firmwareSha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+      "startConfirmed": true,
+      "running": false,
+      "sequence": 0,
+      "updates": 0,
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      },
+      "segments": [
+        {
+          "sequence": 0,
+          "appliedTick": 628899,
+          "gains": {
+            "AngleKp": 5,
+            "AngleKd": 5
+          }
+        }
+      ],
+      "safetyReasons": [
+        "device-self-stop:fault=8"
+      ],
+      "normalStop": false,
+      "operatorEvidence": "explicit-report-required",
+      "version": {
+        "name": "AutoTune-HC04",
+        "version": "1.1.1"
+      },
+      "owner": 2,
+      "parametersBefore": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "parametersApplied": {
+        "AngleKp": 5,
+        "AngleKi": 0,
+        "AngleKd": 5,
+        "SpeedKp": 0,
+        "SpeedKi": 0,
+        "SpeedKd": 0,
+        "TurnKp": 4,
+        "TurnKi": 3,
+        "TurnKd": 0,
+        "Offset": 3
+      },
+      "durationMs": 8000,
+      "initialAngleDeg": -2.41,
+      "startSendHostMs": 5312.6854,
+      "remainingMs": 0,
+      "savedAt": 1792022667440,
+      "startCommandAttempted": true,
+      "startAckHostMs": 5379.7372,
+      "releaseUpperHostMs": 7379.7372,
+      "appliedTick": 628899,
+      "startTick": 628899,
+      "latestStatus": {
+        "tick": 632379,
+        "running": true,
+        "owner": 2,
+        "fault": 0,
+        "leftPWM": 9,
+        "rightPWM": 9,
+        "ready": true
+      },
+      "stopReason": "device-self-stop:fault=8",
+      "stopRequestedHostMs": 9460.0439,
+      "stopAck": {
+        "status": "acknowledged",
+        "acknowledgement": "OK,Stop"
+      },
+      "terminal": {
+        "tick": 633120,
+        "running": false,
+        "owner": 2,
+        "fault": 2,
+        "leftPWM": 0,
+        "rightPWM": 0,
+        "ready": true
+      },
+      "endedAt": "2026-10-15T00:04:27.721Z",
+      "lockRetained": false,
+      "analysis": {
+        "id": "36642a1e-ed03-4020-bbb7-f9622e39e28a",
+        "createdAt": 1792022738398,
+        "phase": "baseline",
+        "sequence": 0,
+        "eligible": false,
+        "decisionEligible": false,
+        "reasons": [
+          "missing-explicit-release-observation",
+          "incomplete-fixed-3000ms-window",
+          "run-did-not-stop-normally"
+        ],
+        "samples": 21,
+        "tickFrom": 630820,
+        "tickTo": 632820,
+        "sampleHostEndMs": 9378.2116,
+        "windowSelection": "first-fixed-3000ms",
+        "observationCoverage": "final-run",
+        "metrics": null,
+        "balancePoint": {
+          "identified": false,
+          "angleMeanProxy": null,
+          "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+        },
+        "evidence": "operator-reported-release-with-conservative-bound",
+        "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+        "gains": {
+          "AngleKp": 5,
+          "AngleKd": 5
+        },
+        "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+        "segments": [
+          {
+            "id": "de5e1187-dccc-4966-9bf6-2e5721870fa8",
+            "createdAt": 1792022738405,
+            "phase": "baseline",
+            "sequence": 0,
+            "eligible": false,
+            "decisionEligible": false,
+            "reasons": [
+              "missing-explicit-release-observation",
+              "incomplete-fixed-3000ms-window"
+            ],
+            "samples": 21,
+            "tickFrom": 630820,
+            "tickTo": 632820,
+            "sampleHostEndMs": 9378.2116,
+            "windowSelection": "first-fixed-3000ms",
+            "observationCoverage": "final-run",
+            "metrics": null,
+            "balancePoint": {
+              "identified": false,
+              "angleMeanProxy": null,
+              "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+            },
+            "evidence": "operator-reported-release-with-conservative-bound",
+            "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+            "gains": {
+              "AngleKp": 5,
+              "AngleKd": 5
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "active": null,
+  "aborted": true
+}

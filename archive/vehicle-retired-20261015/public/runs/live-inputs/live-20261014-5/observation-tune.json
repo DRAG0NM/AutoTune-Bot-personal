@@ -1,0 +1,9 @@
+{
+  "phase": "tune",
+  "quote": "正常离开并在2s内脱离，运行中无辅助，停止前无接触，无人工中止；通电期内前后轻微移动保持平衡；第9秒左右蓝灯灭、车失去动力自然倾倒（现场实为设备 fault=5 链路保护自停，30s 未跑满，约8s处停）",
+  "releasedWithin2s": true,
+  "midwayTouch": false,
+  "obstacleContact": false,
+  "recontactBeforeStop": false,
+  "operatorAbort": false
+}

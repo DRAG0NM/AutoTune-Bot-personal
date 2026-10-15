@@ -1,0 +1,24 @@
+{
+  "_source": "转录：2026-10-13 会话中重启后 inspect 的原始输出，按原文补录",
+  "_note": "断电重启后 fault=0，为阶段 1 的正式通过与后续电机测试的前置条件",
+  "output": {
+    "hostStatus": "complete",
+    "version": "1.0.0",
+    "status": {
+      "tick": 16083,
+      "running": false,
+      "owner": 0,
+      "fault": 0,
+      "leftPWM": 0,
+      "rightPWM": 0,
+      "ready": true
+    },
+    "parameters": {
+      "AngleKp": 5, "AngleKi": 0.1, "AngleKd": 5,
+      "SpeedKp": 2, "SpeedKi": 0.05, "SpeedKd": 0,
+      "TurnKp": 4, "TurnKi": 3, "TurnKd": 0, "Offset": 3
+    },
+    "deviceState": "unknown",
+    "verification": "firmware-reported"
+  }
+}

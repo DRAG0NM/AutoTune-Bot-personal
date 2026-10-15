@@ -1,0 +1,11 @@
+{
+  "phase": "baseline",
+  "coverage": "final",
+  "messageRef": "AGH-user-msg-live-20261015-2-baseline-operator-report",
+  "quote": "一切正常，进行下一步",
+  "releasedWithin2s": false,
+  "midwayTouch": false,
+  "obstacleContact": false,
+  "recontactBeforeStop": false,
+  "operatorAbort": false
+}

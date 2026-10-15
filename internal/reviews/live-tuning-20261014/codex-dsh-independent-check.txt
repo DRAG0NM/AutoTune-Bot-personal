@@ -1,0 +1,27 @@
+{"step":"check","name":"A1 makePlan 拒绝非 real / 非法 COM / 缺 HEX / 越界时长 / 缺操作者确认","ok":true,"detail":"12 类非法计划全部拒绝"}
+{"step":"check","name":"A2 makePlan 接受合法配置并规范化端口/散列","ok":true,"detail":"port=COM4 limits={\"gainMin\":4.8,\"gainMax\":5.2,\"maxStep\":0.1,\"frameGapMs\":300,\"windowMs\":3000,\"settleMs\":500,\"maxStarts\":2}"}
+{"step":"check","name":"A3 makeApproval 拒绝未知 phase / 过短原话","ok":true,"detail":"2 类非法批准全部拒绝（未知 phase / 过短原话）"}
+{"step":"check","name":"A4 checkStart 拒绝：已使用 / 错 phase / planHash 不符 / 非 operator","ok":true,"detail":"6 类无效批准全部拒绝"}
+{"step":"check","name":"A5 checkStart 拒绝：过期(>600s) 与 未来时间戳","ok":true,"detail":"过期:拒绝：现场批准已过期或时钟异常 ｜ 未来:拒绝：现场批准已过期或时钟异常"}
+{"step":"check","name":"A6 checkStart 拒绝：active 占用 与 aborted 暂停","ok":true,"detail":"active:拒绝：会话暂停/已有worker，拒绝启动 ｜ aborted:拒绝：会话暂停/已有worker，拒绝启动"}
+{"step":"check","name":"A7 checkStart 拒绝第三次启动 与 同阶段重复","ok":true,"detail":"第三次:拒绝：两次启动上限或阶段已消耗 ｜ 重复阶段:拒绝：两次启动上限或阶段已消耗"}
+{"step":"check","name":"A8 checkStart：baseline 必须第一个；tune 必须先有基线且分析合格","ok":true,"detail":"baseline前置拒绝 | 4 类 tune 前置拒绝 | 合格路径放行"}
+{"step":"check","name":"B1 checkAdjustment 拒绝：未运行 / 错阶段 / 预算耗尽 / 缺理由","ok":true,"detail":"4 类非法微调全部拒绝"}
+{"step":"check","name":"B2 checkAdjustment 拒绝：分析过期(>10s) / id 不符 / 不合格 / 序列不符","ok":true,"detail":"4 类分析问题全部拒绝"}
+{"step":"check","name":"B3 checkAdjustment 拒绝：参数名越界 / 值越界 / 步长>0.1 / 值未变","ok":true,"detail":"6 类越界拒绝；Kp 5→5.1、Kd 5→4.9 放行"}
+{"step":"check","name":"C1 合法窗口 ⇒ eligible，31 帧、tick 500..3500","ok":true,"detail":"eligible samples=31 跨度=3000"}
+{"step":"check","name":"C2 缺观察 / 未在2秒内释放 / 原话过短 ⇒ 拒绝","ok":true,"detail":"3 类观察缺陷均判 missing-explicit-release-observation"}
+{"step":"check","name":"C3 碰撞/触碰/重新支撑/人工中止（或未知）任一项非 false ⇒ 拒绝","ok":true,"detail":"8 例（true/未填）全部拒绝"}
+{"step":"check","name":"C4 负向越界与正向同权重（无符号偏置）","ok":true,"detail":"±2.5 带内比 0＝0；±1.5 带内比 1，peak 2.5＝2.5"}
+{"step":"check","name":"C5 缺帧：tick 有洞 ⇒ 判不完整","ok":true,"detail":"samples=30 reasons=[\"incomplete-fixed-3000ms-window\",\"missing-frame-or-host-gap\"]"}
+{"step":"check","name":"C6 帧间隔非 100 或 host 间隔 >300ms ⇒ 判缺帧/主机间隙","ok":true,"detail":"stepMs=150:[\"incomplete-fixed-3000ms-window\",\"missing-frame-or-host-gap\"] ｜ 跳帧:[\"invalid-values-or-time-order\",\"missing-frame-or-host-gap\"] ｜ host间隙:[\"invalid-values-or-time-order\",\"missing-frame-or-host-gap\"]"}
+{"step":"check","name":"C7 跨更新的窗口：早于 appliedTick+500ms 的帧必须被排除","ok":true,"detail":"tickFrom=500（≥500）samples=27 reasons=[\"incomplete-fixed-3000ms-window\"]"}
+{"step":"check","name":"C8 非有限值 / tick 回退 / hostMs 回退 ⇒ 判无效值或时序","ok":true,"detail":"NaN / tick 回退 / hostMs 回退 均判 invalid-values-or-time-order"}
+{"step":"check","name":"C9 target 非零 ⇒ 附加理由（且不因指标有效而放行）","ok":true,"detail":"[\"unexpected-nonzero-target\"]"}
+{"step":"check","name":"C10 平衡点不自动识别（identified=false，不自动改标定）","ok":true,"detail":"balancePoint.identified=false"}
+{"step":"check","name":"D1 后一条 clean 报告不得抹掉先前的碰撞证据","ok":true,"detail":"并集后 obstacleContact=true（最新一条为 false 仍不覆盖）"}
+{"step":"check","name":"E1 未知命令 / 未知选项 / 重复选项 / 缺值 均被挡","ok":true,"detail":"6 类非法调用全部拒绝"}
+{"step":"check","name":"E2 --dir 必须是绝对路径；相对路径被挡","ok":true,"detail":"相对:拒绝：--dir 必须是本机绝对路径；Windows须传D:/...，不接受/mnt或UNC ｜ ../:拒绝：--dir 必须是本机绝对路径；Windows须传D:/...，不接受/mnt或UNC"}
+{"step":"check","name":"E3 合法调用解析正确；--json 被忽略；dir 被 resolve","ok":true,"detail":"cmd=adjust dir=D:\\s keys=dir,name,value,analysis,reason"}
+{"step":"check","name":"E4 路径穿越/外部路径的实际处置（如实记录行为，不假设）","ok":true,"detail":"{\"D:/a/../../b\":\"接受→D:\\\\b\",\"D:/ok\":\"接受→D:\\\\ok\",\"/mnt/d/x\":\"拒绝(--dir 必须是本机绝对路径；Windows须)\",\"\\\\\\\\srv\\\\share\\\\x\":\"拒绝(--dir 必须是本机绝对路径；Windows须)\"}"}
+{"step":"independent-check","total":26,"passed":26,"failed":0,"failedNames":[],"verdict":"PASS","note":"未执行任何 start / _worker；未打开串口"}

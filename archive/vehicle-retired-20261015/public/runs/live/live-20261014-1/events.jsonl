@@ -1,0 +1,4 @@
+{"at":"2026-10-14T14:09:54.658Z","type":"planned","planHash":"fb9b791dfed12e89f03a004659e14ae7417bc6fe7736aa995a5ca019e1abffda"}
+{"at":"2026-10-14T14:10:58.107Z","type":"approved","phase":"baseline","nonce":"5a7d1787-708a-4bd1-af6c-bb077dc3af0b","messageRef":"AGH-user-msg-4","quote":"同意第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达"}
+{"at":"2026-10-14T14:11:02.298Z","type":"start-intent","phase":"baseline","nonce":"5a7d1787-708a-4bd1-af6c-bb077dc3af0b"}
+{"at":"2026-10-14T14:11:03.190Z","type":"stopped","phase":"baseline","normalStop":false,"reason":"worker-error:打开串口失败: 打开串口超时","safetyReasons":["worker-error:打开串口失败: 打开串口超时"]}

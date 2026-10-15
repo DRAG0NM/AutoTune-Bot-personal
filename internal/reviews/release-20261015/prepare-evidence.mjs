@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const workspace=path.resolve(here,'../../../..'),project=path.join(workspace,'autotune-public');
+const previous=path.resolve(here,'../simulation-migration-20261015');
+const dest=path.join(project,'evidence/07_simulation-release-20261015');
+if(fs.existsSync(dest))throw Error('Evidence already prepared; do not overwrite the frozen copy.');
+const put=(name,text)=>{fs.mkdirSync(path.dirname(path.join(dest,name)),{recursive:true});fs.writeFileSync(path.join(dest,name),text);};
+const copy=(from,to)=>{fs.mkdirSync(path.dirname(path.join(dest,to)),{recursive:true});fs.copyFileSync(from,path.join(dest,to));};
+const campaign='agnes-sim-acceptance-20261015';
+const lines=fs.readFileSync(path.join(project,'runs/index.jsonl'),'utf8').trim().split(/\r?\n/).filter(l=>JSON.parse(l).campaign===campaign);
+put('campaign/index.jsonl',lines.join('\n')+'\n');
+for(const line of lines){const r=JSON.parse(line);copy(path.join(project,'runs',r.csv),'campaign/'+r.csv);fs.cpSync(path.join(project,'runs/artifacts',r.runId),path.join(dest,'campaign/artifacts',r.runId),{recursive:true});}
+copy(path.join(project,'runs/plans',campaign+'.json'),'campaign/plan.json');
+const sourceFiles=['bridge/cli.js','bridge/backends/sim.js','bridge/backends/replay.js','bridge/lib/metrics.js','bridge/lib/protocol.js','bridge/lib/config.js','bridge/lib/store.js','configs/bridge.example.json','bridge/lib/diagnostics.js','bridge/lib/sim-options.js','bridge/lib/sim-controller.js','bridge/lib/reports.js'];
+for(const file of sourceFiles)copy(path.join(previous,'acceptance-source',file),'source/'+file);
+put('source/package.json','{"type":"module","private":true}\n');
+const original=fs.readFileSync(path.join(previous,'agh-session.jsonl'),'utf8');
+const events=original.trim().split(/\r?\n/).map(JSON.parse);
+const routes=new Set(events[0].data.modelSettings.map(s=>s.route));
+const replacements=[['/mnt/d/Stranger_things/hacksong/autotune-public','<project>'],['D:\\Stranger_things\\hacksong\\autotune-public','<project>'],['D:/Stranger_things/hacksong/autotune-public','<project>'],['/home/drag0nm','<user-home>'],['C:\\Users\\21224','<windows-user-home>'],...Array.from(routes,route=>[route,'account-local-redacted'])];
+const scrub=value=>{
+ if(typeof value==='string'){let text=value;for(const [from,to]of replacements)text=text.split(from).join(to);return text;}
+ if(Array.isArray(value))return value.map(scrub);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,scrub(v)]));
+ return value;
+};
+const published=events.map(e=>{const v=scrub(e);if(v.actor?.id==='drag0nm')v.actor.id='local-operator';return v;});
+put('agh-session.jsonl',published.map(e=>JSON.stringify(e)).join('\n')+'\n');
+copy(path.join(previous,'agnes-acceptance.png'),'agh-completed.png');
+copy(path.join(previous,'agent-evidence-audit.json'),'original-audit.json');
+const diff=spawnSync('wsl.exe',['-d','Ubuntu-24.04','--exec','git','-C','/home/drag0nm/agh','diff','--','packages/core/src/effects/effect.ts','packages/core/test/effect.test.ts'],{encoding:'utf8'});if(diff.status!==0)throw Error(diff.stderr);
+put('agh-effect-duration.patch',diff.stdout);
+put('environment.json',JSON.stringify({schema:'autotune-runtime-evidence/1',runtime:'AGH',version:'0.0.0',sourceRepository:'https://github.com/AgnesAI-Labs/agnes-harness',sourceCommit:'cde816b88c737b9fd04e7ef55b899e7b4cd55eb7',localPatch:'agh-effect-duration.patch',compiledCliSha256:'8acf28811fda0a4dcf9a54fe7d928dbafb47c6d3e7a22dda497275a0a5ce4a85',model:'agnes-3.0-flash',node:'24.16.0',platform:'WSL Ubuntu-24.04',modelRoles:['primary','escalation','fast','compaction','verifier'],credentialsIncluded:false},null,2));
+const combined=createHash('sha256');for(const file of sourceFiles)combined.update(file).update(fs.readFileSync(path.join(dest,'source',file)));
+const immutable=['campaign/index.jsonl','campaign/plan.json','agh-session.jsonl','environment.json','agh-effect-duration.patch',...sourceFiles.map(p=>'source/'+p),...lines.map(l=>'campaign/'+JSON.parse(l).csv)];
+const manifest={schema:'autotune-submission-evidence/1',campaign,session:'cedae5af-2686-4e75-bddb-f9079834f642',combinedSourceHash:combined.digest('hex'),sourceFiles,files:immutable.map(file=>({path:file,sha256:createHash('sha256').update(fs.readFileSync(path.join(dest,file))).digest('hex')})),redaction:{method:'exact string replacement plus actor.id mapping; numeric values and run/tool/effect identifiers preserved',originalSha256:createHash('sha256').update(original).digest('hex'),publishedSha256:createHash('sha256').update(fs.readFileSync(path.join(dest,'agh-session.jsonl'))).digest('hex'),removed:['local absolute paths','local user id','account routing identifiers'],unmodified:['event sequence and timestamps','session/run/tool/effect ids','gains, metrics and numeric observations']}};
+put('manifest.json',JSON.stringify(manifest,null,2));
+const report=spawnSync(process.execPath,['bridge/cli.js','report','--campaign',campaign,'--json'],{cwd:project,encoding:'utf8',env:{...process.env,AUTOTUNE_RUNS_DIR:path.join(dest,'campaign')}});if(report.status!==0)throw Error(report.stderr);
+const summary=JSON.parse(report.stdout);for(const [key,value]of Object.entries(summary.files))summary.files[key]=path.basename(value);
+fs.writeFileSync(path.join(dest,'campaign/reports',campaign,'summary.json'),JSON.stringify(summary,null,2));
+console.log(JSON.stringify({directory:dest,runs:lines.length,events:events.length,sourceHash:manifest.combinedSourceHash}));

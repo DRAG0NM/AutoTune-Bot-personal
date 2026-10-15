@@ -1,0 +1,42 @@
+{
+  "schema": "live-tuning/1",
+  "mode": "real",
+  "port": "COM4",
+  "baud": 9600,
+  "firmwareVersion": "1.1.0",
+  "firmwareSha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+  "codeHash": "7dca1b9438e70efbdba3757fe1b662885d71739c767ee3c75fa868ffd31a9cba",
+  "baselineDurationMs": 8000,
+  "tuneDurationMs": 30000,
+  "candidateLimit": 5,
+  "initialAngleDeg": -2.3,
+  "operator": {
+    "hardwareConfirmed": true,
+    "firmwareHashConfirmed": true,
+    "boundaryQuote": "有缓冲垫，有固件断电保护，有保护人员；1m 空间确认 30 秒安全，断电保护和保护人员覆盖全程；本次已确认蓝牙链路当前稳定（条件性确认，非链路已修复）",
+    "vehicleId": "car-01",
+    "ground": "室内瓷砖地",
+    "releaseMethod": "support-departure"
+  },
+  "baseline": {
+    "AngleKp": 5,
+    "AngleKi": 0,
+    "AngleKd": 5,
+    "SpeedKp": 0,
+    "SpeedKi": 0,
+    "SpeedKd": 0,
+    "TurnKp": 4,
+    "TurnKi": 3,
+    "TurnKd": 0,
+    "Offset": 3
+  },
+  "limits": {
+    "gainMin": 4.8,
+    "gainMax": 5.2,
+    "maxStep": 0.1,
+    "frameGapMs": 300,
+    "windowMs": 3000,
+    "settleMs": 500,
+    "maxStarts": 2
+  }
+}

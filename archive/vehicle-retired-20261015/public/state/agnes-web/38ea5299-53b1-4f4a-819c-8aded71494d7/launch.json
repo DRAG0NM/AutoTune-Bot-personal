@@ -1,0 +1,25 @@
+{
+  "schema": "autotune-web-launch/1",
+  "at": "2026-10-14T23:47:20.021Z",
+  "project": "/mnt/d/Stranger_things/hacksong/autotune-public",
+  "profile": "local-dev",
+  "origin": "http://127.0.0.1:4177",
+  "webPid": 1611,
+  "files": [
+    {
+      "path": "agent.md",
+      "sha256": "0b5ddf2f96353fd45b7d9ce395faa14553f5bf97c2dd8805a9d693b72b10567b"
+    },
+    {
+      "path": ".agh/skills/pid-live-tuning/SKILL.md",
+      "sha256": "99891f6b1178c2738f6197e2d69a694b14994a3a321b5d463bc34c7e5eeb92b3"
+    },
+    {
+      "path": "docs/live-manual.md",
+      "sha256": "624f371318974742a4b4a6e1532b777a46aa64bad115ad9d5e556b9d1e117d85"
+    }
+  ],
+  "state": "failed",
+  "exitCode": 0,
+  "reason": "completed"
+}

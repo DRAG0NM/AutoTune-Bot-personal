@@ -1,0 +1,13 @@
+{
+  "file": "D:/Stranger_things/hacksong/autotune-public/firmware/stm32-hc04/AutoTune-HC04-live1.hex",
+  "sha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+  "records": 2206,
+  "programmedBytes": 35248,
+  "msp": "0x20001b40",
+  "reset": "0x8000235",
+  "allRecordChecksumsValid": true,
+  "flashBoundsValid": true,
+  "eof": true,
+  "flashed": false,
+  "physicalValidation": false
+}

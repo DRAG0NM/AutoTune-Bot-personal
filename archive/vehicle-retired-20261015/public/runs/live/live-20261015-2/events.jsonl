@@ -1,0 +1,7 @@
+{"at":"2026-10-15T00:03:57.482Z","type":"planned","planHash":"abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e"}
+{"at":"2026-10-15T00:04:14.768Z","type":"approved","phase":"baseline","nonce":"fc7165fb-e1c2-4cf0-ad0e-d3057ce96a15","messageRef":"AGH-user-msg-live-20261015-2-baseline-start-confirm","quote":"启动"}
+{"at":"2026-10-15T00:04:17.973Z","type":"start-intent","phase":"baseline","nonce":"fc7165fb-e1c2-4cf0-ad0e-d3057ce96a15"}
+{"at":"2026-10-15T00:04:23.795Z","type":"started","phase":"baseline","startTick":628899}
+{"at":"2026-10-15T00:04:27.726Z","type":"stopped","phase":"baseline","normalStop":false,"reason":"device-self-stop:fault=8","safetyReasons":["device-self-stop:fault=8"]}
+{"at":"2026-10-15T00:05:33.970Z","type":"observation","phase":"baseline"}
+{"at":"2026-10-15T00:05:38.442Z","type":"analysis","phase":"baseline","id":"36642a1e-ed03-4020-bbb7-f9622e39e28a","eligible":false}

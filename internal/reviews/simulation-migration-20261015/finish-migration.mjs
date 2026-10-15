@@ -1,0 +1,33 @@
+import {readFileSync,writeFileSync,mkdirSync,renameSync,copyFileSync,cpSync} from 'node:fs';
+import {join,dirname} from 'node:path';
+const root='D:/Stranger_things/hacksong/autotune-public';
+const read=p=>readFileSync(join(root,p),'utf8');
+const put=(p,s)=>{mkdirSync(dirname(join(root,p)),{recursive:true});writeFileSync(join(root,p),s);};
+const replace=(p,a,b)=>put(p,read(p).replaceAll(a,b));
+renameSync(join(root,'tools/start-live-agnes.ps1'),join(root,'tools/start-agnes.ps1'));
+for(const p of ['tools/start-agnes.ps1','tools/launch-agnes-web.mjs','test/agent-launcher.test.js','test/agnes-web-launch.test.js']){
+ replace(p,'pid-live-tuning','pid-tuning');replace(p,'docs/live-manual.md','docs/simulation-manual.md');replace(p,'start-live-agnes.ps1','start-agnes.ps1');
+}
+replace('tools/start-agnes.ps1','没有发起模型请求或访问实车','没有发起模型请求或运行仿真');
+replace('tools/start-agnes.ps1','或启动电机','或运行仿真');
+replace('tools/start-agnes.ps1','不要重复启动电机','请检查日志');
+const helper=read('tools/launch-agnes-web.mjs');
+const start=helper.indexOf(" '\\n\\n本次初始化只需"),end=helper.indexOf(";\n writeFileSync",start);
+if(start<0||end<0)throw Error('prompt marker missing');
+put('tools/launch-agnes-web.mjs',helper.slice(0,start)+" '\\n\\n本次初始化只需确认已收到三份文件，用大白话询问本次调参时间预算、最多试验轮数与目标（快速恢复/低超调/低控制量）；已有信息不反复询问。建议12轮搜索加3轮验证、每轮模拟3秒。本条只初始化，不调用工具、不运行仿真。等我回答后，在预算内自主完成仿真调参和CSV/图表报告，无需逐轮确认。'"+helper.slice(end));
+let agentTest=read('test/agent-launcher.test.js');
+agentTest=agentTest.slice(0,agentTest.indexOf("test('project instruction changes"));put('test/agent-launcher.test.js',agentTest);
+replace('test/agnes-web-launch.test.js','运行中自主改参','分析仿真后自主选择参数');replace('test/agnes-web-launch.test.js','两次真实确认','自动生成仿真报告');replace('test/agnes-web-launch.test.js','assert.match(prompt,/不.*启动电机/)','assert.match(prompt,/不运行仿真/)');
+replace('test/bridge.test.js','parseGainList, parseTelemetry','parseGainList');replace('test/bridge.test.js',"['--dur','5000']","['--dur','60001']");
+put('test/bridge.test.js',read('test/bridge.test.js').replace(/^  assert\.equal\(parseTelemetry.*\r?\n/gm,'').replace('protocol rejects malformed gains and empty/out-of-range telemetry fields','parameter contract rejects malformed gains and unrelated keys'));
+put('test/cli-index.test.js',read('test/cli-index.test.js').split("test('serial dry-run")[0]);
+let pressure=read('test/sim-pressure.test.js');
+pressure=pressure.replace(/const csv=.*\r?\n/,"const project=rows=>rows.map(({ms,angle,target,out,errInt})=>({ms,angle,target,out,errInt}));\n");
+pressure=pressure.replace('identity pressure exactly reproduces frozen B CSV bytes','identity pressure preserves all measured physics and control fields of frozen B');
+pressure=pressure.replace("assert.equal(csv(rows),readFileSync(new URL(r.csv,dir),'utf8'));","const lines=readFileSync(new URL(r.csv,dir),'utf8').trim().split(/\\r?\\n/);const keys=lines.shift().split(',');const historic=lines.map(l=>Object.fromEntries(l.split(',').map((v,i)=>[keys[i],Number(v)])));\n    assert.deepEqual(project(rows),project(historic));");
+put('test/sim-pressure.test.js',pressure);
+replace('bridge/lib/sim-options.js','// 仿真压力参数是实验假设，未经实车辨识；禁止用于 serial/replay。','// 仿真压力参数是数值实验假设，仅允许sim后端。');
+replace('bridge/lib/metrics.js','Σ PWM²·Δt','Σ control²·Δt');
+replace('bridge/cli.js',"['json','help','dry-run']","['json','help']");
+cpSync('D:/Stranger_things/hacksong/autotune-personal/archive/vehicle-retired-20261015/public/evidence/01_agh',join(root,'evidence/01_agh'),{recursive:true});
+const pkg=JSON.parse(read('package.json'));pkg.version='0.2.0';pkg.description='AGNES PID AI tuning assistant for second-order inverted-pendulum simulation with CSV, SVG and HTML reports';delete pkg.scripts.sample;pkg.scripts.demo='node tools/demo.js';put('package.json',JSON.stringify(pkg,null,2)+'\n');

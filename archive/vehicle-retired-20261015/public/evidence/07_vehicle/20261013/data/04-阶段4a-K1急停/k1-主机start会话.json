@@ -1,0 +1,43 @@
+{
+  "_source": "原始：2026-10-13 会话中后台任务 `node bridge/cli.js start --port COM4 --baud 9600 --json` 的完整输出（未编辑）",
+  "_note": "主机版 start 的固定时序：Stop → 版本 → 状态 → 十项参数 → 状态 → Start → 首条心跳 → 读运行态；随后操作者按车上 K1。",
+  "output": {
+    "hostStatus": "error",
+    "signal": "SERIAL_ERROR",
+    "error": "串口错误: 固件状态读回与预期不一致；状态未知，拒绝继续",
+    "firmwareReadback": {
+      "version": "1.0.0",
+      "initialStatus": { "tick": 12761, "running": false, "owner": 2, "fault": 0, "leftPWM": 0, "rightPWM": 0, "ready": true },
+      "parameters": {
+        "AngleKp": 5, "AngleKi": 0.1, "AngleKd": 5,
+        "SpeedKp": 2, "SpeedKi": 0.05, "SpeedKd": 0,
+        "TurnKp": 4, "TurnKi": 3, "TurnKd": 0, "Offset": 3
+      },
+      "startStatus": { "tick": 14072, "running": true, "owner": 2, "fault": 0, "leftPWM": 30, "rightPWM": 30, "ready": true },
+      "finalStatus": { "tick": 17939, "running": false, "owner": 2, "fault": 6, "leftPWM": 0, "rightPWM": 0, "ready": true }
+    },
+    "startAcknowledgement": "acknowledged",
+    "cleanup": {
+      "deviceState": "unknown",
+      "stopTransport": "drained",
+      "closeStatus": { "closed": true, "error": null },
+      "error": "串口错误: 固件状态读回与预期不一致；状态未知，拒绝继续"
+    },
+    "deviceState": "unknown"
+  },
+  "exitCode": 1,
+  "physicalObservation": {
+    "operator": "用户现场观察",
+    "statement": "按下 K1 后停止",
+    "note": "第一次用 probe-k1.js 的尝试因工具调用被中断（tool call aborted），过程时序未捕获，故本文件只保留这次正式会话的数据"
+  },
+  "_derived": {
+    "k1WindowMs": 3867,
+    "formula": "17939 - 14072（运行态读回 → K1 停机终态，含人的反应时间）",
+    "sessionSpanMs": 5178,
+    "formula2": "17939 - 12761",
+    "faultMeaning": "6 = AT_KEY（AutoTune.h:11），来源 main.c:165 `if (key == 1) AT_Stop(&State, AT_KEY);`"
+  },
+  "conclusion": "K1 物理急停有效：fault=6 证明停机原因是按键而非心跳超时/倾斜/链路；PWM 双双归零；两轮运行态 PWM 相等（30/30）说明无转向偏置。",
+  "_hostDefect": "主机把这次正常停机报成串口故障（serial.js:236 的 allowFault 缺省为 false），exit code 1 —— 见发现 A5"
+}

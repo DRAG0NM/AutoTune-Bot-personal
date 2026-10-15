@@ -1,0 +1,15 @@
+{
+  "_source": "转录：2026-10-13 4a-1 原始帧探针（系统 TEMP 临时脚本，已删除）",
+  "_note": "车躺着（>50°），tilt 保护已在 main 循环里锁存 fault=2；Start 被拒，电机零动作。只发这一条帧，随后关闭端口，未补发 Stop。",
+  "frameSent": "[cmd,Start,1]",
+  "preState": { "running": false, "fault": 2, "ready": true, "source": "inspect 前置只读读回" },
+  "rawOutput": [
+    { "step": "open", "port": "COM4", "baud": 9600, "result": "ok" },
+    { "step": "send", "frame": "[cmd,Start,1]" },
+    { "step": "reply", "lines": ["E,fault,Start"] },
+    { "step": "closed" },
+    { "step": "verdict", "value": "REJECTED", "lines": ["E,fault,Start"] }
+  ],
+  "conclusion": "拒绝成功。固件判定顺序 owner→busy→fault→not-ready（AutoTune.c:188-195），fault 先于 not-ready 触发，所以回执是 E,fault,Start 而非 E,not-ready,Start；两种都属正确的安全拒绝。",
+  "_relatedFinding": "A2（fault 锁存）"
+}

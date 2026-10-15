@@ -1,0 +1,11 @@
+{
+  "actor": "operator",
+  "phase": "baseline",
+  "quote": "同意第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达",
+  "nonce": "5a7d1787-708a-4bd1-af6c-bb077dc3af0b",
+  "planHash": "fb9b791dfed12e89f03a004659e14ae7417bc6fe7736aa995a5ca019e1abffda",
+  "issuedAt": 1791987058106,
+  "used": true,
+  "messageRef": "AGH-user-msg-4",
+  "usedAt": 1791987062297
+}

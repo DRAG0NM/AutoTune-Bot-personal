@@ -1,0 +1,71 @@
+{
+  "kind": "deterministic-tool-demo-not-AI",
+  "schema": "pendulum-campaign-report/1",
+  "campaign": "tool-demo-1792027370388",
+  "total": 6,
+  "failed": 0,
+  "converged": 4,
+  "best": {
+    "runId": "ecfd5707-9665-47e7-b2b9-a63f8b4f3c91",
+    "gains": {
+      "AngleKp": 4,
+      "AngleKi": 0,
+      "AngleKd": 8
+    },
+    "metrics": {
+      "ok": true,
+      "fail": false,
+      "converged": true,
+      "n": 61,
+      "dtMs": 50,
+      "target": 0,
+      "y0": 2.914,
+      "step": -2.914,
+      "ss": 0.0011,
+      "overshoot": 0.0172,
+      "settlingMs": 900,
+      "ssErr": 0.0011,
+      "osc": 0,
+      "energy": 41,
+      "peakAbs": 3,
+      "j": 0.149,
+      "jContributions": {
+        "overshoot": 0.01372683596431023,
+        "settling": 0.135,
+        "ssErr": 0.00007585883032908285,
+        "energy": 0.00020372767499999991
+      },
+      "dominantCostTerm": "settling",
+      "jWeights": {
+        "overshoot": 0.4,
+        "settling": 0.3,
+        "ssErr": 0.2,
+        "energy": 0.1
+      },
+      "jNorm": {
+        "overshoot": 0.5,
+        "settlingMs": 2000,
+        "energy": 20000
+      },
+      "tol": 0.1,
+      "settleHoldMs": 300
+    }
+  },
+  "sourceHash": "ead2c9a523c4ffa6ab01b57780475abfa8293586c60926469cdea33d7057f57b",
+  "files": {
+    "metricsCsv": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-z60pc7we\\fresh-demo\\reports\\tool-demo-1792027370388\\metrics.csv",
+    "historySvg": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-z60pc7we\\fresh-demo\\reports\\tool-demo-1792027370388\\objective-history.svg",
+    "gainsSvg": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-z60pc7we\\fresh-demo\\reports\\tool-demo-1792027370388\\pid-history.svg",
+    "html": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-z60pc7we\\fresh-demo\\reports\\tool-demo-1792027370388\\report.html",
+    "json": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-z60pc7we\\fresh-demo\\reports\\tool-demo-1792027370388\\summary.json"
+  },
+  "modelEvidence": "记录证明工具执行；AI自主决策还需真实AGNES会话",
+  "scope": "已测同工况search候选的最优，非全局最优；验证轮不参与冠军排序",
+  "searchCount": 3,
+  "distinctSearchPoints": 3,
+  "parameterChangeExecuted": true,
+  "validationCount": 3,
+  "validationPlanned": 3,
+  "planComplete": true,
+  "validationPassed": false
+}

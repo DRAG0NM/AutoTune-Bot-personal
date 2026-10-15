@@ -1,0 +1,78 @@
+{
+  "phase": "baseline",
+  "sourceHash": "08b827d631f5dfd38c27033e8126b3e3e1062f73169105a4e5f686da36d5610e",
+  "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+  "firmwareSha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+  "startConfirmed": true,
+  "running": false,
+  "sequence": 0,
+  "updates": 0,
+  "gains": {
+    "AngleKp": 5,
+    "AngleKd": 5
+  },
+  "segments": [],
+  "safetyReasons": [
+    "device-self-stop:fault=5",
+    "worker-error:Start后运行状态不匹配"
+  ],
+  "normalStop": false,
+  "operatorEvidence": "explicit-report-required",
+  "version": {
+    "name": "AutoTune-HC04",
+    "version": "1.1.1"
+  },
+  "owner": 2,
+  "parametersBefore": {
+    "AngleKp": 5,
+    "AngleKi": 0,
+    "AngleKd": 5,
+    "SpeedKp": 0,
+    "SpeedKi": 0,
+    "SpeedKd": 0,
+    "TurnKp": 4,
+    "TurnKi": 3,
+    "TurnKd": 0,
+    "Offset": 3
+  },
+  "parametersApplied": {
+    "AngleKp": 5,
+    "AngleKi": 0,
+    "AngleKd": 5,
+    "SpeedKp": 0,
+    "SpeedKi": 0,
+    "SpeedKd": 0,
+    "TurnKp": 4,
+    "TurnKi": 3,
+    "TurnKd": 0,
+    "Offset": 3
+  },
+  "durationMs": 8000,
+  "initialAngleDeg": -2.32,
+  "startSendHostMs": 5169.6636,
+  "remainingMs": 0,
+  "savedAt": 1792022425209,
+  "startCommandAttempted": true,
+  "startAckHostMs": 5269.3517,
+  "releaseUpperHostMs": 7269.3517,
+  "appliedTick": 390764,
+  "startTick": 390764,
+  "stopReason": "device-self-stop:fault=5",
+  "stopRequestedHostMs": 5541.2,
+  "error": "Start后运行状态不匹配",
+  "stopAck": {
+    "status": "acknowledged",
+    "acknowledgement": "OK,Stop"
+  },
+  "terminal": {
+    "tick": 391294,
+    "running": false,
+    "owner": 2,
+    "fault": 0,
+    "leftPWM": 0,
+    "rightPWM": 0,
+    "ready": true
+  },
+  "endedAt": "2026-10-15T00:00:25.866Z",
+  "lockRetained": false
+}

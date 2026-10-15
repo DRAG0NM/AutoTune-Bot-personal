@@ -1,0 +1,12 @@
+✔ strict CLI rejects ambiguous flags, relative campaign and phase traversal before any transport (0.6401ms)
+✔ plan/status and a missing-approval start never load or open a serial driver (11.1503ms)
+✔ two phase real worker/IPC chain: normal baseline, autonomous analyze reference, one applied adjustment and final export (15292.6843ms)
+✔ independent no-frame monitor stops a silent device and blocks balance eligibility (1014.1353ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16378.8498

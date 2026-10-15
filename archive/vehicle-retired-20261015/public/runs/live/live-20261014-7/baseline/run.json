@@ -1,0 +1,26 @@
+{
+  "phase": "baseline",
+  "sourceHash": "08b827d631f5dfd38c27033e8126b3e3e1062f73169105a4e5f686da36d5610e",
+  "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+  "firmwareSha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+  "startConfirmed": false,
+  "running": false,
+  "sequence": 0,
+  "updates": 0,
+  "gains": {
+    "AngleKp": 5,
+    "AngleKd": 5
+  },
+  "segments": [],
+  "safetyReasons": [
+    "worker-error:打开串口失败: 打开串口超时"
+  ],
+  "normalStop": false,
+  "operatorEvidence": "explicit-report-required",
+  "error": "打开串口失败: 打开串口超时",
+  "stopReason": "worker-error:打开串口失败: 打开串口超时",
+  "stopRequestedHostMs": 4295.6448,
+  "endedAt": "2026-10-14T23:55:41.204Z",
+  "remainingMs": 0,
+  "lockRetained": false
+}

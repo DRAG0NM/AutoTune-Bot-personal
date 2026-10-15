@@ -1,0 +1,70 @@
+{
+  "schema": "pendulum-campaign-report/1",
+  "campaign": "tool-demo-1792025303262",
+  "total": 6,
+  "failed": 0,
+  "converged": 4,
+  "best": {
+    "runId": "415eb886-88cd-450f-8bae-f9156cfcde81",
+    "gains": {
+      "AngleKp": 4,
+      "AngleKi": 0,
+      "AngleKd": 8
+    },
+    "metrics": {
+      "ok": true,
+      "fail": false,
+      "converged": true,
+      "n": 61,
+      "dtMs": 50,
+      "target": 0,
+      "y0": 2.914,
+      "step": -2.914,
+      "ss": 0.0011,
+      "overshoot": 0.0172,
+      "settlingMs": 900,
+      "ssErr": 0.0011,
+      "osc": 0,
+      "energy": 41,
+      "peakAbs": 3,
+      "j": 0.149,
+      "jContributions": {
+        "overshoot": 0.01372683596431023,
+        "settling": 0.135,
+        "ssErr": 0.00007585883032908285,
+        "energy": 0.00020372767499999991
+      },
+      "dominantCostTerm": "settling",
+      "jWeights": {
+        "overshoot": 0.4,
+        "settling": 0.3,
+        "ssErr": 0.2,
+        "energy": 0.1
+      },
+      "jNorm": {
+        "overshoot": 0.5,
+        "settlingMs": 2000,
+        "energy": 20000
+      },
+      "tol": 0.1,
+      "settleHoldMs": 300
+    }
+  },
+  "sourceHash": "ead2c9a523c4ffa6ab01b57780475abfa8293586c60926469cdea33d7057f57b",
+  "files": {
+    "metricsCsv": "D:\\Stranger_things\\hacksong\\autotune-personal\\internal\\reviews\\public-audit-20261015\\demo\\reports\\tool-demo-1792025303262\\metrics.csv",
+    "historySvg": "D:\\Stranger_things\\hacksong\\autotune-personal\\internal\\reviews\\public-audit-20261015\\demo\\reports\\tool-demo-1792025303262\\objective-history.svg",
+    "gainsSvg": "D:\\Stranger_things\\hacksong\\autotune-personal\\internal\\reviews\\public-audit-20261015\\demo\\reports\\tool-demo-1792025303262\\pid-history.svg",
+    "html": "D:\\Stranger_things\\hacksong\\autotune-personal\\internal\\reviews\\public-audit-20261015\\demo\\reports\\tool-demo-1792025303262\\report.html",
+    "json": "D:\\Stranger_things\\hacksong\\autotune-personal\\internal\\reviews\\public-audit-20261015\\demo\\reports\\tool-demo-1792025303262\\summary.json"
+  },
+  "modelEvidence": "记录证明工具执行；AI自主决策还需真实AGNES会话",
+  "scope": "已测同工况search候选的最优，非全局最优；验证轮不参与冠军排序",
+  "searchCount": 3,
+  "distinctSearchPoints": 3,
+  "parameterChangeExecuted": true,
+  "validationCount": 3,
+  "validationPlanned": 3,
+  "planComplete": true,
+  "validationPassed": false
+}

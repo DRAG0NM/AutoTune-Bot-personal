@@ -1,0 +1,17 @@
+{
+  "mode": "real",
+  "port": "COM4",
+  "firmwareSha256": "REPLACE_WITH_SHA256_OF_ACTUALLY_FLASHED_LIVE_HEX",
+  "baselineDurationMs": 8000,
+  "tuneDurationMs": 120000,
+  "candidateLimit": 3,
+  "initialAngleDeg": -2.3,
+  "operator": {
+    "hardwareConfirmed": false,
+    "firmwareHashConfirmed": false,
+    "boundaryQuote": "填写操作者实际确认的活动空间、目视中止线和安全可触达的停机方式",
+    "vehicleId": "car-01",
+    "ground": "室内瓷砖地",
+    "releaseMethod": "support-departure"
+  }
+}

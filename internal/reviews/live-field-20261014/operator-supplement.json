@@ -1,0 +1,25 @@
+{
+  "receivedAt": "2026-10-14T14:49:49.746Z",
+  "session": "live-20261014-6",
+  "phase": "tune",
+  "quote": "亮灯后几乎立刻脱离支架，无辅助，停机后倾倒",
+  "source": "本Codex会话操作者补充回答",
+  "postHoc": true,
+  "reportedFacts": {
+    "immediateSupportDeparture": true,
+    "unassisted": true,
+    "fallAfterStop": true
+  },
+  "toolObservationWritten": false,
+  "rankingGateReclassified": false,
+  "metricsDiagnosticOnly": {
+    "samples": 31,
+    "tickFrom": 1923020,
+    "tickTo": 1926020,
+    "rms": 0.3976828043846324,
+    "peak": 1.09,
+    "inBandRatio": 1
+  },
+  "conservativeReleasedUntilStopRequestMs": 27863.0862,
+  "note": "保留原轮次数据。没有代填未知接触/中止字段或运行observe；几乎立刻为口述估计，仍使用既有2秒上界。"
+}

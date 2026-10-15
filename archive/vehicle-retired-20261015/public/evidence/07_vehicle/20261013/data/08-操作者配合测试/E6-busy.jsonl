@@ -1,0 +1,1 @@
+{"ts":"2026-10-13T07:27:06.188Z","label":"E6-busy-reject","port":"COM4","baud":9600,"param":"AngleKp","value":"6","verdict":"busy-rejected","writeReply":"E,busy,AngleKp","writeRttMs":210,"readback":"P,AngleKp,5.000000","guardStop":null,"statusAfter":"S,261055,1,2,0,98,100,1","finalStop":"OK,Stop","finalStatus":"S,263523,0,2,2,0,0,1","telemetryCount":123,"deviceState":"unknown"}

@@ -1,0 +1,4091 @@
+{
+  "at": "2026-10-15T08:18:30.8866260+08:00",
+  "files": [
+    {
+      "sha256": "3C0673D665D362913E52BAF4350AD293AD95A727B6E87A0E98179136D7A7AF85",
+      "bytes": 1648,
+      "archiveRelative": "private\\.agh\\skills\\pid-live-tuning\\SKILL.md"
+    },
+    {
+      "sha256": "138CA8C49518A8488A3143A8A3ABCB840D535395D716F3095FC435F94E3E095C",
+      "bytes": 1229,
+      "archiveRelative": "private\\development\\live-tuning\\ACCEPTANCE.md"
+    },
+    {
+      "sha256": "0B5DDF2F96353FD45B7D9CE395FAA14553F5BF97C2DD8805A9D693B72B10567B",
+      "bytes": 8953,
+      "archiveRelative": "private\\development\\live-tuning\\agent.md"
+    },
+    {
+      "sha256": "99891F6B1178C2738F6197E2D69A694B14994A3A321B5D463BC34C7E5EEB92B3",
+      "bytes": 6559,
+      "archiveRelative": "private\\development\\live-tuning\\AGNES-SKILL.md"
+    },
+    {
+      "sha256": "21CEBDCEAFFDB893E470740AFB2276AD7AFC8D4B585BDC614C95E70189E13513",
+      "bytes": 7019,
+      "archiveRelative": "private\\development\\live-tuning\\DESIGN.md"
+    },
+    {
+      "sha256": "BF26F506CA47AE4D5ABA5AC5EAA51427D510F3BB20F3C7B654B7B7CDA72B1D71",
+      "bytes": 81521,
+      "archiveRelative": "private\\development\\live-tuning\\DSH-STOPPED.png"
+    },
+    {
+      "sha256": "16B4B7B9FFA31E2DF05956D87EF6B8893E24DC9587397324275CC3D3005675B4",
+      "bytes": 5173,
+      "archiveRelative": "private\\development\\live-tuning\\HARDENING.md"
+    },
+    {
+      "sha256": "D975615BC3A4D2E508E07A0F671108A616837E592E27918ECDAC8633343E4DAB",
+      "bytes": 527,
+      "archiveRelative": "private\\development\\live-tuning\\live.example.json"
+    },
+    {
+      "sha256": "9325F5FBBA274998717AF4EC829B93AEEAF0C026A225B519050078B5120D7DAD",
+      "bytes": 2900,
+      "archiveRelative": "private\\development\\live-tuning\\README.md"
+    },
+    {
+      "sha256": "5623E43FF430F4ED1761E2D8EE844AD45BC020FE7FE35E6A777551AC60465315",
+      "bytes": 324,
+      "archiveRelative": "private\\development\\live-tuning\\start-agnes.ps1"
+    },
+    {
+      "sha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+      "bytes": 99186,
+      "archiveRelative": "private\\development\\live-tuning\\firmware\\AutoTune-HC04-live1.hex"
+    },
+    {
+      "sha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+      "bytes": 99170,
+      "archiveRelative": "private\\development\\live-tuning\\firmware\\AutoTune-HC04-live111.hex"
+    },
+    {
+      "sha256": "0B5DDF2F96353FD45B7D9CE395FAA14553F5BF97C2DD8805A9D693B72B10567B",
+      "bytes": 8953,
+      "archiveRelative": "public\\agent.md"
+    },
+    {
+      "sha256": "BBDE2C660314912FFE96A149131820E1150888E5A2079DC7DD729BE2EF905B15",
+      "bytes": 851,
+      "archiveRelative": "public\\CONTRIBUTING.md"
+    },
+    {
+      "sha256": "41F7137D798AD093C65CDF4ACFF8E73C3F27B215B158DEB6B69DAA134F431E5B",
+      "bytes": 1117,
+      "archiveRelative": "public\\package.json"
+    },
+    {
+      "sha256": "42DC40C04C1C1492743B0EFDA95E648FEC92349BDE1B95E10206FF1F607A9722",
+      "bytes": 7778,
+      "archiveRelative": "public\\README.md"
+    },
+    {
+      "sha256": "99891F6B1178C2738F6197E2D69A694B14994A3A321B5D463BC34C7E5EEB92B3",
+      "bytes": 6559,
+      "archiveRelative": "public\\.agh\\skills\\pid-live-tuning\\SKILL.md"
+    },
+    {
+      "sha256": "8E70C8BEFE427B90EC3F24BF1442C68BDCDD1B023CD45981782ECA244DFA4363",
+      "bytes": 11821,
+      "archiveRelative": "public\\.agh\\skills\\pid-tuning\\SKILL.md"
+    },
+    {
+      "sha256": "4A185FEA8864A98B77F6F374DB26C551F0E5E876BC8FEE2F8224700D3D08F932",
+      "bytes": 8472,
+      "archiveRelative": "public\\.local-review\\host-readback-20261013\\regression.txt"
+    },
+    {
+      "sha256": "3AB376C3AA99D361B90B2ECBC1FB19386B903E4DE34819EA8E5A2E3936AAAE7D",
+      "bytes": 5311,
+      "archiveRelative": "public\\.local-review\\host-readback-20261013\\REPORT.md"
+    },
+    {
+      "sha256": "8253F96B8F4A8532CF6DC4CD85FF3466D0DE2C215657078CCB984DABDCD71367",
+      "bytes": 7682,
+      "archiveRelative": "public\\.local-review\\host-readback-20261013\\selftest.json"
+    },
+    {
+      "sha256": "3FD1D39631BF7BDA3FD0B8288D100FEC2775F07AC3DF7D193B9A1F9955E9E3BE",
+      "bytes": 29736,
+      "archiveRelative": "public\\bridge\\cli.js"
+    },
+    {
+      "sha256": "519837559BE2EFBDCA6F942FAD008F0C6DE961C507B366107E8606D4CE14E209",
+      "bytes": 15110,
+      "archiveRelative": "public\\bridge\\live-cli.js"
+    },
+    {
+      "sha256": "40868C2078A241493982BB9D6D0CEB96C14DD9D63BFA16270D6245301E1029FF",
+      "bytes": 14387,
+      "archiveRelative": "public\\bridge\\live-worker.js"
+    },
+    {
+      "sha256": "ED9427010E84BD8359B2E93475B70E0E1979FD2A94E7B2C1BB1461143C6DE91E",
+      "bytes": 2281,
+      "archiveRelative": "public\\bridge\\backends\\replay.js"
+    },
+    {
+      "sha256": "941C67734AFC913166C0A9F4D2AE6311DB939306C183BFA2D0393533A7575946",
+      "bytes": 36121,
+      "archiveRelative": "public\\bridge\\backends\\serial.js"
+    },
+    {
+      "sha256": "0334848A30FC7355B241DAD5B17084850DABD6FF3C09A7E9E5247D252A7B7411",
+      "bytes": 8435,
+      "archiveRelative": "public\\bridge\\backends\\sim.js"
+    },
+    {
+      "sha256": "D6B92AB513B3A9279CEC71EB37C4DC8C55A3DA81430C1F1A0950775A729CB14D",
+      "bytes": 5983,
+      "archiveRelative": "public\\bridge\\lib\\config.js"
+    },
+    {
+      "sha256": "E45D287BEF6D340979F1EF4B2D3991B0C5F6B8791971C3141D7DB976610E41BB",
+      "bytes": 2189,
+      "archiveRelative": "public\\bridge\\lib\\device-readback.js"
+    },
+    {
+      "sha256": "78EE02253D755D5C2E36CC6007B60CA7273FBAE2B382DEAC16179F64E3273BA1",
+      "bytes": 4896,
+      "archiveRelative": "public\\bridge\\lib\\diagnostics.js"
+    },
+    {
+      "sha256": "CD66BBBF33C98BA2BFE5446D46E8FAC60F9EF8D7506F764D5709A6E2E2804D31",
+      "bytes": 3490,
+      "archiveRelative": "public\\bridge\\lib\\live-metrics.js"
+    },
+    {
+      "sha256": "9416DC3A14F074FA603B16CCDFBD70E3E7B4A77343D4AF7BBC603D2A51C993BD",
+      "bytes": 5230,
+      "archiveRelative": "public\\bridge\\lib\\live-policy.js"
+    },
+    {
+      "sha256": "02CF5118A8C340E18D0727C99BF332207F97F41C7B5AD0E9323AE69D64C6F051",
+      "bytes": 4581,
+      "archiveRelative": "public\\bridge\\lib\\live-store.js"
+    },
+    {
+      "sha256": "8F12A10B68F83BA5949DF3D0285FACD9A81588EF030439BDE30957E40E416EF9",
+      "bytes": 7190,
+      "archiveRelative": "public\\bridge\\lib\\metrics.js"
+    },
+    {
+      "sha256": "B94E1B3C8B974FD90FC70704A10E2F22F1E2B6935E1B74D1095DFCC539DCAD26",
+      "bytes": 4186,
+      "archiveRelative": "public\\bridge\\lib\\protocol.js"
+    },
+    {
+      "sha256": "CABB3C8C7F3CEBBD7AEA6BF50CA5857E5A47C4A4019BAF731D8B4AEAC22E7E05",
+      "bytes": 3543,
+      "archiveRelative": "public\\bridge\\lib\\sim-controller.js"
+    },
+    {
+      "sha256": "AE1F98B6783977D5A69922E5F886636655EB5D0F2FD48B2763D9EADAFC795B21",
+      "bytes": 1640,
+      "archiveRelative": "public\\bridge\\lib\\sim-options.js"
+    },
+    {
+      "sha256": "5E1E793A6FBEFC4671FAA1B486EB2BFA3A4FEF06CF7B08211E27F3B7B8C17A7A",
+      "bytes": 4522,
+      "archiveRelative": "public\\bridge\\lib\\store.js"
+    },
+    {
+      "sha256": "4237CB757AC9C1C013FA50E98A074980019E7D36BED78FA5DB56C6487C9604E8",
+      "bytes": 1251,
+      "archiveRelative": "public\\configs\\bridge.example.json"
+    },
+    {
+      "sha256": "D975615BC3A4D2E508E07A0F671108A616837E592E27918ECDAC8633343E4DAB",
+      "bytes": 527,
+      "archiveRelative": "public\\configs\\live.example.json"
+    },
+    {
+      "sha256": "FA12BDF4E024911C20E841449AC3B65FB13637105904E48292487A945E439A6C",
+      "bytes": 751,
+      "archiveRelative": "public\\configs\\campaigns\\stage-a.json"
+    },
+    {
+      "sha256": "62ED37FE2A872BD514196C660E82AA7A9F1FB4678BFBCBFDE7CB3109F127C847",
+      "bytes": 751,
+      "archiveRelative": "public\\configs\\campaigns\\stage-b.json"
+    },
+    {
+      "sha256": "AA0AF9EA81EB6CE26BAEF3DCBC2624BE3150F213DD6C3203F5454A6FF361B427",
+      "bytes": 1519,
+      "archiveRelative": "public\\configs\\campaigns\\stage-c.json"
+    },
+    {
+      "sha256": "E8F873BC3E8F17D2C6F9FB804E1CF3154F2181DD4043827E07E32F46AA92E024",
+      "bytes": 1898,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d-baseline.json"
+    },
+    {
+      "sha256": "1900DFA0C3D19291D2784E46CF32E298C22FF8700A8F8133032054B97A3BB132",
+      "bytes": 1982,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d-conditional-integral.json"
+    },
+    {
+      "sha256": "8E3B2A8EB72225034513525BB4C860E69C593B8ACAD89DC17298EF01E649D17D",
+      "bytes": 2163,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d-derivative-filter.json"
+    },
+    {
+      "sha256": "4A97BC1A353F89AD72F6A3E359163EEC1E8948F9EB55F7E3D3A62F9DC5D3DF28",
+      "bytes": 1239,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d2-m-baseline.json"
+    },
+    {
+      "sha256": "ED5C3DA190AF496B23BBD4B66B9EB08598D026779E023C3C496848113EA4477D",
+      "bytes": 1299,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d2-m-conditional-integral.json"
+    },
+    {
+      "sha256": "FB45DC22222017C8C1BE55F7C6F78B671D44FCE65411EB47F3538D80AC6DC4C7",
+      "bytes": 1240,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d2-m2-baseline.json"
+    },
+    {
+      "sha256": "F5DD52F0E9DC3CE84104C4192EA7BE5AEB174C90BFC6E2425A01536F33042477",
+      "bytes": 1300,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d2-m2-conditional-integral.json"
+    },
+    {
+      "sha256": "521A18685AB10D1775D3CD673A4616473DDB8AF80D67517E97DDB3E6C9009B32",
+      "bytes": 2284,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d2-t-baseline.json"
+    },
+    {
+      "sha256": "C6EF09C3504403606D340BCC11EDB620070DE2F64AFA59E174AC0B2247DF0352",
+      "bytes": 2380,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d2-t-conditional-integral.json"
+    },
+    {
+      "sha256": "AF7E62593A13A0B02FC05CF66593B6F823611C2CA47423015B97D7B2D3A54F2B",
+      "bytes": 2356,
+      "archiveRelative": "public\\configs\\campaigns\\stage-d2-t-derivative-filter.json"
+    },
+    {
+      "sha256": "4E44DE01734BC98E7D8FB8D156EC446F9B91F4CD3794D3DA4DAA1A15CA647A6D",
+      "bytes": 145,
+      "archiveRelative": "public\\configs\\sim\\combined.json"
+    },
+    {
+      "sha256": "AD30FA3C209078E1777C2E9CC612792A38A273EBCEE924F15FAA4D89BF4951F3",
+      "bytes": 25,
+      "archiveRelative": "public\\configs\\sim\\controller-baseline.json"
+    },
+    {
+      "sha256": "083B1BBD760DEC6B7CD1D7F68546053B9684FCA9F1B010C687AD58D83AC1D5EF",
+      "bytes": 37,
+      "archiveRelative": "public\\configs\\sim\\controller-conditional-integral.json"
+    },
+    {
+      "sha256": "8A2B9AE17E8FA2CB5B27C87767C93500E564DA55E887CCCCA3DDCE238C0B6C9E",
+      "bytes": 62,
+      "archiveRelative": "public\\configs\\sim\\controller-derivative-filter.json"
+    },
+    {
+      "sha256": "DB08C7F1CB868204DBE877CCAE29BA5C0C9E5185D9C71DC7CDBCAF0FDABD8258",
+      "bytes": 29,
+      "archiveRelative": "public\\configs\\sim\\dead-zone.json"
+    },
+    {
+      "sha256": "984A5B37937221B4999BAE344CCD210B65B7AE59C8302582FC227DFFE2EEEEA5",
+      "bytes": 31,
+      "archiveRelative": "public\\configs\\sim\\delay.json"
+    },
+    {
+      "sha256": "35F78F015BE5A978D04679D02AEAC7FEC3363D365EEBD6B3B618C5FF1A0E881C",
+      "bytes": 26,
+      "archiveRelative": "public\\configs\\sim\\lag.json"
+    },
+    {
+      "sha256": "08C8A730D8F38899A30B9FA131890C0E0F4FAED8332F52332938E97968AA7E83",
+      "bytes": 20,
+      "archiveRelative": "public\\configs\\sim\\noise.json"
+    },
+    {
+      "sha256": "35F78F015BE5A978D04679D02AEAC7FEC3363D365EEBD6B3B618C5FF1A0E881C",
+      "bytes": 26,
+      "archiveRelative": "public\\configs\\sim\\pressure-search.json"
+    },
+    {
+      "sha256": "5E9DCC864B12DBC049F46D4480293B2D40BF30B54B4E8C46ED83365CB9D164B9",
+      "bytes": 51,
+      "archiveRelative": "public\\configs\\sim\\uncertainty.json"
+    },
+    {
+      "sha256": "4AC7A865AD326DBB90CBB3A7A12391F10E1A8D20886123F4F1CCFAA57DC1A219",
+      "bytes": 4447,
+      "archiveRelative": "public\\docs\\agent-instructions.md"
+    },
+    {
+      "sha256": "C86E923E7A74F995A2435A3AEE98E70846604F5575582E8EFB9478BFE8C4EA6D",
+      "bytes": 2935,
+      "archiveRelative": "public\\docs\\architecture.md"
+    },
+    {
+      "sha256": "150582999AD837889D6C2B8FF5846C022B0242635D4CB18355CA98F5B2B84F3A",
+      "bytes": 3728,
+      "archiveRelative": "public\\docs\\experiment_protocol.md"
+    },
+    {
+      "sha256": "16B4B7B9FFA31E2DF05956D87EF6B8893E24DC9587397324275CC3D3005675B4",
+      "bytes": 5173,
+      "archiveRelative": "public\\docs\\live-agent-hardening.md"
+    },
+    {
+      "sha256": "624F371318974742A4B4A6E1532B777A46AA64BAD115AD9D5E556B9D1E117D85",
+      "bytes": 11481,
+      "archiveRelative": "public\\docs\\live-manual.md"
+    },
+    {
+      "sha256": "E60C43B18ED3E99F537D1DDB9A1E1232601CAB9C21B88276895B5D728C989F56",
+      "bytes": 5171,
+      "archiveRelative": "public\\docs\\live-tuning-acceptance.md"
+    },
+    {
+      "sha256": "21CEBDCEAFFDB893E470740AFB2276AD7AFC8D4B585BDC614C95E70189E13513",
+      "bytes": 7019,
+      "archiveRelative": "public\\docs\\live-tuning-design.md"
+    },
+    {
+      "sha256": "42A8A0D180CFD7CBA5AAB20FD59380BBED90491BA7C7F763A78474D9394AFF0E",
+      "bytes": 1994,
+      "archiveRelative": "public\\docs\\metrics.md"
+    },
+    {
+      "sha256": "9A823A35207D75DEFF6C4834BA550DCFC18AA5C0225FCC4AAF4F744008B270BD",
+      "bytes": 4310,
+      "archiveRelative": "public\\docs\\serial.md"
+    },
+    {
+      "sha256": "5D487A19D01CADFE28A0606D4878AA6BDA2CBAED677F9E08E7BF72ABE90E1E33",
+      "bytes": 2062,
+      "archiveRelative": "public\\docs\\troubleshooting.md"
+    },
+    {
+      "sha256": "7F47470D1C161CF4B23D778244A822AC7C5C0C25843B969854326583B64FC690",
+      "bytes": 9569,
+      "archiveRelative": "public\\docs\\vehicle-commissioning.md"
+    },
+    {
+      "sha256": "2337DCF92844D5BA185DE326F3367D62C239A1A667474081C7A71C3AFB06DA9C",
+      "bytes": 3698,
+      "archiveRelative": "public\\docs\\superpowers\\plans\\2026-10-14-live-tuning.md"
+    },
+    {
+      "sha256": "3BE1543B16C93B81EDBF1645F873D52EF368F81D42FEDBBA162C9CCB815AF5D9",
+      "bytes": 1042,
+      "archiveRelative": "public\\evidence\\README.md"
+    },
+    {
+      "sha256": "36D39AFB9B84EEDC8AD51161B28D0E10D3168004542A4247B13940D4408C21F8",
+      "bytes": 607,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-20261010-a-audit.json"
+    },
+    {
+      "sha256": "ABA839A9AB75C9F86EBB5A6A75B36E3005E69D91E898D6AF6C21422EFBFD2FFE",
+      "bytes": 365196,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-20261010-a.jsonl"
+    },
+    {
+      "sha256": "05657EF72790997D3468805EAFA4EA9D48F3775FDA1877CA60AC4FF1D14A5A5D",
+      "bytes": 5320,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-a-20261010-audit.json"
+    },
+    {
+      "sha256": "B22BD78116A282731F6746637F30DB3F3589587110E983D649F487C052508ACF",
+      "bytes": 232324,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-a-20261010.jsonl"
+    },
+    {
+      "sha256": "A503370711DB76B8B2265E6ABFC035CFA5A5C98B460FA5F54C508BFEF27EE18A",
+      "bytes": 4478,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-b-20261010-audit.json"
+    },
+    {
+      "sha256": "F939E4E7DE9E6F601136159C2DB1E0F2E8D6479D20878C567753DFC12D4A0C5B",
+      "bytes": 318690,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-b-20261010.jsonl"
+    },
+    {
+      "sha256": "C7E9FB07534BA47ADC45FFE9079926964914D0C24F6FDFEE2B838FD414613204",
+      "bytes": 12389,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-c-20261010-audit.json"
+    },
+    {
+      "sha256": "17E7F66615DAE2CA41B4F2DCA5FE812B6285841268640A2DF67B2F9F82070B20",
+      "bytes": 416819,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-c-20261010.jsonl"
+    },
+    {
+      "sha256": "FC08E5AC856B57B2F42AEEF662969031286F009C0FE43A49060ECC12FC5D16F8",
+      "bytes": 27163,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-d-20261010-audit.json"
+    },
+    {
+      "sha256": "95104E610DE1CD2710CA2D745AE078D0134801D5B294BF766F111C69CC967089",
+      "bytes": 771620,
+      "archiveRelative": "public\\evidence\\01_agh\\agnes-stage-d-20261010.jsonl"
+    },
+    {
+      "sha256": "0C8B9516E529F2451BEE2C478EEF175FA89C5363308E1B2EE6E13CC059F067EF",
+      "bytes": 224959,
+      "archiveRelative": "public\\evidence\\01_agh\\d2-m2-baseline.jsonl"
+    },
+    {
+      "sha256": "76A728E41B68D4294D1F907287FC91EFD138850FC9E0AF394A582550738424D5",
+      "bytes": 48429,
+      "archiveRelative": "public\\evidence\\01_agh\\d2-m2-conditional-integral.jsonl"
+    },
+    {
+      "sha256": "A4CE5DCEBE92C475662FA4A9911EB39ED9AF8FC199645A128E43082CC6643407",
+      "bytes": 421973,
+      "archiveRelative": "public\\evidence\\01_agh\\d2-t-baseline.jsonl"
+    },
+    {
+      "sha256": "85F84317382D90E7BAF217E8DCFF68B9229C3FAD63D91F272FE9FFB3CAF98307",
+      "bytes": 519502,
+      "archiveRelative": "public\\evidence\\01_agh\\d2-t-conditional-integral.jsonl"
+    },
+    {
+      "sha256": "1690151C50F86F0C9DD754916F14E2BC205BDE90FDF4A7616C8CF77DF4928D3B",
+      "bytes": 600142,
+      "archiveRelative": "public\\evidence\\01_agh\\d2-t-derivative-filter.jsonl"
+    },
+    {
+      "sha256": "7C0635163012E58C7EC47FECB761D7392367E3638049FB57197905801E82D2A6",
+      "bytes": 1752,
+      "archiveRelative": "public\\evidence\\01_agh\\README.md"
+    },
+    {
+      "sha256": "95F447C98932D4E0102659B4F3D605A49DF9DB5DAF0B074FB80F2F00E7C161DA",
+      "bytes": 21446,
+      "archiveRelative": "public\\evidence\\01_agh\\recovery-audit.json"
+    },
+    {
+      "sha256": "34F80F0266A9EAD2330D22B8BD5A86A77A7DAFB9E24E5862C2BC1638221C4AA6",
+      "bytes": 8701,
+      "archiveRelative": "public\\evidence\\01_agh\\session-audit.json"
+    },
+    {
+      "sha256": "30B234B471F9B0D957B0EEE6CBEE14FDAF3EDFA21672F6D7861A1155D60190DD",
+      "bytes": 8735,
+      "archiveRelative": "public\\evidence\\05_validation\\grid-v2.3-ki0.json"
+    },
+    {
+      "sha256": "174667F1D564C9352CE1E343EFD91231AECBED3EB7D5C79AB361B8F1F17085F7",
+      "bytes": 229,
+      "archiveRelative": "public\\evidence\\05_validation\\README.md"
+    },
+    {
+      "sha256": "4EFE05C3A1ACC2EABCB57C1FE045330A774D73EA7C5CFFB01E905B7A69115A28",
+      "bytes": 7945,
+      "archiveRelative": "public\\evidence\\05_validation\\report.md"
+    },
+    {
+      "sha256": "6B7D3164E78059E2409A3EF598A1742C82AAAE7D8B238B56EF3E01177A2FB063",
+      "bytes": 26238,
+      "archiveRelative": "public\\evidence\\05_validation\\stage-a-historical-diagnostics.json"
+    },
+    {
+      "sha256": "B10FFF1E74EE0D7166FD67A0B7228F5C567A6087CAC75E73EFCE0B195432FFED",
+      "bytes": 661797,
+      "archiveRelative": "public\\evidence\\05_validation\\stage-d2-method-exploration.json"
+    },
+    {
+      "sha256": "F6B88309D1AB73B4084F6056C093DED47BC12D3A9F0297F952C1EB5EB188FCB6",
+      "bytes": 20223,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\index.jsonl"
+    },
+    {
+      "sha256": "E04C1F13D2984758E1604C55B989722478DC0AE9EFE81BD4723411466B019493",
+      "bytes": 1712,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-47-55-409Z_d144a097_sim.csv"
+    },
+    {
+      "sha256": "084DE3EF82DEF8C0A315D7F45A3BB7E19409B04A8BEEB423C4245CDCEF982964",
+      "bytes": 2054,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-48-32-153Z_4ef64e0b_sim.csv"
+    },
+    {
+      "sha256": "7A01CA1531022A23158076ADBBFBBD10E49D8CD94EB5B221724024127A442B8E",
+      "bytes": 1753,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-49-06-919Z_8ddfd036_sim.csv"
+    },
+    {
+      "sha256": "9542F83B6FBF77511E8C9B3FF857E79C14805C41551D9A534CFDD5A04D095396",
+      "bytes": 1701,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-50-51-299Z_744ad2cf_sim.csv"
+    },
+    {
+      "sha256": "A662E086D87F1B8D750F9B9E7D6E7E445333634DE80090F68B10AEDE87328480",
+      "bytes": 1831,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-51-46-338Z_4dcf095e_sim.csv"
+    },
+    {
+      "sha256": "CB68D42F37AB76EA55DB45EB2AF32FA2B267C2DE8688ED92BAD8DD853DE5D989",
+      "bytes": 1703,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-52-22-850Z_1d2467f5_sim.csv"
+    },
+    {
+      "sha256": "CC4C3A897A6959076BF0BEB1FC4B74D0058C5F8AAE8EAB6F0A6495880EC80AB9",
+      "bytes": 1755,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-54-06-067Z_f590611d_sim.csv"
+    },
+    {
+      "sha256": "BE512E01A52539C62931E99E090472D696DE16C33DA37B0EC5E8A39EFE4C5236",
+      "bytes": 1745,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-54-36-176Z_24f8068a_sim.csv"
+    },
+    {
+      "sha256": "FDCE0A47729E9064AD82F240100D9E851B0F7832F1946AD99E8416036E61320C",
+      "bytes": 1723,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-55-06-188Z_85f53648_sim.csv"
+    },
+    {
+      "sha256": "8A28EF9F84916674AEE3CE182A3C326F7CF520C2BDF559DD07396F79151DFAAD",
+      "bytes": 1694,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-55-32-947Z_92308c8a_sim.csv"
+    },
+    {
+      "sha256": "476D4A9AC27505160C735B32C56B58D2938832B502076C94E2E0F4EC96A5338D",
+      "bytes": 1778,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-55-59-676Z_b639db09_sim.csv"
+    },
+    {
+      "sha256": "8E110B6F63D26CE08D147856B95C65834E7A6133263D99136EB3CDD513E31DAC",
+      "bytes": 1764,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-56-27-413Z_bca06ce4_sim.csv"
+    },
+    {
+      "sha256": "47AB624EAD2C5724AE026C6FE32506ABEE345A957771AD956058E376CA753B4F",
+      "bytes": 1720,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\run_2026-10-10T00-56-47-003Z_abebf807_sim.csv"
+    },
+    {
+      "sha256": "3C2946A7C282305FE314F1C76C0267EB0D04C8C3BB6A834F074FDFD9747C5350",
+      "bytes": 3270,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-20261010-a\\summary.json"
+    },
+    {
+      "sha256": "8249485668A71DC39BC4FA53D98C1D5A1810277803020C2BC10679D13F2C64AC",
+      "bytes": 33079,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "47AB624EAD2C5724AE026C6FE32506ABEE345A957771AD956058E376CA753B4F",
+      "bytes": 1720,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-41-55-706Z_e2af8700_sim.csv"
+    },
+    {
+      "sha256": "EA54DC69723C6A27A847BF90D08ECDEB2A3EB862D99DFF8998A9EAA94BDD87EE",
+      "bytes": 2089,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-01-825Z_cd0bfc7b_sim.csv"
+    },
+    {
+      "sha256": "3F4B24E51D2CD9C3D643529B8C6B51B991CA1107D85E529D7BDA80AB7CDD502F",
+      "bytes": 1784,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-07-113Z_de930530_sim.csv"
+    },
+    {
+      "sha256": "001AD8645D835DEBDB3B93253FFA1269867FCC65F16D6F09BE009FA3FE2D3DB7",
+      "bytes": 1759,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-19-950Z_7b2c856e_sim.csv"
+    },
+    {
+      "sha256": "0ED70769BDA314B42C2154ED0B21339FC137DD9E70C148560E72F5188C9983AB",
+      "bytes": 1785,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-27-031Z_dc7001ec_sim.csv"
+    },
+    {
+      "sha256": "07DFE4ADCEEACCF644621AFD660F24930E14B5CF85F62E05B67E4C47F99A524F",
+      "bytes": 1788,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-32-711Z_062c8ffe_sim.csv"
+    },
+    {
+      "sha256": "C6690D6B4B49A4209E5DFC3D57E4A95D0E2FECBE257BDB9D9BB0805A2624F165",
+      "bytes": 1779,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-42-159Z_e391dc9b_sim.csv"
+    },
+    {
+      "sha256": "7E40E8C148F54C878670674B7015684B7DC9E49978A127E3EA8818CD6095D30E",
+      "bytes": 1805,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-49-645Z_7c5d2198_sim.csv"
+    },
+    {
+      "sha256": "2405E3A174B1F449544967611CE1246902E47B92A4CD33140CCA7ABA06DC4DC2",
+      "bytes": 1776,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\run_2026-10-10T01-42-54-598Z_563f8dc6_sim.csv"
+    },
+    {
+      "sha256": "78D88C7E09572FE231FF699A0FCD9B3FCB72BBDFA10928DF1EE8C9943A74430B",
+      "bytes": 114116,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\search-traces.png"
+    },
+    {
+      "sha256": "023F550D2AD78AC8EFF04ED349283349387FF92F1B68F19A030FE08D318EF805",
+      "bytes": 26616,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\search-traces.svg"
+    },
+    {
+      "sha256": "9DA5CBCA10805C3F38179EF5B46107AE62CCE4FCFE08A49F1C900796804142F5",
+      "bytes": 3686,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-a-20261010\\summary.json"
+    },
+    {
+      "sha256": "FA80AE27298EDB2215CADCD80126DDC1E5DF2766DC3F3C25D4CB1BD8F2D94DFB",
+      "bytes": 26205,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "602BED0786E4FD59BEFD7A352925E49FE8429522B79CCB5EC3712F1E67A78E07",
+      "bytes": 1756,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\run_2026-10-10T07-35-21-155Z_458d5f55_sim.csv"
+    },
+    {
+      "sha256": "AAFF44A1FBFC18A6FACAC6CACEB0C52C122A5D5C0D0C131F40005CDFB5CF45AE",
+      "bytes": 2144,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\run_2026-10-10T07-35-27-237Z_23ad986e_sim.csv"
+    },
+    {
+      "sha256": "CF3E83955A653D4DD57EB7CC78AD4B753DF8899B0F28C51F495FA226002F4366",
+      "bytes": 1783,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\run_2026-10-10T07-36-04-666Z_7e8b131d_sim.csv"
+    },
+    {
+      "sha256": "6E18288972D40D50E9D50163F925D161E0A95C799DED4DE26002E67F8D28DCB3",
+      "bytes": 1768,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\run_2026-10-10T07-36-22-548Z_1f53ac49_sim.csv"
+    },
+    {
+      "sha256": "F6DD8D63CBAD5DFB63CDA06CB5C47895528469186B4B09D7C8EB5CAFD1651CDF",
+      "bytes": 1790,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\run_2026-10-10T07-36-37-757Z_ef0eb3d8_sim.csv"
+    },
+    {
+      "sha256": "591172D861A6AC12A7228800E85CF214C7DA1728336E68C36E586F86B25D647A",
+      "bytes": 1805,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\run_2026-10-10T07-37-09-081Z_9d8a4506_sim.csv"
+    },
+    {
+      "sha256": "CD8E0FDB40FC58D13E068818523F1D5D43BE3A0A80C9DCE6858ADA690A471917",
+      "bytes": 1781,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\run_2026-10-10T07-37-21-172Z_4cab2804_sim.csv"
+    },
+    {
+      "sha256": "91DED5CEA47BCEDD574494895BF869AA934BEFEA9E9DD9ECD3FF950AB8894B7A",
+      "bytes": 91768,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\search-traces.png"
+    },
+    {
+      "sha256": "1B758E25BF6966C8FD39F55C509A01A5006B25C97F6BFC52E41ACD22A8F47C99",
+      "bytes": 19929,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\search-traces.svg"
+    },
+    {
+      "sha256": "65D2674F1561D9F8E625F18FC4202CE4E9A2E48B0E09E929F98BA6A666348CCB",
+      "bytes": 5178,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-b-20261010\\summary.json"
+    },
+    {
+      "sha256": "8715792D3ED620593FF4BBBBA20C3ABED524931FE41EE31FA271BCDDE688E855",
+      "bytes": 44677,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "BC54DCC4D65ABD7E4FD68BCF5F6FA6FD1517E52647ACCB64B9AFB033C6D7151E",
+      "bytes": 1774,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-49-42-685Z_05b24872_sim.csv"
+    },
+    {
+      "sha256": "1FA0F870EB4641537B40E50DBF194BA10680AB623885E795B7C9397DC59C8CCA",
+      "bytes": 1793,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-50-58-520Z_2d5b800f_sim.csv"
+    },
+    {
+      "sha256": "F27A88CF395B839A16960FCA61AF9F43DFA53224C100991485581B20B58A1BD6",
+      "bytes": 1793,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-51-19-347Z_84218d6d_sim.csv"
+    },
+    {
+      "sha256": "599B679273DA225664C6DE133AB25CBAC9A4FE5FD699B36A69D1B38B0971AE43",
+      "bytes": 1786,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-53-06-996Z_32f5869d_sim.csv"
+    },
+    {
+      "sha256": "AF0D75C7C8B5C7160A9275DFFD92A220C4552D04B94617728385F662DD6ED3F4",
+      "bytes": 1782,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-53-14-591Z_6fa769ae_sim.csv"
+    },
+    {
+      "sha256": "32C4C899C19E5E556CC4A7DE0D996F5817DE2367C22A8E79C9D891FDA52F8ACC",
+      "bytes": 1786,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-53-36-113Z_24588fba_sim.csv"
+    },
+    {
+      "sha256": "3EDE95B47EB8BA27E68F3DA34FD1F82D19A8E86134D350B50018C8C18E2FEF2E",
+      "bytes": 1777,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-54-02-643Z_4792d344_sim.csv"
+    },
+    {
+      "sha256": "5EA526C6F26D401FD41DC6DF750917F47027DF8DA9E3452CA7F4D6483FEEF1B9",
+      "bytes": 1777,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-54-32-724Z_542e4d17_sim.csv"
+    },
+    {
+      "sha256": "3241758549EDDB1C5AF54CC891AA182EB4C1ACC37A0E8E0A06CF5390CF71A3A8",
+      "bytes": 1793,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\run_2026-10-10T07-54-55-232Z_15390781_sim.csv"
+    },
+    {
+      "sha256": "18B36D0DB129E398E2FD5D42B3774D1706D728E08D6F86DE6FA91AB9B76EDD3C",
+      "bytes": 82348,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\search-traces.png"
+    },
+    {
+      "sha256": "8CEACDFC2A4F95706CE2FF8C620FAB5EBDE4F670C62C91D99FA5AE226F0CE704",
+      "bytes": 19916,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\search-traces.svg"
+    },
+    {
+      "sha256": "7A1A43A2933EEB35E23C2059E2561382430A09F6FA022C0F0E7131847ECC2CB3",
+      "bytes": 10261,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-c-20261010\\summary.json"
+    },
+    {
+      "sha256": "1A6E9794F95A63D05C7688F9F199D20EF33E12C88A88447B6B1B9C17B4BFBB3C",
+      "bytes": 33734,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\index.jsonl"
+    },
+    {
+      "sha256": "6115F71D8D10E31FCF162316742590DE13BFB42AA25AB03635E969EC7DE09A62",
+      "bytes": 2137,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\run_2026-10-10T11-18-47-143Z_d920557e_sim.csv"
+    },
+    {
+      "sha256": "58BD491BF2EF1E8EE4DE34829857EFE9622DDD24EEE15D0781B9B7E0F1144800",
+      "bytes": 2156,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\run_2026-10-10T11-18-58-268Z_3cabb740_sim.csv"
+    },
+    {
+      "sha256": "52A347A7F3BAA7A6645B0AF7100A3A89EAC4204307158272F1B5ED7B85102945",
+      "bytes": 2106,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\run_2026-10-10T11-19-10-303Z_0d17c032_sim.csv"
+    },
+    {
+      "sha256": "CD23E4C08F42E854064F60865F67F067C700023D8A6DE21CF3C05B744F73D72E",
+      "bytes": 2112,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\run_2026-10-10T11-19-23-202Z_cd404d5e_sim.csv"
+    },
+    {
+      "sha256": "7E28C084F1B3BEB911C4BD8403971F3FF442DD31EBB0325309A5CAA16FFECB9F",
+      "bytes": 2137,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\run_2026-10-10T11-19-32-472Z_544c29ea_sim.csv"
+    },
+    {
+      "sha256": "87B38E0935B78192DA93EA736EADE1C4510A37E4B404A342BE247685C92FE22D",
+      "bytes": 2108,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\run_2026-10-10T11-19-48-255Z_119d538a_sim.csv"
+    },
+    {
+      "sha256": "C57423C86F2F4B32C0721930A4A223BFFEF2FA5DCB8C4829BB0A8DAFB46DEEBC",
+      "bytes": 12293,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-baseline-20261010-agent\\summary.json"
+    },
+    {
+      "sha256": "4D7C7992E80790D062F04071071D4041867DBAA7F3AF7C45585998FB424D811F",
+      "bytes": 34388,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\index.jsonl"
+    },
+    {
+      "sha256": "6115F71D8D10E31FCF162316742590DE13BFB42AA25AB03635E969EC7DE09A62",
+      "bytes": 2137,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\run_2026-10-10T11-21-01-468Z_81080c0d_sim.csv"
+    },
+    {
+      "sha256": "58BD491BF2EF1E8EE4DE34829857EFE9622DDD24EEE15D0781B9B7E0F1144800",
+      "bytes": 2156,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\run_2026-10-10T11-21-19-964Z_03bc646b_sim.csv"
+    },
+    {
+      "sha256": "52A347A7F3BAA7A6645B0AF7100A3A89EAC4204307158272F1B5ED7B85102945",
+      "bytes": 2106,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\run_2026-10-10T11-21-32-319Z_07089a56_sim.csv"
+    },
+    {
+      "sha256": "CD23E4C08F42E854064F60865F67F067C700023D8A6DE21CF3C05B744F73D72E",
+      "bytes": 2112,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\run_2026-10-10T11-21-52-190Z_11455e60_sim.csv"
+    },
+    {
+      "sha256": "7E28C084F1B3BEB911C4BD8403971F3FF442DD31EBB0325309A5CAA16FFECB9F",
+      "bytes": 2137,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\run_2026-10-10T11-22-21-565Z_e668f7ec_sim.csv"
+    },
+    {
+      "sha256": "87B38E0935B78192DA93EA736EADE1C4510A37E4B404A342BE247685C92FE22D",
+      "bytes": 2108,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\run_2026-10-10T11-22-32-326Z_1b7e849c_sim.csv"
+    },
+    {
+      "sha256": "5B9A801079AA2C1E63964F1A845CA3B183E81B62D9B2115BADC17005B9E61F3B",
+      "bytes": 12377,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-conditional-integral-20261010-agent\\summary.json"
+    },
+    {
+      "sha256": "6564DBBBC87964C66C389C334079EE5E0FD908186DE460E875EBD7460E7EE2B2",
+      "bytes": 34174,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\index.jsonl"
+    },
+    {
+      "sha256": "5A1C0A824A12023C6E20C51DCA17100E530B114A612DDD167459C27461796DFA",
+      "bytes": 2149,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\run_2026-10-10T11-23-09-899Z_c5222744_sim.csv"
+    },
+    {
+      "sha256": "76A8F91D7BF80C1316EC97B4BF94E27D5CB22FB759C41035CF734403B1BF8EBA",
+      "bytes": 2176,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\run_2026-10-10T11-23-29-763Z_9702404f_sim.csv"
+    },
+    {
+      "sha256": "356B7396C39C34274E6FAF09E43279499FBF57E9F35CF0C74DCBA660322076D3",
+      "bytes": 2127,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\run_2026-10-10T11-23-42-309Z_d0b43879_sim.csv"
+    },
+    {
+      "sha256": "7F1B26BEC068B30B576056F8933D3D320B1E7DEF117CA4D2AD3EE5AE8C3909B2",
+      "bytes": 2140,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\run_2026-10-10T11-23-54-338Z_2ea3c533_sim.csv"
+    },
+    {
+      "sha256": "A25491245A11EC154D3F41B81B404C50BA0248144372A85DEB469C8F8EA83CEB",
+      "bytes": 2159,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\run_2026-10-10T11-24-10-141Z_cdaca650_sim.csv"
+    },
+    {
+      "sha256": "8937B4C8D5E121A8205E17B3C93BAA26EC91ACE970A9BBB95EC58C651B9D4D9F",
+      "bytes": 2118,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\run_2026-10-10T11-24-19-937Z_a8493e36_sim.csv"
+    },
+    {
+      "sha256": "C1BBD549EE18CDB6FDF770AF5865C386D220E77632FA3FC162D2647C2FEB8735",
+      "bytes": 12347,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d-derivative-filter-20261010-agent\\summary.json"
+    },
+    {
+      "sha256": "303072296865B0E31CE14BDC0A3A058D45E3FCC5E0EFBCFCC69D409DD2800CA9",
+      "bytes": 19014,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-baseline-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "289529C78BA6E62AFB102105BA7135235144D9A4AA94E0457E5EF491220EADBC",
+      "bytes": 2247,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-baseline-20261010\\run_2026-10-10T14-47-43-066Z_78fffd6d_sim.csv"
+    },
+    {
+      "sha256": "9FABC72A5654A8452E7DA5D68B5E36D887A65F12C13D19E5B93A43F67E99D28D",
+      "bytes": 2018,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-baseline-20261010\\run_2026-10-10T14-48-39-916Z_ca8fb238_sim.csv"
+    },
+    {
+      "sha256": "BC8E1FD26D68D3C335E96688ACF65E3B7FC6F4566D203CE3913154E737B72A82",
+      "bytes": 2257,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-baseline-20261010\\run_2026-10-10T14-49-03-092Z_8bb8c054_sim.csv"
+    },
+    {
+      "sha256": "BF96297C4C934F9D05272BEFF340CE9CADAE3D9192C7C675BF348A81DFC44D66",
+      "bytes": 1999,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-baseline-20261010\\run_2026-10-10T14-49-13-160Z_9af0a91b_sim.csv"
+    },
+    {
+      "sha256": "AD4BA92FBCD746A23386B981EA65FCCA09ED4E36A2984A0541525EAABF69788B",
+      "bytes": 6000,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-baseline-20261010\\summary.json"
+    },
+    {
+      "sha256": "14C0AA86898AD529F288770829FCD8B60E9146699A1DF400CD78A981430213E9",
+      "bytes": 19610,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-conditional-integral-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "59ABEB929464C227D24B4149B1D27680D09F8080FC6729C3CC7348BBFB3C8EEC",
+      "bytes": 2166,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-conditional-integral-20261010\\run_2026-10-10T14-54-51-485Z_26b05105_sim.csv"
+    },
+    {
+      "sha256": "2AE4DDFBA7AFCD02AC105589554CE6C4DB8F098D15B58DE4A1BE3D2E3B132981",
+      "bytes": 2014,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-conditional-integral-20261010\\run_2026-10-10T14-54-57-391Z_beb2f681_sim.csv"
+    },
+    {
+      "sha256": "CCF4816EB6D54ACBA31420B28EF4E4C11CAAC732F04430E373644CB5F9490B5C",
+      "bytes": 2186,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-conditional-integral-20261010\\run_2026-10-10T14-55-13-173Z_ad0f62f5_sim.csv"
+    },
+    {
+      "sha256": "A4163D03E55AC3363BB61B3699DD5D8C7532EE8A1F0A1E1FB06F9E5385E853C8",
+      "bytes": 2009,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-conditional-integral-20261010\\run_2026-10-10T14-55-20-373Z_3a9a5855_sim.csv"
+    },
+    {
+      "sha256": "4ADB6F0CA837D6957C773FE2F3B9E4F3C8F41BF13E65D2EE0D8C3378A9E391B8",
+      "bytes": 6333,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-m2-conditional-integral-20261010\\summary.json"
+    },
+    {
+      "sha256": "95021E3B4838DC7D114403354B8C2D96B3DCBF8111E0A1CC7EC383665C066BBA",
+      "bytes": 72020,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "0549B7FDA2FA8466F40DC9DD2CCFB8B2F47477864FA4E3F4CA67D4A113105A99",
+      "bytes": 1785,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-05-08-885Z_9ba1a42e_sim.csv"
+    },
+    {
+      "sha256": "BC54DCC4D65ABD7E4FD68BCF5F6FA6FD1517E52647ACCB64B9AFB033C6D7151E",
+      "bytes": 1774,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-05-26-128Z_e6d1b256_sim.csv"
+    },
+    {
+      "sha256": "F27A88CF395B839A16960FCA61AF9F43DFA53224C100991485581B20B58A1BD6",
+      "bytes": 1793,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-05-42-411Z_03a9d7b7_sim.csv"
+    },
+    {
+      "sha256": "CE036A4696CD6CF79309E8620A3D6A9F7D40ADD6680C37ECEFDE9F2AB4CD70A3",
+      "bytes": 2096,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-05-55-810Z_da4ddb8f_sim.csv"
+    },
+    {
+      "sha256": "599B679273DA225664C6DE133AB25CBAC9A4FE5FD699B36A69D1B38B0971AE43",
+      "bytes": 1786,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-06-17-923Z_963819e4_sim.csv"
+    },
+    {
+      "sha256": "B41AF75F1FA82CF2AA4D5930342722A276C0C5C6F66D7A695D90BD2BB9588E97",
+      "bytes": 1786,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-06-39-632Z_2840c3d5_sim.csv"
+    },
+    {
+      "sha256": "AF0D75C7C8B5C7160A9275DFFD92A220C4552D04B94617728385F662DD6ED3F4",
+      "bytes": 1782,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-07-07-460Z_347b2c17_sim.csv"
+    },
+    {
+      "sha256": "32C4C899C19E5E556CC4A7DE0D996F5817DE2367C22A8E79C9D891FDA52F8ACC",
+      "bytes": 1786,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-08-25-480Z_e60f4b18_sim.csv"
+    },
+    {
+      "sha256": "3EDE95B47EB8BA27E68F3DA34FD1F82D19A8E86134D350B50018C8C18E2FEF2E",
+      "bytes": 1777,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-09-06-663Z_eb0ce1ac_sim.csv"
+    },
+    {
+      "sha256": "5EA526C6F26D401FD41DC6DF750917F47027DF8DA9E3452CA7F4D6483FEEF1B9",
+      "bytes": 1777,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-09-18-129Z_29c56a29_sim.csv"
+    },
+    {
+      "sha256": "3241758549EDDB1C5AF54CC891AA182EB4C1ACC37A0E8E0A06CF5390CF71A3A8",
+      "bytes": 1793,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-09-25-018Z_b0938869_sim.csv"
+    },
+    {
+      "sha256": "749E5BCB0E664917CA4B733E3E4EC1A4ACFA7C1A33673234054F29B2864A231A",
+      "bytes": 1805,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\run_2026-10-10T14-09-40-946Z_6ddba350_sim.csv"
+    },
+    {
+      "sha256": "60D459357B1DAEB1C2BD5B5900F9FE4F8EBE0EBC79FA5CE7D42E9511A8085B2E",
+      "bytes": 14715,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-baseline-20261010\\summary.json"
+    },
+    {
+      "sha256": "1FE280B247B041AA448ACEC74AB973F1D7ABFB1C48BEEB63A3CEDD059075DF86",
+      "bytes": 97974,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "0549B7FDA2FA8466F40DC9DD2CCFB8B2F47477864FA4E3F4CA67D4A113105A99",
+      "bytes": 1785,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-14-06-446Z_fb78be81_sim.csv"
+    },
+    {
+      "sha256": "5DCABC61318ABC80DD6EBF5B59940C394678D99D5B5B8E60685B095A38B85B68",
+      "bytes": 1775,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-14-26-406Z_2f8279c7_sim.csv"
+    },
+    {
+      "sha256": "599B679273DA225664C6DE133AB25CBAC9A4FE5FD699B36A69D1B38B0971AE43",
+      "bytes": 1786,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-14-46-054Z_dcc99cf9_sim.csv"
+    },
+    {
+      "sha256": "BC54DCC4D65ABD7E4FD68BCF5F6FA6FD1517E52647ACCB64B9AFB033C6D7151E",
+      "bytes": 1774,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-15-13-239Z_4888d546_sim.csv"
+    },
+    {
+      "sha256": "1ADB688CC3F990F24D5305BDEEB8E9212769E85BFF10C526E4D7D1FC95719B91",
+      "bytes": 1695,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-15-43-780Z_874b3d7d_sim.csv"
+    },
+    {
+      "sha256": "CE036A4696CD6CF79309E8620A3D6A9F7D40ADD6680C37ECEFDE9F2AB4CD70A3",
+      "bytes": 2096,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-16-18-702Z_48635fe0_sim.csv"
+    },
+    {
+      "sha256": "99B1D8F82594D095F7DE646E2ABA84008F62E4B801D4CA9C18FBE94740A96DF3",
+      "bytes": 2103,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-16-29-849Z_f39b0a91_sim.csv"
+    },
+    {
+      "sha256": "7193E7C352A3729A5A688D320B43C5C3310F43DCE9FDB0E37BA023E30F144595",
+      "bytes": 2091,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-16-40-203Z_83062841_sim.csv"
+    },
+    {
+      "sha256": "5888FFEA09BC8BB7CBAA88EDE072AE4E7FF5B780D080AA49D1393B11FA54AD01",
+      "bytes": 2076,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-17-16-685Z_71436726_sim.csv"
+    },
+    {
+      "sha256": "8C7CC8F8B52079A8BE3B1C3193F9FD9F68AF22B7FD27AC10E4FC3349ABE0CB63",
+      "bytes": 1791,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-17-46-424Z_8c7c8c81_sim.csv"
+    },
+    {
+      "sha256": "AF0D75C7C8B5C7160A9275DFFD92A220C4552D04B94617728385F662DD6ED3F4",
+      "bytes": 1782,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-18-36-103Z_be859294_sim.csv"
+    },
+    {
+      "sha256": "32C4C899C19E5E556CC4A7DE0D996F5817DE2367C22A8E79C9D891FDA52F8ACC",
+      "bytes": 1786,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-18-44-063Z_f1f5eced_sim.csv"
+    },
+    {
+      "sha256": "3EDE95B47EB8BA27E68F3DA34FD1F82D19A8E86134D350B50018C8C18E2FEF2E",
+      "bytes": 1777,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-19-03-061Z_50c6dcad_sim.csv"
+    },
+    {
+      "sha256": "5EA526C6F26D401FD41DC6DF750917F47027DF8DA9E3452CA7F4D6483FEEF1B9",
+      "bytes": 1777,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-19-23-705Z_6a403974_sim.csv"
+    },
+    {
+      "sha256": "3241758549EDDB1C5AF54CC891AA182EB4C1ACC37A0E8E0A06CF5390CF71A3A8",
+      "bytes": 1793,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-19-53-713Z_ff8b1cb2_sim.csv"
+    },
+    {
+      "sha256": "749E5BCB0E664917CA4B733E3E4EC1A4ACFA7C1A33673234054F29B2864A231A",
+      "bytes": 1805,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\run_2026-10-10T14-20-03-901Z_d85edb1b_sim.csv"
+    },
+    {
+      "sha256": "1A78A47C15A71EC814FE53D70E8CC66A2191423FE6E2EB334C107ED06A3EBE4F",
+      "bytes": 14813,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-conditional-integral-20261010\\summary.json"
+    },
+    {
+      "sha256": "9049A82AF90017D5DDC9BDF56EE5A4AA7E4BF6DFA25A8C3E6D7052A967D54A9F",
+      "bytes": 108155,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\index.jsonl"
+    },
+    {
+      "sha256": "3ABB0F83C55D7005443C6CA242490E68583DDEE92E242EBBC8DBC468F09AD7CA",
+      "bytes": 1754,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-28-32-168Z_e6d532e4_sim.csv"
+    },
+    {
+      "sha256": "A2D35791055340083D7EAA81E63547306D66CA3C221687F947224FD26D8195C4",
+      "bytes": 1788,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-28-44-789Z_ced6bda3_sim.csv"
+    },
+    {
+      "sha256": "4068699A81B68485324BDEA4C285FD96AAE4FD628360821B35BAF03C714C73B2",
+      "bytes": 1694,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-28-58-894Z_c244d9f5_sim.csv"
+    },
+    {
+      "sha256": "BCD44A990A3100537435A69D66042707B669021569BBB377F155C5FA4E1910C4",
+      "bytes": 2093,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-29-09-807Z_bdd6990c_sim.csv"
+    },
+    {
+      "sha256": "558F8C119FB76E41755C59801AF076195228D4D8670AFFD19002FC6F22DF2F27",
+      "bytes": 1782,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-29-20-580Z_93a6bd25_sim.csv"
+    },
+    {
+      "sha256": "0EA51DC0E289FC3797E473A930FE591A76B6E1CCD6AC55FF61C9EFDD91965F3C",
+      "bytes": 2088,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-29-30-681Z_5286518f_sim.csv"
+    },
+    {
+      "sha256": "D8BA637EC3016089ABEB917AF2684A732B0E0143F7856852125F873C822852DC",
+      "bytes": 2101,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-30-06-182Z_b2bb2348_sim.csv"
+    },
+    {
+      "sha256": "75810550188603DA6339CFC6F6E452DD0F65576B0F59A0A5B77D44E40DB27EE8",
+      "bytes": 2073,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-30-36-271Z_1fc31170_sim.csv"
+    },
+    {
+      "sha256": "B9382A213784CDD22C7C6BD61741C849F34A695D4BBC19CE974D67936C9F606C",
+      "bytes": 2089,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-31-00-786Z_c2b52045_sim.csv"
+    },
+    {
+      "sha256": "719F18EDAE68B8A11E36234383E0A6285FED590B7A6B0AEAB3F1168F5930317A",
+      "bytes": 2162,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-31-27-799Z_f0a40a83_sim.csv"
+    },
+    {
+      "sha256": "3691C70966A644ED445CECA9094758D6688A130EBF0266D609CA8D0D12811927",
+      "bytes": 2154,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-31-37-649Z_6ca846a6_sim.csv"
+    },
+    {
+      "sha256": "D45206CFFB7C14F01F809126AE0224D8DFA0B5D3EB114177CE95D5104135E1C0",
+      "bytes": 2109,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-31-51-672Z_6b7fdb24_sim.csv"
+    },
+    {
+      "sha256": "6B52DFF2070B01CBE02964E323585A4D4C570FAF6DFE2BAF1BE8684169355DED",
+      "bytes": 1788,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-32-32-426Z_b47550a7_sim.csv"
+    },
+    {
+      "sha256": "D6E1D9E1C3BF54B977EAAED580FCB970349595C524461599C093F599EA88D76B",
+      "bytes": 1761,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-32-55-911Z_d68b3247_sim.csv"
+    },
+    {
+      "sha256": "9F3997EC1FD8007FAF5456075E597723B1F2DFB76B343EEF78B7F1F75A9A8AA5",
+      "bytes": 1778,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-33-16-320Z_ddd0ffb7_sim.csv"
+    },
+    {
+      "sha256": "9B3B5B70B91395E0D23B2DD0C81733C33E1463F75025B0A9558F7BF894A23F0A",
+      "bytes": 1791,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-33-37-890Z_71bd484a_sim.csv"
+    },
+    {
+      "sha256": "4C7DBF36B6432FD0009A596BC80B65CD1BB2745F70B487351A2EB17EAF8BB6CD",
+      "bytes": 1780,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-34-00-712Z_9fef5b46_sim.csv"
+    },
+    {
+      "sha256": "753A548234C3C650C13477DA0A8F4D187ACAD2A4065EDFE82FDD514A2A5A0D02",
+      "bytes": 1799,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\run_2026-10-10T14-34-13-618Z_240851de_sim.csv"
+    },
+    {
+      "sha256": "3CCE7F0EDF8277C26A4E090A4510B1AD2BFFD3394A19DE72C0DB5782EB34F966",
+      "bytes": 14776,
+      "archiveRelative": "public\\evidence\\05_validation\\agnes-stage-d2-t-derivative-filter-20261010\\summary.json"
+    },
+    {
+      "sha256": "312FDCF17920F549B2E401883FB6A6249E5554A4F523AC8CFAACC59FF8564F7F",
+      "bytes": 117357,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\abc-validation-diagnostics.png"
+    },
+    {
+      "sha256": "92A37E8FD0773AA5C30ABA3EEC19128AB799B7F1C68F830A26B31A6893CF8607",
+      "bytes": 28716,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\abc-validation-diagnostics.svg"
+    },
+    {
+      "sha256": "99D3EB2593A7FC5C4E67E0CB48DF225B69C802C645696666CA68B85A8925B225",
+      "bytes": 44936,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\campaign-validation-scorecard.png"
+    },
+    {
+      "sha256": "ADC3A092A0C7851449924DAD1756CE80D0E5A48B7CAAB2E5BDC60B56036842DB",
+      "bytes": 10776,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\campaign-validation-scorecard.svg"
+    },
+    {
+      "sha256": "D8B0F109BFC2A5D1CE8BDAB9A343F226099AAF1B80F8148A8562960F9B639844",
+      "bytes": 56170,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-m2-integral-saturation.png"
+    },
+    {
+      "sha256": "4FF62E379DBFB3BFF3869BA8DBADC5BA17FBDEE2449BB926E7775FDD77F0AF9B",
+      "bytes": 14942,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-m2-integral-saturation.svg"
+    },
+    {
+      "sha256": "5F70DBBE3FAAEF4B13E883737B133CE9CA74F7C58E59FBBAC259058CC69EE935",
+      "bytes": 42821,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-m2-paired-metrics.png"
+    },
+    {
+      "sha256": "0018DA82FB12721423CF339E2728C05F14AE21CF89314432E57342F37A599FAF",
+      "bytes": 9187,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-m2-paired-metrics.svg"
+    },
+    {
+      "sha256": "77B5CF5694A73DE19467B3389ACF76FF79DB394B52AC3A459B9B0205742232A0",
+      "bytes": 63440,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-m2-response-traces.png"
+    },
+    {
+      "sha256": "F2147A178F724917A50E5809620B8AD233383123184637172DBE74BE2769A48F",
+      "bytes": 15382,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-m2-response-traces.svg"
+    },
+    {
+      "sha256": "782B00A9603410D880E53E8F971818FB75DC92CBA33E35640DE1C51C238767C1",
+      "bytes": 60999,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-method-exploration.png"
+    },
+    {
+      "sha256": "32A51CC9D39F31DDA346400A91971E702F1E215E5579D2DB075C59648A1DAC01",
+      "bytes": 11112,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-method-exploration.svg"
+    },
+    {
+      "sha256": "2E8C40A452089C6D984F3F7B7B703F79511BBCD8EFA4D69758A8AABDF7B383AB",
+      "bytes": 134344,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-t-pressure-diagnostics.png"
+    },
+    {
+      "sha256": "9433D2B8B46D3C28516355205D91AEDE0F9EFA8C457FEAE364639E611981EAD3",
+      "bytes": 42545,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-t-pressure-diagnostics.svg"
+    },
+    {
+      "sha256": "ABBC15332E1D28671631269B2F66C92CCA63EDB226B78458D884F9A7020A7ED7",
+      "bytes": 82292,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-t-search-trajectories.png"
+    },
+    {
+      "sha256": "7566C7FADC4D0853816394A0FDC8DF8DDA02D72897D45A09683CFC3C383183EA",
+      "bytes": 16804,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\d2-t-search-trajectories.svg"
+    },
+    {
+      "sha256": "B0B106E40EE2EDEC69E1219949E5F095ED5300D4A680DE3C99E504711EF0863E",
+      "bytes": 63658,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\early-search-trajectories.png"
+    },
+    {
+      "sha256": "3C30D27F2B32A6DB1A325A8FDFE943ED168AA15876CE7A1491D6727DE0F7ABF7",
+      "bytes": 11982,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\early-search-trajectories.svg"
+    },
+    {
+      "sha256": "F046E277D6FB29093CBD9A2178D8E9D4894481AFA24B398FC23A03ED502B0B88",
+      "bytes": 65170,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\grid-v23-ki0-heatmap.png"
+    },
+    {
+      "sha256": "375A633C232AA39248527BBBF50AD475D31DB136465F33D054312A6BF3DAC58B",
+      "bytes": 12109,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\grid-v23-ki0-heatmap.svg"
+    },
+    {
+      "sha256": "CEA9B9B35450840B063B2D096D701FF5109EA1C46F5300E5B444C9CCD2070F89",
+      "bytes": 7059,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\README.md"
+    },
+    {
+      "sha256": "0CC612D67E10AA43DB5079D959D76E144DEFCAE0261B41E06037B2D8ABC37D48",
+      "bytes": 43900,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\selftest-v23-outcomes.png"
+    },
+    {
+      "sha256": "871C05B5AFCBCE28A3C99F402ABF7EF7D8A9440D7ECA4A03E4E50B3F2C1B1C4A",
+      "bytes": 4793,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\selftest-v23-outcomes.svg"
+    },
+    {
+      "sha256": "EB3EAFE81C479F8B517D0CA8BD95AA0E8328C2F9C021408367E869BE31F35F49",
+      "bytes": 60696,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\stage-d-criterion-breakdown.png"
+    },
+    {
+      "sha256": "B659706D102E1B2B8059E8CC1C4A0A0D8082A047B95D0BAD7F073C6E1521874A",
+      "bytes": 9174,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\stage-d-criterion-breakdown.svg"
+    },
+    {
+      "sha256": "4BF0C4E330DAA652F26D77C9739FDE713CC1C291929B178F0892478A35DA1943",
+      "bytes": 4573,
+      "archiveRelative": "public\\evidence\\05_validation\\figures\\verification.json"
+    },
+    {
+      "sha256": "A115A0A61E79B7945B527F19183345B3F6DB466ADEDE44AC32AD29FFAE084FAF",
+      "bytes": 596,
+      "archiveRelative": "public\\evidence\\06_testcases\\README.md"
+    },
+    {
+      "sha256": "8253F96B8F4A8532CF6DC4CD85FF3466D0DE2C215657078CCB984DABDCD71367",
+      "bytes": 7682,
+      "archiveRelative": "public\\evidence\\06_testcases\\selftest-stage-b.json"
+    },
+    {
+      "sha256": "3E1EAB786E8998A2D11FEB7533F00E7C3130B9257B62ECB2B44467C71E42A57B",
+      "bytes": 7718,
+      "archiveRelative": "public\\evidence\\06_testcases\\selftest-stage-c.json"
+    },
+    {
+      "sha256": "3FF6BCF04DEFB26015FDBAF56A8F0BABD000EE23D8606F8B063A651BA742217B",
+      "bytes": 6698,
+      "archiveRelative": "public\\evidence\\06_testcases\\selftest-v2.1.json"
+    },
+    {
+      "sha256": "A67206941131D276D6F3DAD3CCC15EEFDB33F8E117DFCBB4DAA21949CEB5FAFB",
+      "bytes": 7736,
+      "archiveRelative": "public\\evidence\\06_testcases\\selftest-v2.3.json"
+    },
+    {
+      "sha256": "B7C61D6B890A42849375B902871E3C11C7EDE1C1A09F06ECC5B79DB436ECFC09",
+      "bytes": 336,
+      "archiveRelative": "public\\evidence\\06_testcases\\live-20261014\\c-tests.txt"
+    },
+    {
+      "sha256": "32E32BCA432350B380FE462B3D1297F521A05A287A7DFC3D7FEF4F45D26A491E",
+      "bytes": 5232,
+      "archiveRelative": "public\\evidence\\06_testcases\\live-20261014\\independent-check.txt"
+    },
+    {
+      "sha256": "A81358C59069B9C724F8BADC455F581B1210557FBB94151637B729207AAC1F09",
+      "bytes": 421,
+      "archiveRelative": "public\\evidence\\06_testcases\\live-20261014\\keil-build.txt"
+    },
+    {
+      "sha256": "7512632FC2F2FB9879731D5C7ECFEF9F36EC2DDFB5340B799CEE857B31271C06",
+      "bytes": 10370,
+      "archiveRelative": "public\\evidence\\06_testcases\\live-20261014\\npm-test.txt"
+    },
+    {
+      "sha256": "8253F96B8F4A8532CF6DC4CD85FF3466D0DE2C215657078CCB984DABDCD71367",
+      "bytes": 7682,
+      "archiveRelative": "public\\evidence\\06_testcases\\live-20261014\\selftest.json"
+    },
+    {
+      "sha256": "BF3940A50EFB0E6DEBDA369F9BCCF2B4AEC29E44F363D279D10C954E5AB8ECE5",
+      "bytes": 4218,
+      "archiveRelative": "public\\evidence\\06_testcases\\live-20261014\\verification.json"
+    },
+    {
+      "sha256": "AB2F445E194B8BAAB0B494DA5292B8CCC9E7CB83E6AF8C2FD68DBF0B4FB5D240",
+      "bytes": 5737,
+      "archiveRelative": "public\\evidence\\06_testcases\\offline-serial-20261010\\npm-test.txt"
+    },
+    {
+      "sha256": "8253F96B8F4A8532CF6DC4CD85FF3466D0DE2C215657078CCB984DABDCD71367",
+      "bytes": 7682,
+      "archiveRelative": "public\\evidence\\06_testcases\\offline-serial-20261010\\selftest.json"
+    },
+    {
+      "sha256": "628B002EA7A5DE6DC97F44BDE29FDE69567B7403C523F82878ACDA2D13E482EE",
+      "bytes": 701,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\agh-runtime-identity.json"
+    },
+    {
+      "sha256": "72394AF0F986D824155CB54AEEE50588B4AE3DB3A84E952829A3895F30234B00",
+      "bytes": 189,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\doctor-daemon.json"
+    },
+    {
+      "sha256": "90F6606D26ECFE5FD9E2A33E05D809C2AD1C371FFEAE3319752439A89E7999F9",
+      "bytes": 413,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\doctor-platform.json"
+    },
+    {
+      "sha256": "56CDA73101AC22247F3C385C3317833F572B271508E8744C7AC7E62B0EA61330",
+      "bytes": 388,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\doctor-profile.json"
+    },
+    {
+      "sha256": "92AA46C90F87C51585115732BF14E4002A2E237DB0391DEB6ADE691858218A0F",
+      "bytes": 250,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\doctor-storage.json"
+    },
+    {
+      "sha256": "6677686CC553C2310DAA172CEDB3B7A4A061B9F364A8EA34A32A03C2D6A6A310",
+      "bytes": 5736,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\npm-test.txt"
+    },
+    {
+      "sha256": "4138B9D38A0726C50C07B8E4F3268CB6FAB17D9EA2D6F8845A79FA00EF5D9938",
+      "bytes": 1894,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\preflight.json"
+    },
+    {
+      "sha256": "8253F96B8F4A8532CF6DC4CD85FF3466D0DE2C215657078CCB984DABDCD71367",
+      "bytes": 7682,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\selftest.json"
+    },
+    {
+      "sha256": "CC70CA17655908FE152FF4CEF21BE42BB5D96CA9D0FBFB783099ED99FB9A4617",
+      "bytes": 5780,
+      "archiveRelative": "public\\evidence\\06_testcases\\stage-d2-20261010\\wsl-npm-test.txt"
+    },
+    {
+      "sha256": "0C23FB3B1D58E5AC7C5070BABA0055E39837776DBFA7740BB4C51D9277ADA09F",
+      "bytes": 5071,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\README.md"
+    },
+    {
+      "sha256": "5C476750C1D63B0C6A6D92C11EDF92E461D604090A4DCF5809FF848292FC66A2",
+      "bytes": 4974,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\07-证据有效性与探针缺陷.md"
+    },
+    {
+      "sha256": "AFBBB468FBCF0F103B59CFDA67E3819C22F40A4CA8AD8E7F8E5F7AF43792160D",
+      "bytes": 13872,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\index.jsonl"
+    },
+    {
+      "sha256": "A3F1971296A531AA0208FDD9D97D9955D907ECE70FFEEAE6ACA68C79BFA3F5FF",
+      "bytes": 774,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\01-阶段1-只读读回\\inspect-阶段3收尾.json"
+    },
+    {
+      "sha256": "2308E72688BD616B75A212A63219ED22837E41F15EA0EFC6B8F263D7444ACA09",
+      "bytes": 1095,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\01-阶段1-只读读回\\inspect-首次成功.json"
+    },
+    {
+      "sha256": "66ABF2B457BAFAD3CFBB6EFDA69A0815A8BD652AAA58B1DD9520982A7A93AD2B",
+      "bytes": 697,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\01-阶段1-只读读回\\inspect-重启后干净通过.json"
+    },
+    {
+      "sha256": "74D56BA6938D6CAEF743E765A22E2E011CB16AE5F463B76E44931206EBF474C7",
+      "bytes": 924,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\02-阶段3-写参回读\\set-AngleKd-5-复原.json"
+    },
+    {
+      "sha256": "CE48884AD1BB29800515719FCCE259C085311089054811E70454F787F8ED2F3F",
+      "bytes": 929,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\02-阶段3-写参回读\\set-AngleKd-6.json"
+    },
+    {
+      "sha256": "0CE6C356445891F1610065C7002FA6BB0B86978F2A59195FFDADC50BECC99296",
+      "bytes": 846,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\02-阶段3-写参回读\\set-AngleKd-99-被主机拦截.json"
+    },
+    {
+      "sha256": "2810E3F572A5CC1845BFEC4E82A7C45FAC935FC3CA54BA55E1B34481403CF606",
+      "bytes": 995,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\03-阶段4a-看门狗与门槛\\4a1-倒地时Start被拒.json"
+    },
+    {
+      "sha256": "668A7567087530FB84E3E6587AC89463E8E4A601512E3837DC3D9530E98A10E6",
+      "bytes": 2280,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\03-阶段4a-看门狗与门槛\\4a2-启动后不发心跳.json"
+    },
+    {
+      "sha256": "9CBEDC30847C06EEF2DDC903509AD45119E2302CD3D09EEEB2E92A8EA6D6A197",
+      "bytes": 927,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\04-阶段4a-K1急停\\k1-停机后只读核对.json"
+    },
+    {
+      "sha256": "765174FD832DC37B0032B3527A7481EA185470D8123FD4BD8F0F24444C40750E",
+      "bytes": 2411,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\04-阶段4a-K1急停\\k1-主机start会话.json"
+    },
+    {
+      "sha256": "19E04D121D63ADC0F750849DCB6CE59EE6C654A6DE2B68E5558D7300A824A1A7",
+      "bytes": 2958,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\05-阶段3b-固件错误路径\\T1-越界拒绝.jsonl"
+    },
+    {
+      "sha256": "8AC2C6FB63D4551A84990B92DBA8A16DB0AE66632401740716C53568BCC40882",
+      "bytes": 3588,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\05-阶段3b-固件错误路径\\T2-未知与格式错误.jsonl"
+    },
+    {
+      "sha256": "0442644C97217EDEC12125BFB391F5292078EB6FD5A6F430460BACA3B625CAB1",
+      "bytes": 3445,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\05-阶段3b-固件错误路径\\T3-复原AngleKp.jsonl"
+    },
+    {
+      "sha256": "D36A93DF41A7EDD14D6FBC3D4EBA9B99AA607B969F3BFF20409D2D134220F4E1",
+      "bytes": 5765,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\05-阶段3b-固件错误路径\\T3-T5-坏帧与容错.jsonl"
+    },
+    {
+      "sha256": "23087B9C759BD124C889303E4ED6A4F58DD5D8B9D39F1358BE0FC1683F9FB640",
+      "bytes": 3315,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\05-阶段3b-固件错误路径\\T4-Zero语义.jsonl"
+    },
+    {
+      "sha256": "871608B31A2882CEF9C3484886148F59BF1F2D0D2672D76188C5DB285C600A09",
+      "bytes": 2851,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\06-阶段时基\\T6-设备时基.md"
+    },
+    {
+      "sha256": "3F03C9945FBC27E7B2FD66AA3F66E5D180B72B51A79206BBDE67B684A77990EA",
+      "bytes": 925,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\06-阶段时基\\tick-samples.csv"
+    },
+    {
+      "sha256": "8D731C50061440171BA72E992EFA1410F806FECECA768263E225501702F5F847",
+      "bytes": 5309,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\06-阶段时基\\tick-summary.jsonl"
+    },
+    {
+      "sha256": "CD4879CBB09B344CBAA5A053B754C35B95B84834FADC051CED74F6855B030D32",
+      "bytes": 3120,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E1-tilt故障清除条件-判定实验.json"
+    },
+    {
+      "sha256": "BA2C491D7203E947CB53995EBDF483765D6DC640A03E184E2218EFE9538E7BF9",
+      "bytes": 601,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E1-tiltclear.jsonl"
+    },
+    {
+      "sha256": "CB0350B2F286E65D823D41406497A1E07E4011320918863583214BD5603B0C71",
+      "bytes": 3511,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E1b-stop-clears-fault.jsonl"
+    },
+    {
+      "sha256": "67EED293F0D0AA5B2616A162A2B673C38F9292E58F59F6EA1BD83E53D75E2963",
+      "bytes": 227,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E2-busy.jsonl"
+    },
+    {
+      "sha256": "1A2BE249869AA98E6919F1DC6BA2826101F399DD6CF61BF5BF95C3556D2098AF",
+      "bytes": 2617,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E2b-复原AngleKp.jsonl"
+    },
+    {
+      "sha256": "E76498B36C0FB079D914A0EF08AE27E8D4775DAB3486D2AD48995C3FFF028FBC",
+      "bytes": 3714,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E3-cleanup.jsonl"
+    },
+    {
+      "sha256": "5ACE0A321B335D5A19D99CE4DEEFAF4B2EC7FD28308660E8F36D11518B0F6B1E",
+      "bytes": 524,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E3-run-baseline.csv"
+    },
+    {
+      "sha256": "EDA911E179DDF55EB6FC0C10DFF9574932347DB320987C94989CACB053A64DB3",
+      "bytes": 746,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E3-run-baseline.jsonl"
+    },
+    {
+      "sha256": "E1DB732D8D5553DA7E4708CA02932FD13F84EF0B772C55B9234D39C05E41FF39",
+      "bytes": 304,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E4-watchdog.jsonl"
+    },
+    {
+      "sha256": "BFA532CB4592B9B98D2CBEAB3985E1DC9BEFB86F5F8639DC980992D113919610",
+      "bytes": 4108,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E5-cleanup.jsonl"
+    },
+    {
+      "sha256": "B8062953B080CFF5D7114669AC523B932027EE01A5A5ABA618DCAE2126B7DCFA",
+      "bytes": 235,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E5-k1.jsonl"
+    },
+    {
+      "sha256": "30DC154268FC25845FA852F3C2954517D238D96F47A14F209FAA863B23FF13B1",
+      "bytes": 6238,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E6-busy.csv"
+    },
+    {
+      "sha256": "32346351EC7DF3D675CF4EBB15CAA3ED58E272E0D4B75D21CE49C42702DD4C48",
+      "bytes": 381,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\08-操作者配合测试\\E6-busy.jsonl"
+    },
+    {
+      "sha256": "FEC83C995ABECF67B5CA5B0F2637FD4E894D38D9B09639C196F6776C6EB26BFB",
+      "bytes": 1004,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\09-落地-G1电机方向\\G1-direction-run3.jsonl"
+    },
+    {
+      "sha256": "4F0C09A618C397FFB62F0C36037BE441A19BB36235A9CA842DE4317B880FE74A",
+      "bytes": 1014,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\09-落地-G1电机方向\\G1-direction-run4.jsonl"
+    },
+    {
+      "sha256": "9B477424D12899BBDBCC963795A90CC372E44BAF5D046698190565DF039F4156",
+      "bytes": 963,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\09-落地-G1电机方向\\G1-direction-run5a.jsonl"
+    },
+    {
+      "sha256": "576A598C7744B19AB178D07F7C6BF6FF73C72776284D5C32FA650BB6BACDBE4F",
+      "bytes": 4452,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\09-落地-G1电机方向\\G1-direction.jsonl"
+    },
+    {
+      "sha256": "BA039515B5E81542C4B6ABC6354AF06540847E98E4DD379A411B8F6B4C1A0F37",
+      "bytes": 4801,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\A-small-integral.csv"
+    },
+    {
+      "sha256": "25A1933CD4D783A5C6E9064FE66151CB11044084D96A15D64588AAB6DF84EB17",
+      "bytes": 4087,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\A-small-integral.jsonl"
+    },
+    {
+      "sha256": "C033AACFB94F77F2D1AA777A3895322E1F3F299AB55818B9B0380C41368B08C4",
+      "bytes": 1391,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\A2-factory-run1.csv"
+    },
+    {
+      "sha256": "22C2DF74733EC104D889E822599D7FDDED2FCCF716E26B859917D6988439BA91",
+      "bytes": 1681,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B3-freeze-kd.csv"
+    },
+    {
+      "sha256": "866EEF4662CBFBB775BDD82AAE383D12ABE711F02976E5261564A32E20EA210C",
+      "bytes": 1673,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B3-freeze-kd.jsonl"
+    },
+    {
+      "sha256": "E3E8AA7183BAF2EEFC7C0594E679AA6E6551E008BBC35E1C27E0B48432E162D2",
+      "bytes": 1813,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B3-repeat2.csv"
+    },
+    {
+      "sha256": "12866505F27DEBBCF6982330FAD98527DBBAD1AD8FF81FE69DAA1B818676D237",
+      "bytes": 1715,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B3-repeat2.jsonl"
+    },
+    {
+      "sha256": "AA6FA897676C47462ABAD62543C6A9F420AF279764BF3623F9C8290FB0E374FC",
+      "bytes": 1992,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B4-10s-run2.csv"
+    },
+    {
+      "sha256": "E07E25BB643C5726C66E76159B7958A0A5F1980030A2D5A08CAC746A06E70654",
+      "bytes": 1704,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B4-10s-run3.csv"
+    },
+    {
+      "sha256": "7C9C23223FCB263F0A3C273A7825DDFE29032D67E7A54E89049B2BFD68AF8687",
+      "bytes": 1728,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B4-10s-run3.jsonl"
+    },
+    {
+      "sha256": "38A63AAF6D7A482AC0DDBF8F789D7218C36537F8A69BD3E2C2BEA467B40E5EC7",
+      "bytes": 4795,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B4-10s.csv"
+    },
+    {
+      "sha256": "AAEEBDF9B79720F8F63A4FC718E3D14C816757EE56B6C55CC406DF2CC03E7FC5",
+      "bytes": 1253,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B4-no-integral.csv"
+    },
+    {
+      "sha256": "2AEEDD50636DF3672074B6C803F80B788149CE7F5C7E7872FF644E50907FC542",
+      "bytes": 1346,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\B4-no-integral.jsonl"
+    },
+    {
+      "sha256": "0EA28400A35AF79710F44AD512150A4E23BF8E61444D12B0A35D0B0E16F79B2C",
+      "bytes": 1183,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\G2-run1.csv"
+    },
+    {
+      "sha256": "D06C0513500283BD467E1ED9B04ABFC8919E24E973040BD1F5A15C2DDE01F6F2",
+      "bytes": 1424,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\G2-run1.jsonl"
+    },
+    {
+      "sha256": "812D36DDD8703E91CA98D9706D3858824A0DE4A8C2685163F3AD0A6665C76228",
+      "bytes": 264,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\G3-factory-run1.csv"
+    },
+    {
+      "sha256": "C5CCB441D9F9D7F27BF86166AFE7C9BB52C8A294AC5B48FB643B826DF7BAF67C",
+      "bytes": 660,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\G3-factory-run1.jsonl"
+    },
+    {
+      "sha256": "60EF184C4F5A21D3469336CCAF7FB87169B609A64D931AE9F7509233A91EBD78",
+      "bytes": 1653,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\10-落地-G2试跑\\G3-freeze-trim.csv"
+    },
+    {
+      "sha256": "925FACEFB7E63497AEC2DCD3E33AFE2755CF0B3773ABA00B08031EDEF9EC4179",
+      "bytes": 4549,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\data\\11-数据可信度更正\\落地测试数据可信度更正.md"
+    },
+    {
+      "sha256": "5EEB3A46E4F4E525ED2DDEB6165827A5980D663FCFD52ED0BB8D547C966E8266",
+      "bytes": 9621,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\docs\\00-实车验证手册.md"
+    },
+    {
+      "sha256": "6E9D105901D7EA7DBABDA5DE65BA25672A1E202FA6E7370136FDE3A8853BA4E3",
+      "bytes": 8475,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\docs\\01-发现与缺陷.md"
+    },
+    {
+      "sha256": "D837C3ADFEBF6C5EA939B45644B91B3772A9E64BA7E79B354A15C302FE2A2C05",
+      "bytes": 11622,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\docs\\02-结果记录表.md"
+    },
+    {
+      "sha256": "1E3070D5930B753E56270483A1565A01E766669C90D2AB40B11A9D6E878BDA80",
+      "bytes": 5513,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\docs\\03-更正-fault清除条件.md"
+    },
+    {
+      "sha256": "59F1AD60919ADAC09E928458A7F5FF10E859829514BBD2CD95136A77B994194F",
+      "bytes": 5793,
+      "archiveRelative": "public\\evidence\\07_vehicle\\20261013\\docs\\04-操作者配合测试报告.md"
+    },
+    {
+      "sha256": "BA3834F781EDD13CC6106BFD37001692BD98F9A67D73A5A33C2B161215A94C46",
+      "bytes": 9507,
+      "archiveRelative": "public\\evidence\\versions\\manifest.json"
+    },
+    {
+      "sha256": "3E718A05146F374C34A716C18EFC78A29EF37F16FD0E8C802D48F3388FF55860",
+      "bytes": 869,
+      "archiveRelative": "public\\evidence\\versions\\README.md"
+    },
+    {
+      "sha256": "88DD68379C8DBBFD0C557BA0F0BCEBC42238CD99EBD4C5ADA3C8D34676C5CD64",
+      "bytes": 7169,
+      "archiveRelative": "public\\evidence\\versions\\stage-a\\bridge\\backends\\sim.js"
+    },
+    {
+      "sha256": "78EE02253D755D5C2E36CC6007B60CA7273FBAE2B382DEAC16179F64E3273BA1",
+      "bytes": 4896,
+      "archiveRelative": "public\\evidence\\versions\\stage-a\\bridge\\lib\\diagnostics.js"
+    },
+    {
+      "sha256": "1EB952F8A47ABC18A008F328B30B5F13D63A221F2F00E5D68E6F38503C0753F5",
+      "bytes": 7023,
+      "archiveRelative": "public\\evidence\\versions\\stage-a\\bridge\\lib\\metrics.js"
+    },
+    {
+      "sha256": "FE129DE17D66A961D4F462150CE84269750F671D44D4C292B80578DFA9599E5A",
+      "bytes": 7463,
+      "archiveRelative": "public\\evidence\\versions\\stage-b\\bridge\\backends\\sim.js"
+    },
+    {
+      "sha256": "78EE02253D755D5C2E36CC6007B60CA7273FBAE2B382DEAC16179F64E3273BA1",
+      "bytes": 4896,
+      "archiveRelative": "public\\evidence\\versions\\stage-b\\bridge\\lib\\diagnostics.js"
+    },
+    {
+      "sha256": "1EB952F8A47ABC18A008F328B30B5F13D63A221F2F00E5D68E6F38503C0753F5",
+      "bytes": 7023,
+      "archiveRelative": "public\\evidence\\versions\\stage-b\\bridge\\lib\\metrics.js"
+    },
+    {
+      "sha256": "13E3028D78880199A6BC13F7E5673CA7AD2564A8AF43E502FD039CFAAAD0A2A1",
+      "bytes": 8589,
+      "archiveRelative": "public\\evidence\\versions\\stage-c\\bridge\\backends\\sim.js"
+    },
+    {
+      "sha256": "78EE02253D755D5C2E36CC6007B60CA7273FBAE2B382DEAC16179F64E3273BA1",
+      "bytes": 4896,
+      "archiveRelative": "public\\evidence\\versions\\stage-c\\bridge\\lib\\diagnostics.js"
+    },
+    {
+      "sha256": "1EB952F8A47ABC18A008F328B30B5F13D63A221F2F00E5D68E6F38503C0753F5",
+      "bytes": 7023,
+      "archiveRelative": "public\\evidence\\versions\\stage-c\\bridge\\lib\\metrics.js"
+    },
+    {
+      "sha256": "0E32F6AFEC3F826B1F7B1CC3063E93FAF3A8D0D0E2C36AA153E2ADF2EA50497D",
+      "bytes": 1522,
+      "archiveRelative": "public\\evidence\\versions\\stage-c\\bridge\\lib\\sim-options.js"
+    },
+    {
+      "sha256": "0E5BD076F0560409CA81DBDD14B97B913454EC4A274CD5EC83A69EB22DC20684",
+      "bytes": 8602,
+      "archiveRelative": "public\\evidence\\versions\\stage-d\\bridge\\backends\\sim.js"
+    },
+    {
+      "sha256": "78EE02253D755D5C2E36CC6007B60CA7273FBAE2B382DEAC16179F64E3273BA1",
+      "bytes": 4896,
+      "archiveRelative": "public\\evidence\\versions\\stage-d\\bridge\\lib\\diagnostics.js"
+    },
+    {
+      "sha256": "1EB952F8A47ABC18A008F328B30B5F13D63A221F2F00E5D68E6F38503C0753F5",
+      "bytes": 7023,
+      "archiveRelative": "public\\evidence\\versions\\stage-d\\bridge\\lib\\metrics.js"
+    },
+    {
+      "sha256": "CABB3C8C7F3CEBBD7AEA6BF50CA5857E5A47C4A4019BAF731D8B4AEAC22E7E05",
+      "bytes": 3543,
+      "archiveRelative": "public\\evidence\\versions\\stage-d\\bridge\\lib\\sim-controller.js"
+    },
+    {
+      "sha256": "AE1F98B6783977D5A69922E5F886636655EB5D0F2FD48B2763D9EADAFC795B21",
+      "bytes": 1640,
+      "archiveRelative": "public\\evidence\\versions\\stage-d\\bridge\\lib\\sim-options.js"
+    },
+    {
+      "sha256": "0E5BD076F0560409CA81DBDD14B97B913454EC4A274CD5EC83A69EB22DC20684",
+      "bytes": 8602,
+      "archiveRelative": "public\\evidence\\versions\\stage-d2\\bridge\\backends\\sim.js"
+    },
+    {
+      "sha256": "78EE02253D755D5C2E36CC6007B60CA7273FBAE2B382DEAC16179F64E3273BA1",
+      "bytes": 4896,
+      "archiveRelative": "public\\evidence\\versions\\stage-d2\\bridge\\lib\\diagnostics.js"
+    },
+    {
+      "sha256": "1EB952F8A47ABC18A008F328B30B5F13D63A221F2F00E5D68E6F38503C0753F5",
+      "bytes": 7023,
+      "archiveRelative": "public\\evidence\\versions\\stage-d2\\bridge\\lib\\metrics.js"
+    },
+    {
+      "sha256": "CABB3C8C7F3CEBBD7AEA6BF50CA5857E5A47C4A4019BAF731D8B4AEAC22E7E05",
+      "bytes": 3543,
+      "archiveRelative": "public\\evidence\\versions\\stage-d2\\bridge\\lib\\sim-controller.js"
+    },
+    {
+      "sha256": "AE1F98B6783977D5A69922E5F886636655EB5D0F2FD48B2763D9EADAFC795B21",
+      "bytes": 1640,
+      "archiveRelative": "public\\evidence\\versions\\stage-d2\\bridge\\lib\\sim-options.js"
+    },
+    {
+      "sha256": "88DD68379C8DBBFD0C557BA0F0BCEBC42238CD99EBD4C5ADA3C8D34676C5CD64",
+      "bytes": 7169,
+      "archiveRelative": "public\\evidence\\versions\\v2.3\\bridge\\backends\\sim.js"
+    },
+    {
+      "sha256": "1EB952F8A47ABC18A008F328B30B5F13D63A221F2F00E5D68E6F38503C0753F5",
+      "bytes": 7023,
+      "archiveRelative": "public\\evidence\\versions\\v2.3\\bridge\\lib\\metrics.js"
+    },
+    {
+      "sha256": "2EAA35CCDD61AEA4E56EF9A829D57BB95E3856A145408E216CD54A6CA05505B9",
+      "bytes": 1759,
+      "archiveRelative": "public\\firmware\\PATCHES.md"
+    },
+    {
+      "sha256": "EB661C6B2D5C02FDD00F9A4105FCEF646548556ED7FA3A8AA7E89C7BFD6B6348",
+      "bytes": 674,
+      "archiveRelative": "public\\firmware\\README.md"
+    },
+    {
+      "sha256": "0A44786ED9FA9B4D378577A04BBBD1A2638FDB4070248D26484815F4329D661D",
+      "bytes": 91970,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\AutoTune-HC04-9600.hex"
+    },
+    {
+      "sha256": "E30B8D434EC5C8EDA3B0E386F4912655B3751F65908330612876D0EF020A99B7",
+      "bytes": 91626,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\AutoTune-HC04-bal1v4.hex"
+    },
+    {
+      "sha256": "4E64A0BDD6533A4B6CB956E46DA737D7F974B740254A81FC1D02C4A80F20C37C",
+      "bytes": 91626,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\AutoTune-HC04-bal1v4b-20261013-223010.hex"
+    },
+    {
+      "sha256": "4E64A0BDD6533A4B6CB956E46DA737D7F974B740254A81FC1D02C4A80F20C37C",
+      "bytes": 91626,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\AutoTune-HC04-bal1v4b.hex"
+    },
+    {
+      "sha256": "56B31655440E31301874ADA8569DC6E06213D9D414EBC58F9348730C566754B8",
+      "bytes": 99186,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\AutoTune-HC04-live1.hex"
+    },
+    {
+      "sha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+      "bytes": 99170,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\AutoTune-HC04-live111.hex"
+    },
+    {
+      "sha256": "CAE5B31ACE788A46E1053FF81B0C26B5E3A299CD7388BA43CDCF53E2EE153461",
+      "bytes": 91626,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\AutoTune-HC04-no-whoami-gate.hex"
+    },
+    {
+      "sha256": "9AE9F7612E2304EB1830D00BB9AB54056EEF88137B311E7272987A95E60EC0C7",
+      "bytes": 1530,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\build-bal1v4-r.log"
+    },
+    {
+      "sha256": "4E902E68896160E04661C887D48F3FACE0CF803B986F29F39D231173836655B9",
+      "bytes": 192,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\build-bal1v4.log"
+    },
+    {
+      "sha256": "01ADC579D61A364F47A37EE7E70EE2F5DB2AA115F3B8B91C5C033AFA000A480D",
+      "bytes": 1530,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\build-bal1v4b.log"
+    },
+    {
+      "sha256": "DB2C61D0F73D34291A9084C0C68303A5B2DCE31830898335556C30ADBB5962C9",
+      "bytes": 321,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\build-final.log"
+    },
+    {
+      "sha256": "8D2A6791148F06426AA20EA752D178800DBE1DB08B14225E7A55AAC25C9EC2B1",
+      "bytes": 421,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\build-live111.log"
+    },
+    {
+      "sha256": "D8B60C0DAD6DF8A7BB265E5A48B1CB2A99BE8A837442426AD2BFBA774608EDE8",
+      "bytes": 894,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\BUILD-REPORT.md"
+    },
+    {
+      "sha256": "33F8CB1A8B07E45749318C4481FC32C66F2D81A50F5093C1DE7CA2FE2EB016DC",
+      "bytes": 321,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\build.log"
+    },
+    {
+      "sha256": "C0BC76C307786AE399F79BF32D410F7D6C46E0AC1208CC882F60AC2649CBA601",
+      "bytes": 339,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\EventRecorderStub.scvd"
+    },
+    {
+      "sha256": "B02E159379A9F51D71F935581A221DBACC1D5D8A92F0591CE6FF782DBDEB8E33",
+      "bytes": 171,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\flash.log"
+    },
+    {
+      "sha256": "7BD6FB87421B1001D0CAA8CEA167853795B028ADD2330E92E96AA2A26EC12B0B",
+      "bytes": 1381,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\LIVE-BUILD-REPORT.md"
+    },
+    {
+      "sha256": "01512D7E15D4B2F9CB1829436D58F1A23DC01D2273F5DC81D4A0F316E4804BAC",
+      "bytes": 1626,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\LIVE-FLASH-REPORT.md"
+    },
+    {
+      "sha256": "BDC7A724D612479D1D34B691420775B508AAC5B1F2865E3937B8FC21F0CE69F0",
+      "bytes": 1578,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\LIVE111-BUILD-REPORT.md"
+    },
+    {
+      "sha256": "B5446261E664A736E0D841F01789A68B2963665CB9182395A17E33DBD4376A0F",
+      "bytes": 1259,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\LIVE111-FLASH-REPORT.md"
+    },
+    {
+      "sha256": "A67984B37949D38D1FF70CCB4291DA9B2E41D39006E1413E2A53B2D4610844D7",
+      "bytes": 172400,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Project.uvguix.Drag0nM"
+    },
+    {
+      "sha256": "54E7AA62F607D0A4BA7E9EE4561B16BF0860D0CF048E5130CD178AD1A67379E4",
+      "bytes": 43004,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Project.uvoptx"
+    },
+    {
+      "sha256": "6EE00F25F94920B6A144775427B6ED1B0BC6A5F52B34565D07C310B2E4EC7CAC",
+      "bytes": 30931,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Project.uvprojx"
+    },
+    {
+      "sha256": "E70BA8BD706B8BCAF931C6AE80EC50AF94090B80C3A34666FCEAB1066EFA76E1",
+      "bytes": 7087,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\README.md"
+    },
+    {
+      "sha256": "EC90907F3FDFF70491D51ECD6F1C3CD87FFC7A893BCD3A7DA962BAD7E5E9F207",
+      "bytes": 12669,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\upstream-sha256.json"
+    },
+    {
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\uv4.err.txt"
+    },
+    {
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\uv4.out.txt"
+    },
+    {
+      "sha256": "C4495CBDB25B80794D6E183091FE25C669DF4D0E5B3F5466E822FE608D2F82D1",
+      "bytes": 6956,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\DebugConfig\\Target_1_STM32F103C8_1.0.0.dbgconf"
+    },
+    {
+      "sha256": "61D1574A285828B2E06BD14BC7B5D6A209DF721995489B2613A5E4FB585FFE59",
+      "bytes": 1306,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\BlueSerial.c"
+    },
+    {
+      "sha256": "AB287D5B0B6444CCC4562B8D1E3C468627551DC859143F4212BC1FEE10560840",
+      "bytes": 99,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\BlueSerial.h"
+    },
+    {
+      "sha256": "5CB98DD3D0548E979F67D0E4285952E9510B7FD083545456C71A18737A5D7CC5",
+      "bytes": 7196,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Encoder.c"
+    },
+    {
+      "sha256": "CFEF4550F6286AEFC5E04192AF3D04361EB14FCDF13C60EA0CB8C54A239DA108",
+      "bytes": 113,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Encoder.h"
+    },
+    {
+      "sha256": "6419D15943D14EFACEE3EAFBCBE0725624D6387FFD801917E9E694569B397CF6",
+      "bytes": 3361,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Key.c"
+    },
+    {
+      "sha256": "A2636425643EF5DA001E1CE50F5F257F06173C6BF24E6506A9B54AA7D67E158F",
+      "bytes": 146,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Key.h"
+    },
+    {
+      "sha256": "4EA84E7D72F27B21F3FDB02D93B165AAE0C2834014CF3444B0301B458EE0298A",
+      "bytes": 1515,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\LED.c"
+    },
+    {
+      "sha256": "4D12ECB60E2619E81D2E580F348A191C51DE89AE7F8D5E8B27FE772828167F96",
+      "bytes": 131,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\LED.h"
+    },
+    {
+      "sha256": "11B35FF6FB8336A294F429974CD206A9F1BA20DFBA614579A79B63C126730EB5",
+      "bytes": 1998,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Motor.c"
+    },
+    {
+      "sha256": "7AB14B1939D6C63D0CC9409ECA1E8DB31467AAB78979149DF99E9647016BA2C5",
+      "bytes": 117,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Motor.h"
+    },
+    {
+      "sha256": "1EBBBE910188D189552FB4DC316C1645A081E75D2DE3A70AB34ABD5A10D15711",
+      "bytes": 789,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\MPU6050_Reg.h"
+    },
+    {
+      "sha256": "FC8E92E3682864896A3A357743D45F3F1680017134F6F6F1AA287AB22D6F0531",
+      "bytes": 8926,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\MPU6050.c"
+    },
+    {
+      "sha256": "7FCA0DAC64B6F0194CA6033BE83B3744C78758A6911F2A44F3572C3291CAFCF1",
+      "bytes": 482,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\MPU6050.h"
+    },
+    {
+      "sha256": "1F4E5350290D223842545723A848A446ED10DE4A190B9A8E67079747C242134E",
+      "bytes": 6007,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\MyI2C.c"
+    },
+    {
+      "sha256": "E6B77111580F2BE05790267D5B1B328B06B176FC0C8870E5C68D064705A463BA",
+      "bytes": 263,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\MyI2C.h"
+    },
+    {
+      "sha256": "376679F71A90DA81B148B9F45D720A63664DC0235933F992F02121044401EDA9",
+      "bytes": 3515,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\NRF24L01_Define.h"
+    },
+    {
+      "sha256": "E298E7224B4731D0173693CB2A2F1D28FD8887CC401B8FC22FAB8463FF81092C",
+      "bytes": 25479,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\NRF24L01.c"
+    },
+    {
+      "sha256": "33FE70D70DF71083122201CC499C73DC980DE296E802BDE35DF24BB15E2E74A9",
+      "bytes": 1311,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\NRF24L01.h"
+    },
+    {
+      "sha256": "60AA527C161EBAD1646F28C1F697A1E964ED5E33DFE29755EC4977E5E8CDB3FE",
+      "bytes": 16114,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\OLED_Data.c"
+    },
+    {
+      "sha256": "F1ACD5A2BF4C1C43556BA1171D4709B3072FED493857430D96877CA1A7186CB2",
+      "bytes": 1066,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\OLED_Data.h"
+    },
+    {
+      "sha256": "A58FFB4F969F5436EDD5E12CE7B56CF0CB93D99853639CC03FFF1F93996C03E4",
+      "bytes": 52929,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\OLED.c"
+    },
+    {
+      "sha256": "2B3144DBECA08DF2AC5786A3D283C9FB24DEC5A464E2932283830AEAC0EF5698",
+      "bytes": 2555,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\OLED.h"
+    },
+    {
+      "sha256": "A24F1924D7D9093CB613A0B573DFB70CB0B13EF09E8209FC183A95FBBF9CCC5F",
+      "bytes": 3765,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\PWM.c"
+    },
+    {
+      "sha256": "0339228FB9024ADFC7E2B2091646CAACBC03C91D6BC3C49FCFA18DB7348D82DA",
+      "bytes": 150,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\PWM.h"
+    },
+    {
+      "sha256": "AC67E8F502EED33E61656CAB0BE98A676298DDDFB9D1816A8462BF4A671E96E8",
+      "bytes": 1367,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Serial.c"
+    },
+    {
+      "sha256": "D356E6CC46208F7071C0D438272E62CDFF13EBF5216F06F62B71EF3B3B4388A8",
+      "bytes": 104,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\Serial.h"
+    },
+    {
+      "sha256": "41FDDB7AA2A8DDE4217DDDECC1B660A5144FEFFD1C98C120114B38C45889B16A",
+      "bytes": 1593,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\UartLink.c"
+    },
+    {
+      "sha256": "EB42FDD8ED65137C13548207451E8AFA592413F10017B2C506B74D8A47CFF37A",
+      "bytes": 257,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Hardware\\UartLink.h"
+    },
+    {
+      "sha256": "152C632E56151B2564121C56FF359D0F041621F0DA6ED101D7FD376A139A5C75",
+      "bytes": 7046,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\misc.c"
+    },
+    {
+      "sha256": "40C918F726035DFA67A7BFADEFAC8E922196D7918F915A7F2DB1E652625C7E41",
+      "bytes": 8982,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\misc.h"
+    },
+    {
+      "sha256": "D269B826F617C7B1426155CDFC8A220D05AEE74580B80B92F86BF33EA9D8BE98",
+      "bytes": 47201,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_adc.c"
+    },
+    {
+      "sha256": "005A122259E9657BD6B3171DD0E478C143C2A70F8E364B505B84F3FD0A8B1B9F",
+      "bytes": 21690,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_adc.h"
+    },
+    {
+      "sha256": "F78D5077029CFEC54DA52EA4F9D8796DABDF1DA5DC6CC29E3395E0F6923645A0",
+      "bytes": 8463,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_bkp.c"
+    },
+    {
+      "sha256": "BD3AE6FE6A6E617216D60A11A7437BE97DCA2EA02F3AD78AFE889850473FDB16",
+      "bytes": 7555,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_bkp.h"
+    },
+    {
+      "sha256": "BF9D3BEC0785B8F28D9EB046BC67181071586E10014D4F595BA0E582257F31AD",
+      "bytes": 45103,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_can.c"
+    },
+    {
+      "sha256": "DF4E1602F2B208B335FA22890908FF518DE18C6E27FFB94B92CD498E8212B248",
+      "bytes": 27559,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_can.h"
+    },
+    {
+      "sha256": "5CF689D7A2ECC3244B18099AE254DC6B0BFF023406C898A82DBBD42A29B86E7C",
+      "bytes": 11656,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_cec.c"
+    },
+    {
+      "sha256": "620485EB06B33C96A5A8DE3FB1116DB876162A44DA15441883F0CC675E890059",
+      "bytes": 6573,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_cec.h"
+    },
+    {
+      "sha256": "962AA1381467118EE7E9BEA68AD01B3CA3F9FBBD749242211E2D340BF896D0D4",
+      "bytes": 3347,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_crc.c"
+    },
+    {
+      "sha256": "98E5537EB5E8837DE2170472B774D9F9559F14B60DFCB09D9F839611BC18CB66",
+      "bytes": 2162,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_crc.h"
+    },
+    {
+      "sha256": "789A92C1DBB0DC74688FFF8E415A93DA816956A7A44882488D25AF7AC055CBC7",
+      "bytes": 19087,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_dac.c"
+    },
+    {
+      "sha256": "446107AB9E933CCC284BE0CD8F0C32EDC3E96BA6F990DEA8BD1F1CF080D35EF6",
+      "bytes": 15233,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_dac.h"
+    },
+    {
+      "sha256": "9BFB6F964CD3B06A04C67772E52F31814E5A3D39A951A27BF9F2EF352237E23D",
+      "bytes": 5149,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_dbgmcu.c"
+    },
+    {
+      "sha256": "998751256DF8A0423DC73BE45E489FC04CB2B124A6F04A6AD65E4D53E59F45BA",
+      "bytes": 3818,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_dbgmcu.h"
+    },
+    {
+      "sha256": "B0AC759AF150DEAA84D8A337A8873A2FBC03E36B1DB6623175AB2443EFA45D6F",
+      "bytes": 29607,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_dma.c"
+    },
+    {
+      "sha256": "2BA038050D07735A42645F2508E62078C217DC750878097F7F113660E0D58FFB",
+      "bytes": 20754,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_dma.h"
+    },
+    {
+      "sha256": "5783D10D46275D8BAEE9F2861CF434B5C12A4BC8F42ED4AF9E503C1818941EBE",
+      "bytes": 6959,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_exti.c"
+    },
+    {
+      "sha256": "661B039483459137A58BFDEA7522528B9B6E923D61966D4C7C8A5035BD375F5F",
+      "bytes": 6824,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_exti.h"
+    },
+    {
+      "sha256": "A04FCF26499252A6B02DE1CEFD33C26B8802D5FF1F9BEF920BBDDEEFDD602F43",
+      "bytes": 62551,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_flash.c"
+    },
+    {
+      "sha256": "952CA72EE4D01E49D392D55AF2B146BD9F15763230660334E78AC2CAD8CB8982",
+      "bytes": 25445,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_flash.h"
+    },
+    {
+      "sha256": "1B623840BBA04095A150FCF051FD2A3DF4838799B96AE2E36F28675E92C23E44",
+      "bytes": 35484,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_fsmc.c"
+    },
+    {
+      "sha256": "B2E640D05F6DD11E1FE70BFA0DB8AA53CB0A918EEF412D6A35630B1357DC5FF6",
+      "bytes": 27016,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_fsmc.h"
+    },
+    {
+      "sha256": "8255650B583B2BAB2C320E0974309A6CCF26F661E7AD1B54282C0F0E2B9A1ACF",
+      "bytes": 23221,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_gpio.c"
+    },
+    {
+      "sha256": "EF945FE7B2E4A8F3BF8FA22D44274085444DEC80424F91606A1467EA4E69626F",
+      "bytes": 20175,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_gpio.h"
+    },
+    {
+      "sha256": "5014D8CF824A3F3D4FCA09241352E82177752EBF2A5A97A6DE2FB8968E6D44C9",
+      "bytes": 45781,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_i2c.c"
+    },
+    {
+      "sha256": "08B14D416090815765A02E6FECF78CBDD3DE4AD330D3BC04B2133F8F4F3F2DAA",
+      "bytes": 30029,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_i2c.h"
+    },
+    {
+      "sha256": "BDAE6086CE189DAC8D464D10BB2AB58A957BBD8F89834E1CC7716FAF3E34C9CE",
+      "bytes": 4916,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_iwdg.c"
+    },
+    {
+      "sha256": "4A0E65CEEBEB69DEE10923AB5478938EC7AF1357849FBF862D45D19DBB01091A",
+      "bytes": 3828,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_iwdg.h"
+    },
+    {
+      "sha256": "3F8C77033CAAD162A69FE9780D7BE2AB973F02BE0E736E37C2E633F4A4E2BD28",
+      "bytes": 8759,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_pwr.c"
+    },
+    {
+      "sha256": "B7B31D2BFB3D56E763D70E9DB4EECFC996664619916AC4BEE9D9928430FFAC79",
+      "bytes": 4383,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_pwr.h"
+    },
+    {
+      "sha256": "F23BBC9B83E44E69F5DC34F072867F0087A3EB0452034AB09C363088D2354CD9",
+      "bytes": 51271,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_rcc.c"
+    },
+    {
+      "sha256": "894E140A70B0CDC94E4E96C5011DEF9DCA5A103752783C3BB7CAB538FC426F9E",
+      "bytes": 30452,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_rcc.h"
+    },
+    {
+      "sha256": "59BC07137D60EFBBF69703B88E72BB2153C2E97BEEE16A1D262A7050686FB00B",
+      "bytes": 8598,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_rtc.c"
+    },
+    {
+      "sha256": "4A0EF73054C3F7F7AD325C6EF0268EDB3C5E8987978BDAC8A695DC548E13B94C",
+      "bytes": 3857,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_rtc.h"
+    },
+    {
+      "sha256": "D042B43FBFD5431719A7310EBE2D38C861A663D07E0C0735E466785E07FC1D97",
+      "bytes": 28933,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_sdio.c"
+    },
+    {
+      "sha256": "35F5D75421AB3C76D1D76E2C26D0910864161966CC16B74F8327C173AE123DEB",
+      "bytes": 21863,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_sdio.h"
+    },
+    {
+      "sha256": "0214F213058353F2FD9D3A4036CCABBEA0B73B60AAE0652ACF36DF539ADBB9C6",
+      "bytes": 30224,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_spi.c"
+    },
+    {
+      "sha256": "E5DCE165EF95FD872A8802CC4F9205B389E4ECDD28A0D74F8AA6C9C3D1EA4225",
+      "bytes": 17725,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_spi.h"
+    },
+    {
+      "sha256": "BD12BF18B03B8585AC2BA6BD0E80EC39D8FD0C89307EB54F5A7BE38A46894D03",
+      "bytes": 109159,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_tim.c"
+    },
+    {
+      "sha256": "DDDF89F9B7134A2F15ED9CC2521589EE9A2E18C0553A6017C71B5D5B394524E5",
+      "bytes": 52427,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_tim.h"
+    },
+    {
+      "sha256": "6D7AF47017B01EB260FB7699F5C483E0A8576B4C780069A99975B7C6443030DD",
+      "bytes": 38308,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_usart.c"
+    },
+    {
+      "sha256": "9D4C2067E54DEFD64B000076E6561726D758C872D354BED6EEA66A6767C08BCE",
+      "bytes": 16548,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_usart.h"
+    },
+    {
+      "sha256": "1D51FBBE3DA7731B2303408F00693B51DBF62226590B1264CBBF35BE01AA90EA",
+      "bytes": 5735,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_wwdg.c"
+    },
+    {
+      "sha256": "EB1A01BBAA33BABC416D8ECDB40B5A97A21522EB5C7952BA1BEC09924580790E",
+      "bytes": 2966,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Library\\stm32f10x_wwdg.h"
+    },
+    {
+      "sha256": "242285C81CF5512D3E577A40D29AFDC6BC5D8DA01982C56B3CAABDEA301BDE7C",
+      "bytes": 300529,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Listings\\Project.map"
+    },
+    {
+      "sha256": "942766757ECD3FE8003178C15A532FDA53B5269F730AC7346E67AEFF59158B79",
+      "bytes": 41446,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Listings\\startup_stm32f10x_md.lst"
+    },
+    {
+      "sha256": "AC382C51EE7F1D177A111D1475E78055F6B5C4F430E612347CFF12FF715F765B",
+      "bytes": 26125,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\autotune.crf"
+    },
+    {
+      "sha256": "491BDC1D377E6B5B6A2863FDB86DE101D46668939A1EE2BFFBACB27D8D88CDF8",
+      "bytes": 571,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\autotune.d"
+    },
+    {
+      "sha256": "9F23D4E7B24FE99D5C7213CEBB1D8B47226467465565EEA91007E2CEB684B2DB",
+      "bytes": 52076,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\autotune.o"
+    },
+    {
+      "sha256": "69C1D9052E78C5BFB38CD7832E7819D94EF50085AAB43865EE38F1241D1A271F",
+      "bytes": 350865,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\blueserial.crf"
+    },
+    {
+      "sha256": "C78058413088B1E416D4D0066E79B072FCB9725FC33B47AAACA1008A3805B5AF",
+      "bytes": 1768,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\blueserial.d"
+    },
+    {
+      "sha256": "9FD1E814350863A6159F259FB9B2F3B717CCB982DA7A7C0092D20A6D96FFBBBD",
+      "bytes": 385804,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\blueserial.o"
+    },
+    {
+      "sha256": "9BDEBE03060612B51FF420304E4C625B63E9DED19297090026D4024DA62F4824",
+      "bytes": 3938,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\core_cm3.crf"
+    },
+    {
+      "sha256": "0B7170696173BAC90BD2DDFB96197FEB8690C0BF34D3EF5415ABCE21A934C10B",
+      "bytes": 106,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\core_cm3.d"
+    },
+    {
+      "sha256": "82A63C92AC24277D375529DA38137B43CF45BC86F5A1E0CA60AC10D8B6B1D41D",
+      "bytes": 11148,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\core_cm3.o"
+    },
+    {
+      "sha256": "A490BA8DFEC676BDD7DA9D9F4963AE258C080C3A0BF632DD05CC4003AD7C7D96",
+      "bytes": 346226,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\delay.crf"
+    },
+    {
+      "sha256": "050FDCD8FEFE481BC8441081261B3D75C28BF941BD4776C3CA6F60853FCC9B30",
+      "bytes": 1370,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\delay.d"
+    },
+    {
+      "sha256": "190991666824C8EAE4DFA3E3BE1E654B32CE7C3A7323E0D063246BBFEE8D542D",
+      "bytes": 380128,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\delay.o"
+    },
+    {
+      "sha256": "5DA369A8C1EA7AC018B84CEED3EAB01F634866E37DFDE9515527D40593EA61B8",
+      "bytes": 347121,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\encoder.crf"
+    },
+    {
+      "sha256": "33BCD96C173F9B26E826BA4C631B9E2CC61CE210499E73FC014AAE151AE9D42F",
+      "bytes": 1434,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\encoder.d"
+    },
+    {
+      "sha256": "C9405A0391C87CB8AD0837FF3C8D79232C0268360DFD776246807D6F8CDA1519",
+      "bytes": 380180,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\encoder.o"
+    },
+    {
+      "sha256": "93EF77447ACAFAED3FB015AF57B4C066B48DD9194A52D477177C90A5742A973E",
+      "bytes": 19,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\ExtDll.iex"
+    },
+    {
+      "sha256": "5DEB667A61CF4D29373883CCBC73D30D4BAAAF270D2BC42BF96962EF36D49B3E",
+      "bytes": 346882,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\key.crf"
+    },
+    {
+      "sha256": "8783D3EBD6C0C78AFFC1CAF24CCBA183AD6A4243096E064F9313C7B1F396F98E",
+      "bytes": 1345,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\key.d"
+    },
+    {
+      "sha256": "DD95B0F2C30BE904B92B8A6479B0832B32A605ACA3DED50C5A561A115E58FE6A",
+      "bytes": 383616,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\key.o"
+    },
+    {
+      "sha256": "A54D87766438BF3BD188A648C2CCBE294F20C9E593F8E9829AC263CB77411B3D",
+      "bytes": 346410,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\led.crf"
+    },
+    {
+      "sha256": "2AF17B8998D0DC1C7672AD91E4A1AC2CF6F792CE32A5A724DAD2117245B3B99D",
+      "bytes": 1310,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\led.d"
+    },
+    {
+      "sha256": "67100531FFBF01FE6DB053B63CCDD268BA89B02D0C7140FD7D6EE98D132FC808",
+      "bytes": 381568,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\led.o"
+    },
+    {
+      "sha256": "E3E247BBA576872859D3B170F69C639E5AFCFCCDC6E04920DD4C2BC22302A8F7",
+      "bytes": 377389,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\main.crf"
+    },
+    {
+      "sha256": "609FD2F87E9271878BC282DD1CBD5A792B02CD3B15278A3B2A613E6F30D6DA07",
+      "bytes": 2111,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\main.d"
+    },
+    {
+      "sha256": "FFEE68828DB13BA140AD1CD3455C0933809C528BACBD6953C5D6EFFD05D3A26F",
+      "bytes": 423476,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\main.o"
+    },
+    {
+      "sha256": "49084366A6BB343B9B514ACF46DCE792005221D1DDA883BF483A5D8941AC9594",
+      "bytes": 346915,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\misc.crf"
+    },
+    {
+      "sha256": "2F020EDD6866062D1D21CD28B0822B5DEDBF8F8E342EECD16BB58E8CCF85BFCC",
+      "bytes": 1374,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\misc.d"
+    },
+    {
+      "sha256": "A48BBDB6FFCB43C0D9AC7F5B581793D0F90D8B861C3A8193C85421C05A5F7F51",
+      "bytes": 383224,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\misc.o"
+    },
+    {
+      "sha256": "084EBCF6280B590222FF77494C4CEBF4201EADF1D46176F7B9C1E61C10E76DB4",
+      "bytes": 346793,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\motor.crf"
+    },
+    {
+      "sha256": "7A7F8AE26FED20A7519D73F3DCBF8BC7165A0BE1512D89A38D49185528768452",
+      "bytes": 1407,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\motor.d"
+    },
+    {
+      "sha256": "CC0C3C458BDEE3C826AA5E54302646B0AC81BF657EDC47F7BBA118CCF8D75760",
+      "bytes": 380308,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\motor.o"
+    },
+    {
+      "sha256": "3B338E27D530450B3F2E8BBCCFC21DB5D9C3D388BB6D6D55F0E182A4CE8CF394",
+      "bytes": 348834,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\mpu6050.crf"
+    },
+    {
+      "sha256": "5EF84E56D64231240AF1909428D5231B2BAD2CB8212376A7636B93195F4FA40C",
+      "bytes": 1518,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\mpu6050.d"
+    },
+    {
+      "sha256": "7353506965B2783A5FF1EA7355B62040A09AFC35B52BE4D4DE74B3C3BA07535E",
+      "bytes": 390564,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\mpu6050.o"
+    },
+    {
+      "sha256": "0FD61AC4580CD9376330C391D1C81B5CB06E10F7C0BAED20F514E1466F43DA58",
+      "bytes": 347280,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\myi2c.crf"
+    },
+    {
+      "sha256": "AF1A97B8C54674879069B9D19D286DBC00CEAC01D46C38ECAAB431BA4D0E9388",
+      "bytes": 1409,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\myi2c.d"
+    },
+    {
+      "sha256": "3C2982F2CA80384311D0B2A3500A58FEA97CB393B95DDDD78FC55C8A84F9CCA3",
+      "bytes": 391056,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\myi2c.o"
+    },
+    {
+      "sha256": "DA6F3A363ED0B1AA7967A9F68A235AAF64A4B85BD0A92A4F8B8ADE573884EF5C",
+      "bytes": 351511,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\nrf24l01.crf"
+    },
+    {
+      "sha256": "B5E54EEB8456485D7253C41FB94C6ED29F508404E91054F242C6965E7AFC275C",
+      "bytes": 1515,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\nrf24l01.d"
+    },
+    {
+      "sha256": "CE4D7CFC6962C396EBFF92183724C84511BF5B45DFEF8A83B467939572D0F64A",
+      "bytes": 415260,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\nrf24l01.o"
+    },
+    {
+      "sha256": "3377EB0C06F2A12A44A12165E5000277072F28C4FD55D9B46B0143864910E02A",
+      "bytes": 3937,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\oled_data.crf"
+    },
+    {
+      "sha256": "7022D1C5C8EBF85B949355075EBB7FC9E434AC2C5FE94D81749A85BED82E6B80",
+      "bytes": 157,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\oled_data.d"
+    },
+    {
+      "sha256": "57A39C7AF3A2C611E550A2163CB94BE3D292F0766231B2BBE37674FC854BAF20",
+      "bytes": 13384,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\oled_data.o"
+    },
+    {
+      "sha256": "75EAC3F38DDC14F16DAF3510684404AA0C211A5C49617BD24DEAD78B30D8EC10",
+      "bytes": 379386,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\oled.crf"
+    },
+    {
+      "sha256": "382FADBCB7DD48CCA4542E29B9871B621CA44AADB0BBCB55A9266EB0A07CB6EC",
+      "bytes": 1661,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\oled.d"
+    },
+    {
+      "sha256": "E506BE2496368EB87975FA715912CED6C89FFA1500B4C7FDC45EC96771196ADE",
+      "bytes": 454964,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\oled.o"
+    },
+    {
+      "sha256": "F85FB5DF2B5FCA2498C5EF5709C187BA144321FD39EFCB53C1C5ACBA3DA20A42",
+      "bytes": 1029,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\pid.crf"
+    },
+    {
+      "sha256": "D37A55BA105F11D639965FF1B394974A1263D4101E0659964AE644FF75FB9C71",
+      "bytes": 58,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\pid.d"
+    },
+    {
+      "sha256": "623E404273866E0E93016FE75EFDD6D200CCD5D68C64ED1780C5510A5739E6F4",
+      "bytes": 9568,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\pid.o"
+    },
+    {
+      "sha256": "E4181FAADA5AFE97DEE29CCF1E71BC7A7322570DE625C1EB1E473445DDFA449B",
+      "bytes": 74277,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\Project_Target 1.dep"
+    },
+    {
+      "sha256": "6CC0B65489CACA861EE3F260E89DA03FAF560F9DB72275153C4784662D0E3AFD",
+      "bytes": 503412,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\Project.axf"
+    },
+    {
+      "sha256": "ADD997E8CEC857EB9D26C7A28E1D603A66A638CE871D9D0E6DC9D3CFEBA4DAA7",
+      "bytes": 1867,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\Project.build_log.htm"
+    },
+    {
+      "sha256": "FF8E313233BE77487CB1F7AB405A80A37E01C06C02CDB82A1D20A1516D7336E8",
+      "bytes": 99170,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\Project.hex"
+    },
+    {
+      "sha256": "7B4B3F81B0CB711EAEDCD7591E7AEEF08189227B6332A240CEC3B00C3688ADE7",
+      "bytes": 166114,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\Project.htm"
+    },
+    {
+      "sha256": "6ABDBE3BE105D9576ECBE251AF690A32F4B1B670DE909ED0181A68658796D3D7",
+      "bytes": 1450,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\Project.lnp"
+    },
+    {
+      "sha256": "A18239D2EF21B2772B33AB01D9A312BB3513B88FD18792CE64FADD6729D1818A",
+      "bytes": 479,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\Project.sct"
+    },
+    {
+      "sha256": "8A9059C1465A9942848355907DED4C49038C18B637DECB91B905E9B02A61E6EE",
+      "bytes": 346682,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\pwm.crf"
+    },
+    {
+      "sha256": "E5B9E95450A18A43CF2AFFAD308D44719B866F83CCFE5654E4D6AC5C0CDB1890",
+      "bytes": 1310,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\pwm.d"
+    },
+    {
+      "sha256": "0E9E9F658FC6524297D1F78D6EB819E6BD803CD7CE96178433827AD21D24C46E",
+      "bytes": 380920,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\pwm.o"
+    },
+    {
+      "sha256": "B50214925D154B8A1D66790FE71F5BC38A0529C416BB79D3C2FB2A086BECF025",
+      "bytes": 355349,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\serial.crf"
+    },
+    {
+      "sha256": "464AD532A30CFE6B0A5FEA11CAF457CCB73A4AA1DF15814D547BE9369BE7BB44",
+      "bytes": 1683,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\serial.d"
+    },
+    {
+      "sha256": "BE813295EE6CB884A1560C53727702A2BB6D2FCE2B6B03597D31DDF34D71F77B",
+      "bytes": 389096,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\serial.o"
+    },
+    {
+      "sha256": "7B318E6BAD5ED72F901BCE41792502BB878FF19A4E019AED3897CCBE26D7F889",
+      "bytes": 64,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\startup_stm32f10x_md.d"
+    },
+    {
+      "sha256": "D83A578A59C3FE1B02C37E56724F5EF30DC3397DF54C0553A536FFBA973BCF8C",
+      "bytes": 6016,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\startup_stm32f10x_md.o"
+    },
+    {
+      "sha256": "91B61D51AC0147097DBCE737068EFFC7981B1862A614995A9BAE71ADE6B3D13E",
+      "bytes": 354084,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_adc.crf"
+    },
+    {
+      "sha256": "EB91A84C2BA61FA72D4D4481B5253B18183648CE35C45FF22EFFE1489D4417D2",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_adc.d"
+    },
+    {
+      "sha256": "1571887D8A533AEF0D67B52BFA6543B0ADD9454743F1D7BC2693E010F7009180",
+      "bytes": 430120,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_adc.o"
+    },
+    {
+      "sha256": "D4596F82BCA2E65D0065B8DD2195BEF7EB7A2D69B8B6713DE4A217C949AD10FD",
+      "bytes": 347855,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_bkp.crf"
+    },
+    {
+      "sha256": "7C000ADA3280846E2848A71AC94B8D4698A1640B09BC25E6777C52507E1ABB2B",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_bkp.d"
+    },
+    {
+      "sha256": "74063C07B85F8698EC9008E5E1514E81CB83419EDD6BB1AF9A5BCD53D9B66DE8",
+      "bytes": 393044,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_bkp.o"
+    },
+    {
+      "sha256": "4C44EFBC055325ED47E5E12E0427EF15A01F63413FBBA442E6E7586DDDD39F1E",
+      "bytes": 355697,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_can.crf"
+    },
+    {
+      "sha256": "0E26B135BB5DE51F4F5F7CEC08FFDD039DB4F3B041AB3DB065CF2A863407860C",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_can.d"
+    },
+    {
+      "sha256": "BD535D5A16184BD3880A56D7E7E26693ED933563CFBE4CC34F5BADC0FB3B11CF",
+      "bytes": 415340,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_can.o"
+    },
+    {
+      "sha256": "0DC152E2D437AE82D2033D12EED11A71B6D1C90E0E5684A72379EB4903BBBC10",
+      "bytes": 348408,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_cec.crf"
+    },
+    {
+      "sha256": "6D206AB76AD3166936286CFFAB360C9204F5CB08AFC3A4421910204D99E0096C",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_cec.d"
+    },
+    {
+      "sha256": "9E269DC0ABCBA78B636C7A3DF76E748B2175A94B797A5E8B03C67FAE6D803555",
+      "bytes": 395652,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_cec.o"
+    },
+    {
+      "sha256": "FB84150D9B02BBB8A870B6B2E3871A214E71612AD616640F4967C4CCD0F4C41C",
+      "bytes": 346468,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_crc.crf"
+    },
+    {
+      "sha256": "ACA06A3D1220D4EE5F496631AFAD8768436DA27464A4BACAF21EC438650B4DEC",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_crc.d"
+    },
+    {
+      "sha256": "BA787E645A2C281C474A74FA240142D2D3F135131EC66D5B6CED037B09074A9E",
+      "bytes": 384240,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_crc.o"
+    },
+    {
+      "sha256": "B4B99F1BE308999B656B91C7412E0EE29DB81B28D9128B833BDEC28A10729A79",
+      "bytes": 348541,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dac.crf"
+    },
+    {
+      "sha256": "32C970D90AF49CEB6BE7DAA0C0E99AFF5176E25509D468CE9726DBB924EF6806",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dac.d"
+    },
+    {
+      "sha256": "8B22214B0798D1606C6E27B8294F5255562C35DFE93C2D73DBE4D6A148F1BFFE",
+      "bytes": 393684,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dac.o"
+    },
+    {
+      "sha256": "A17C6B399A3DDDDD8F936989FF1E605DC7FA61F4548797E14749BFC15B0E337D",
+      "bytes": 346258,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dbgmcu.crf"
+    },
+    {
+      "sha256": "864DD1973A2D6E2E33D1AFC0CA070289C229A7BAFC7A95AD2306749CFAC994AD",
+      "bytes": 1770,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dbgmcu.d"
+    },
+    {
+      "sha256": "B93D83775A011950D8B63AC905F773785FD15E10DDCD05F11829611B6C8CCC78",
+      "bytes": 380340,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dbgmcu.o"
+    },
+    {
+      "sha256": "873E36C4D2D82C00E569A8FAA94459BB002482CB9943DA62749EEC7F299BBB3D",
+      "bytes": 350023,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dma.crf"
+    },
+    {
+      "sha256": "64F9E5592D1AC92C164415D75EAFDCCC49F7D3802B993561B563E742B928A645",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dma.d"
+    },
+    {
+      "sha256": "21DC17B3C9592DD6E6FB55C87EFD80E79873067750A493128AAA8909FBC1CF2D",
+      "bytes": 393152,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_dma.o"
+    },
+    {
+      "sha256": "AC6C0643877BD40147371A9B41CF921AC70355B85FB8F489A9FBEBDF9174FCF4",
+      "bytes": 347474,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_exti.crf"
+    },
+    {
+      "sha256": "649943DD7AA4C86C1D991BE5DF666AD74B2758D7520F92FE4465EC21CAF2FB84",
+      "bytes": 1704,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_exti.d"
+    },
+    {
+      "sha256": "A7D13CF6A541D0333F490B02C74CB778144741437C06014389917C9BE591A731",
+      "bytes": 387296,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_exti.o"
+    },
+    {
+      "sha256": "09D978BE25268BC3A46EEF3C4F6CBFBF6897A13A51A842777E1E723CE30B3885",
+      "bytes": 353925,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_flash.crf"
+    },
+    {
+      "sha256": "1F761D79F02C9467C01294FEC35FCE27311F340FF22DE94927947E595E68F0BC",
+      "bytes": 1737,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_flash.d"
+    },
+    {
+      "sha256": "E4ECCD505166F0F8AB252730FD92CF51EF33C66C9B07C0F88CEAE35E7FD537EC",
+      "bytes": 419012,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_flash.o"
+    },
+    {
+      "sha256": "B8A0B6F11699C827D090586ACDD98D551E0FD9D954B81EC87A3FACF4203135B6",
+      "bytes": 352430,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_fsmc.crf"
+    },
+    {
+      "sha256": "4147F5C16DDA01A099F739625B595264971A9AA1ED12AEDFEBF03E5D7C25EDDF",
+      "bytes": 1704,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_fsmc.d"
+    },
+    {
+      "sha256": "ABD915ECDDD8FDCE89EBF27D5FE57C893F5CE3CA7369A07DAF9538A1691E82C7",
+      "bytes": 404564,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_fsmc.o"
+    },
+    {
+      "sha256": "4F2D036CDFDF25E8DF22E317125EBABD262280C7F59FD42E97B23C8AAEAB2981",
+      "bytes": 350413,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_gpio.crf"
+    },
+    {
+      "sha256": "6B0950B53403897D905B87B764A633EA8DB4A8EBD47B99A4008C83D63C20E2D6",
+      "bytes": 1704,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_gpio.d"
+    },
+    {
+      "sha256": "89C427DDFDC72A33F3B7C7980B213580C10D7C6E818EBB1C0868AE56C758C503",
+      "bytes": 403412,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_gpio.o"
+    },
+    {
+      "sha256": "BEE3DE8AD16BC3CE2242863BC11151680F179767EE928A1358E3E47C5E70A5A4",
+      "bytes": 352844,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_i2c.crf"
+    },
+    {
+      "sha256": "27A38CC09B28DAE3B4FF9E199FCC592EC80A317F33C8D751F386B4357F4E23CE",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_i2c.d"
+    },
+    {
+      "sha256": "AC9C578ED8001A919212CCB860D39AEA5F6D4315557044B9FC0FE3D97B53FBC3",
+      "bytes": 424264,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_i2c.o"
+    },
+    {
+      "sha256": "C83F1D2551166FC6C1609107D6D6731A19307FB5AD20BD7CCC44AEC3FC2DE398",
+      "bytes": 346611,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_it.crf"
+    },
+    {
+      "sha256": "9ABAF456C5EC093D2E6B681A6153037E3A58ABFB0747B338B4B329255F929520",
+      "bytes": 1632,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_it.d"
+    },
+    {
+      "sha256": "CFD943A423E67515982836A69018353EDBA7D1F6AB7AF8F4CBBF239B597B4564",
+      "bytes": 388044,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_it.o"
+    },
+    {
+      "sha256": "89F74D9ABBAC39DACBBEED074AF8B3FB9D674DF90FFE819D45A592155A97AE7F",
+      "bytes": 346569,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_iwdg.crf"
+    },
+    {
+      "sha256": "380BC1574EECF99059F21C33759ED2DEEAC2FAE26C0BBD112004AFBCE9039523",
+      "bytes": 1704,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_iwdg.d"
+    },
+    {
+      "sha256": "1E71754DD681BB0F6B752D02F9043027734321636495B640F91CEB63FC3B1B08",
+      "bytes": 384204,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_iwdg.o"
+    },
+    {
+      "sha256": "595561704DC143B8352C3630EC6FB4C27DBC4B40E469FD041814CBE50469060B",
+      "bytes": 347762,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_pwr.crf"
+    },
+    {
+      "sha256": "C62504E44065E1CC897F3E2E865E8F745CD24D1EC6BC0DB8DCA73B6D9AC7C3B6",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_pwr.d"
+    },
+    {
+      "sha256": "6DA9EF42F038906F9C2581C979FE6D83962DD8C118B193E0376A5B7C44D33852",
+      "bytes": 388924,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_pwr.o"
+    },
+    {
+      "sha256": "20AE45EE632D0468E1491CCAADE468B9E4B0F546AA6756F5CBF8C83CC3AB8190",
+      "bytes": 353988,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_rcc.crf"
+    },
+    {
+      "sha256": "CEAF6154C526B40B03D196AF4C1C940ED46C7B14EF560E0F61BFD96C08DFFFE8",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_rcc.d"
+    },
+    {
+      "sha256": "29682260353A774C87202BABF787DBCD1B4742D1E87D218A2C317B28F6F48353",
+      "bytes": 422984,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_rcc.o"
+    },
+    {
+      "sha256": "3919C48A1E3461CD2F4D8E01962358E1AF8A11E97D5C2A4FF3F00423FFC9D498",
+      "bytes": 347762,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_rtc.crf"
+    },
+    {
+      "sha256": "7A0D80940976FE8C29928AE43A67D7A0EF1F12828AF3895B3A1C6C4266BCBC73",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_rtc.d"
+    },
+    {
+      "sha256": "21C40495DB8911B7557B408401F6E9ACE2DCE360470A5C7243918DEDEFAEECC3",
+      "bytes": 395176,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_rtc.o"
+    },
+    {
+      "sha256": "C028838D1CE6812B6EB508021A16D50BC9846079BCB64917639AF29A62D28EE0",
+      "bytes": 351024,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_sdio.crf"
+    },
+    {
+      "sha256": "6B9E5D069D56CE2D016239BC4937C634081FC1C6F858506103BBE00226BCDD29",
+      "bytes": 1704,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_sdio.d"
+    },
+    {
+      "sha256": "189B71D7D59BA53BE3BFC298DB00E3C2EAD94EB5DC9B0496CCD8DC8AEF5902D1",
+      "bytes": 417788,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_sdio.o"
+    },
+    {
+      "sha256": "56A34104C09F217DE953C5CD947CBDE3E983B072E24E9C6512B47A21DF6757CF",
+      "bytes": 350888,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_spi.crf"
+    },
+    {
+      "sha256": "141D17B74207759952A1388076647244189F3161EB0E5264FE55ACAE0A09E797",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_spi.d"
+    },
+    {
+      "sha256": "D22FA17057779BCAF702C4F1D4F95B616DA2184E51F7F86450DFD97FBC769DAD",
+      "bytes": 409852,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_spi.o"
+    },
+    {
+      "sha256": "C8AFC35511A3B74DE152A7E87BD7724E90D22A2F8A4045FF6AD699FB8895967F",
+      "bytes": 369001,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_tim.crf"
+    },
+    {
+      "sha256": "8F75256E7363F0CAAA4CE4721B61FF27889119C5D6AF3BB1E198E9BB9B4560D7",
+      "bytes": 1671,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_tim.d"
+    },
+    {
+      "sha256": "C5594874EBF4D3115F82142826879ABE07DE7FAB37B7F2CFB5678A236EF7485D",
+      "bytes": 508584,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_tim.o"
+    },
+    {
+      "sha256": "4F5A45978C046B0A2F4D87297D281F0477BDFF14887AB08F0BE4679AF1A4A57C",
+      "bytes": 352526,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_usart.crf"
+    },
+    {
+      "sha256": "9F529035FC95928D1501172316FA3AAB1F227665CA0B18EAC9E43C5BA831DBFE",
+      "bytes": 1737,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_usart.d"
+    },
+    {
+      "sha256": "B20C62A27653DD0EF972278C19BBF8F101B72CDDD1F603F6CF6C0139958665A4",
+      "bytes": 419068,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_usart.o"
+    },
+    {
+      "sha256": "F9B1A9F50015404586CEB80E1C23DFC1B6CA7170F853C0296E41DB2002CA6960",
+      "bytes": 347020,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_wwdg.crf"
+    },
+    {
+      "sha256": "5F53DF610D591572FC66E0FB8B33A3639AF3040A6359EBC33BD09730993EC486",
+      "bytes": 1704,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_wwdg.d"
+    },
+    {
+      "sha256": "5B407E1018C2A1B3C16D092DD2E4BFC09F60473784D78A0D4E717F71B7B4B6A8",
+      "bytes": 387116,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\stm32f10x_wwdg.o"
+    },
+    {
+      "sha256": "E86C8527C0AC3CDB84C60545BB318059FDDC32B483052FECBE9B332FF0118029",
+      "bytes": 348089,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\system_stm32f10x.crf"
+    },
+    {
+      "sha256": "C488E80D8859E080752B0A1B6707847906F05458E84422A3A3FBC6BE2460E77F",
+      "bytes": 1704,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\system_stm32f10x.d"
+    },
+    {
+      "sha256": "DAF37D692155644ACFC1CA829487AF04C472CD34716D35E10935BF86FDEEE6C6",
+      "bytes": 382560,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\system_stm32f10x.o"
+    },
+    {
+      "sha256": "D64B1A9D11B6E28650EFB1486E8CEABED6DF45C98F8420EF2F4DADE59F839278",
+      "bytes": 346352,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\timer.crf"
+    },
+    {
+      "sha256": "BE6C89A14AE71237206E5661C06305F73CDA83FD7A938E4A8D10267E2A9E0579",
+      "bytes": 1370,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\timer.d"
+    },
+    {
+      "sha256": "5A82C2B4AF8908AFC655E9E20B15FF5E1651E5351F181B78D60E20805A3FD4D2",
+      "bytes": 378016,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\timer.o"
+    },
+    {
+      "sha256": "027255A4F946340A79822380CB7875151C3A8A3AD00492F139DA529D82CA45B4",
+      "bytes": 353055,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\uartlink.crf"
+    },
+    {
+      "sha256": "B30AC90A82467F34FE5E444D151B2925548E704AA67DA9FC76CC9259A0984DE2",
+      "bytes": 1717,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\uartlink.d"
+    },
+    {
+      "sha256": "5D2AAF91BAC7F1DE666CA21A521AC986844CA2367F1C6E0AB7E2597D0C0E08BA",
+      "bytes": 388524,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Objects\\uartlink.o"
+    },
+    {
+      "sha256": "E93A7E36349E7810F328276A3FED56701E10536779F7527A8CCD140618A556B0",
+      "bytes": 17273,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\core_cm3.c"
+    },
+    {
+      "sha256": "DE4668AA9D314D05769DFB29F028E205B50577C6B2150FC6BCCB34BD34179BBB",
+      "bytes": 85714,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\core_cm3.h"
+    },
+    {
+      "sha256": "FE249E5EC3856FEB2596BDA8A09EED91A5B7D634ABC96FC2981C24C1260E204D",
+      "bytes": 15766,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_cl.s"
+    },
+    {
+      "sha256": "1C20BEFD815CC2707370A3FF530C0E050DB4A90D5D76A270290E3C3495F76F3C",
+      "bytes": 15692,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_hd_vl.s"
+    },
+    {
+      "sha256": "1AD6E0A965254D4CD1A6CC289011214C8D3F1468D77E9AD1F235D80792CDA2FC",
+      "bytes": 15503,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_hd.s"
+    },
+    {
+      "sha256": "AD7AFAD5352F4EBEF018C689D40FDA1834805C8A9C3F67A3826F6E8D15D2F41F",
+      "bytes": 13656,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_ld_vl.s"
+    },
+    {
+      "sha256": "D36EBAB687BE79789AC7250E1E70310AE7EA4F7DE7A6FDDC1DEDA4A134263977",
+      "bytes": 12376,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_ld.s"
+    },
+    {
+      "sha256": "4D453F0A56A416EF6F1F6FF3F3ECDD3E65C1F055B46C0BE1FDE0BCF47535498B",
+      "bytes": 14073,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_md_vl.s"
+    },
+    {
+      "sha256": "B939907B5EC14BC1465A131B024030EDE25C98C07C2EDA490AA2BBA65D3DAA9B",
+      "bytes": 12765,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_md.s"
+    },
+    {
+      "sha256": "0946BA9C61C7CF85F5669B0CE38CF393177E5E1A735666331587DCF124019A18",
+      "bytes": 15955,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\startup_stm32f10x_xl.s"
+    },
+    {
+      "sha256": "4EE722D262C1E7D7505D7DC7EEB8CCAAF67158B51EE4BC177397CD64E74E1B3A",
+      "bytes": 633941,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\stm32f10x.h"
+    },
+    {
+      "sha256": "45F52950F5FC6509920FB26D1362E8457907C2D62FA455CBE3C6CE6DAA974A76",
+      "bytes": 36557,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\system_stm32f10x.c"
+    },
+    {
+      "sha256": "919DC1F5C6BBBA74CB712E8EC7CF73F1988EAFA9438C706526FB401A2AB4672D",
+      "bytes": 2085,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\Start\\system_stm32f10x.h"
+    },
+    {
+      "sha256": "03AFAF6279EF043EFB2DBE9468A0405FD187B0C32C3F100D3E9E6ECE0BD1D64D",
+      "bytes": 838,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\System\\Delay.c"
+    },
+    {
+      "sha256": "F0BF8CBD91C797EF0E64860AE1D05DC310481FD97E72FC487401B131AF1346AD",
+      "bytes": 135,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\System\\Delay.h"
+    },
+    {
+      "sha256": "12BF57DA3B32B13CCCBC51B93203E31CA125A25B8B4C66562208710D4C333D63",
+      "bytes": 3262,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\System\\Timer.c"
+    },
+    {
+      "sha256": "1D3568C8C185478DC9DEE6FC44325AD952F6FAC9A1DDF09245B452724E1AA9B7",
+      "bytes": 74,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\System\\Timer.h"
+    },
+    {
+      "sha256": "7437162E56B24D539F30DCA80A401A15F13F200D7907C50824A8C299A2E3EB37",
+      "bytes": 693,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\tests\\run.sh"
+    },
+    {
+      "sha256": "0E8064F8E569B254935B51AF810F6E264F1DB040B2279375CE81CD8C1AF12194",
+      "bytes": 4968,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\tests\\test_autotune.c"
+    },
+    {
+      "sha256": "BC09E46F150D8D7FF4053D5281158B517811406F86263213D5096D03331CA054",
+      "bytes": 4744,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\tests\\test_live.c"
+    },
+    {
+      "sha256": "61726934601E4C19EDF3505C4032610CD44061AF283BE3EF08F51FC1D7C53383",
+      "bytes": 1201,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\tests\\test_sensor.c"
+    },
+    {
+      "sha256": "9D42C88B897BEE73A9BFAF9254A20735CE8236C504F79AD26F44EB3D8268C367",
+      "bytes": 1878,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\tests\\test_uart.c"
+    },
+    {
+      "sha256": "0C493B701E86426967856D7AE656F6A7E43DF7E90132B8D5B066F0E3A419D0FF",
+      "bytes": 506,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\tests\\stubs\\stm32f10x.h"
+    },
+    {
+      "sha256": "4F92FEDF7C56A0A601BFE9E80035A6466D1E8E0996E4C44450208F0ABEC2CB72",
+      "bytes": 14455,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\AutoTune.c"
+    },
+    {
+      "sha256": "FC8A9C5FF6A900A0ACDBE3C3EC837D7AEA6339F6ADEE2F6685E1B13AD14EF46A",
+      "bytes": 1784,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\AutoTune.h"
+    },
+    {
+      "sha256": "223E1D2363F42EAED5B90A5BCF218DB4AA45D8971727E123D78C0D8D7E27E863",
+      "bytes": 10220,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\main.c"
+    },
+    {
+      "sha256": "00D68424CB05904707E4EE57FB8012B56CCC0CD8EE604C276A78E69667052823",
+      "bytes": 9466,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\main.c.pre-bal1v4.bak"
+    },
+    {
+      "sha256": "7EB3F917C2ACBA6B7D30761C03E7F934C6F0081477BC33AE66E8D08293DA5399",
+      "bytes": 10067,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\main.c.pre-bal1v4b.bak"
+    },
+    {
+      "sha256": "BB719239072BCC2D21CF467CCBCD67B99C9F7D015DFD3937E40A2B677C0A3C9C",
+      "bytes": 2470,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\PID.c"
+    },
+    {
+      "sha256": "69F62D5592766A96FA882AA077A2D23323485F5118111FB73E57B90F8AD13B4B",
+      "bytes": 772,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\PID.h"
+    },
+    {
+      "sha256": "D5F06AFEB57A339FD877EC6BD7F75BD8A940A38108CE69ED3CB591CAA4CD0620",
+      "bytes": 3259,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\stm32f10x_conf.h"
+    },
+    {
+      "sha256": "6B6F8C33A4143F35D68B2A5FCF635439230A75CAA3A4A60907EE14AC9EF34757",
+      "bytes": 4533,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\stm32f10x_it.c"
+    },
+    {
+      "sha256": "D41E14C819D2DF2ADCA148E514A8D36290AFBF94AC8319AC9694DDE2A6E0F747",
+      "bytes": 2086,
+      "archiveRelative": "public\\firmware\\stm32-hc04\\User\\stm32f10x_it.h"
+    },
+    {
+      "sha256": "83B17BA94D6BD24BC1B432876AA7E913F3045A57801C862B4F85773D8E30DE74",
+      "bytes": 343,
+      "archiveRelative": "public\\runs\\README.md"
+    },
+    {
+      "sha256": "D42CEC11F1D9851441A967D7CBC50721726F40751DB437EC879874615CB693E3",
+      "bytes": 732,
+      "archiveRelative": "public\\runs\\live\\live-20261014-1\\events.jsonl"
+    },
+    {
+      "sha256": "4BD88942A12EB6F9B5D4340BC13569CDBD135F593558906012FCDFEB3D634931",
+      "bytes": 1016,
+      "archiveRelative": "public\\runs\\live\\live-20261014-1\\plan.json"
+    },
+    {
+      "sha256": "C5C508307292467F7E4E372A5CC1B809CEFEC583918AE744280412A5B1224F6D",
+      "bytes": 1447,
+      "archiveRelative": "public\\runs\\live\\live-20261014-1\\state.json"
+    },
+    {
+      "sha256": "7E023757752C82A4C50B67846A5DC5E33B42D5F4561803C68A0C6319A2099ACB",
+      "bytes": 751,
+      "archiveRelative": "public\\runs\\live\\live-20261014-1\\worker-baseline.log"
+    },
+    {
+      "sha256": "FBF271DB2CCB0064C80CAEDEE55A112CD736D0E4EEF8BC8919CF06E97EB85A0C",
+      "bytes": 400,
+      "archiveRelative": "public\\runs\\live\\live-20261014-1\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "FCB165A803F3B4C00D7D6E27167F347FF57A1E8BEE7D2BB052375DFC48632029",
+      "bytes": 832,
+      "archiveRelative": "public\\runs\\live\\live-20261014-1\\baseline\\run.json"
+    },
+    {
+      "sha256": "9BE51B5C9B1ECD4C3B3B330CD7C24ECDC5796AD7DB85E5043C0523BDD79DE697",
+      "bytes": 386,
+      "archiveRelative": "public\\runs\\live\\live-20261014-2\\events.jsonl"
+    },
+    {
+      "sha256": "4BD88942A12EB6F9B5D4340BC13569CDBD135F593558906012FCDFEB3D634931",
+      "bytes": 1016,
+      "archiveRelative": "public\\runs\\live\\live-20261014-2\\plan.json"
+    },
+    {
+      "sha256": "5B1BBE0CAC4190EFA2CDE44725CA4AD7A32E4239FCDBC5E41C309FC3249DD2F2",
+      "bytes": 224,
+      "archiveRelative": "public\\runs\\live\\live-20261014-2\\state.json"
+    },
+    {
+      "sha256": "999D4AFEE33E37D6651B8753B6CFC602AD59EEA416E908C398468B8AE7EB5A0A",
+      "bytes": 374,
+      "archiveRelative": "public\\runs\\live\\live-20261014-2\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "3E3ACAF672D39A666A810E2AB9852536C0F3674785316D323AD57860D9AAEB46",
+      "bytes": 930,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\events.jsonl"
+    },
+    {
+      "sha256": "489FD849BA4E943B1423437A8126C9FD43ED7436332C0AB51EDF87EB6825980B",
+      "bytes": 450,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\observations.jsonl"
+    },
+    {
+      "sha256": "D10774E975D451C28CCDBC19BABEE8AB963EB3614C528DC38D375CCC837BB96B",
+      "bytes": 1016,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\plan.json"
+    },
+    {
+      "sha256": "2ED1A52C5C0FAD39C747F57BA14C951056A3450B7A8696D99F86FD03CAE4B169",
+      "bytes": 4175,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\state.json"
+    },
+    {
+      "sha256": "A5019F37E1D7EA38331B2C11A132351CE5DD4D3A38F8C0A1161AA0EB81AF8631",
+      "bytes": 1508,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\worker-baseline.log"
+    },
+    {
+      "sha256": "25E60D4E1767CD5A97252BF0A1197073F90224D72044496B8C72518F53030667",
+      "bytes": 401,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "1DEC03540A19E06E0199BB195C75BAF7C7E636877321135DA440C37EA8AA90DF",
+      "bytes": 1113,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\baseline\\analysis-5d712fb4-7e68-4ee8-8549-09f65c94b39e.json"
+    },
+    {
+      "sha256": "97EC6AC60B16B1DDFD7DE03ED223CFB698EEB5AA62913C950CB8AEF4DC02ECCE",
+      "bytes": 19856,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "F5211468E0F872D796E27A1910F808222B2E3CDB4DE149F3F07E05D21F7CE44F",
+      "bytes": 1951,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\baseline\\run.json"
+    },
+    {
+      "sha256": "1BC0A328C84B162215F50B4FF0EB533A792822CE9E2E965A02464BB2AEBD45C4",
+      "bytes": 7979,
+      "archiveRelative": "public\\runs\\live\\live-20261014-3\\baseline\\telemetry.jsonl"
+    },
+    {
+      "sha256": "83832493870BA82213DEB2108FCD873B0C491AC9AA9AE8C7D171FCDE69A77BFF",
+      "bytes": 714,
+      "archiveRelative": "public\\runs\\live\\live-20261014-4\\events.jsonl"
+    },
+    {
+      "sha256": "5FE85EE2AD370AC12FA87403EBDEEA38C4E24DC55CDE2D8AC827B4E0C5906B3F",
+      "bytes": 1090,
+      "archiveRelative": "public\\runs\\live\\live-20261014-4\\plan.json"
+    },
+    {
+      "sha256": "B8E8C44E5A853AB00232B0CD49A6E08C41E39AA2C4EA4A1D956D52501DF8938E",
+      "bytes": 2618,
+      "archiveRelative": "public\\runs\\live\\live-20261014-4\\state.json"
+    },
+    {
+      "sha256": "88080AD48A3DD8731D4B842208DCDD144D54914EAFD1FA6F25D1C3D4A4056D03",
+      "bytes": 1447,
+      "archiveRelative": "public\\runs\\live\\live-20261014-4\\worker-baseline.log"
+    },
+    {
+      "sha256": "464718CC0B10446DD776CAFB07B0AD72C2EB3442399978D1E9A5065560377491",
+      "bytes": 401,
+      "archiveRelative": "public\\runs\\live\\live-20261014-4\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "8AD8F834A266E20F12627FC3FD1FE1201509D0826CD2D0E6E43B48E97F24C89A",
+      "bytes": 7402,
+      "archiveRelative": "public\\runs\\live\\live-20261014-4\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "460044E86E869A3FC2B0F0C42B55F7A358AF791DBE91C5AF9DCC2D27CA74F1BF",
+      "bytes": 1794,
+      "archiveRelative": "public\\runs\\live\\live-20261014-4\\baseline\\run.json"
+    },
+    {
+      "sha256": "45DAEC2E41DC2807A3AFC4FA13B01DB9D2BDDBE30DB559623A8BBB91CE564C5E",
+      "bytes": 2000,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\events.jsonl"
+    },
+    {
+      "sha256": "6C1E0CA160F410EC9D7248D9F360CAE4A7A128F9B827FC669A0C2F217CD1C98D",
+      "bytes": 3027,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\manifest.json"
+    },
+    {
+      "sha256": "C7CF24762C1F0F78A86DCFC161FBB1DD2867BA6EAED3770626993CCB97D1B0A4",
+      "bytes": 933,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\observations.jsonl"
+    },
+    {
+      "sha256": "5FE85EE2AD370AC12FA87403EBDEEA38C4E24DC55CDE2D8AC827B4E0C5906B3F",
+      "bytes": 1090,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\plan.json"
+    },
+    {
+      "sha256": "90CE885FB340A8A5F04B11F8612CAC88C06CDFCEE53A3F84D422918C41545086",
+      "bytes": 8328,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\state.json"
+    },
+    {
+      "sha256": "5C1D89E8D981FDD6C73F187730C2852CBC805B570D9E645121E689E1A75FF885",
+      "bytes": 1508,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\worker-baseline.log"
+    },
+    {
+      "sha256": "A30D3518E7C0ED151068023810B4448AF201E15190AAEC0381FBCCB93D875902",
+      "bytes": 1547,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\worker-tune.log"
+    },
+    {
+      "sha256": "CDFDF03CE90D3F2B03260B046A528EE0AC56298DA9594F8575E47E6DA920AE6C",
+      "bytes": 443,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "04C762135267E9222F7BECEFCAF60015C936DC0CB2490BFED2DB6E45CDA2E56F",
+      "bytes": 474,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\approvals\\tune.json"
+    },
+    {
+      "sha256": "9C20832CE7D6D4F6025125B855D4837DB2EF7DCB978E433261B1B139419B7262",
+      "bytes": 1103,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\baseline\\analysis-433e4d32-1e26-48e4-9ef7-65bd7a1d8bc6.json"
+    },
+    {
+      "sha256": "4CE47FE4DA8D802DE28AC2A760DC0B39A9C87A9660CDD3264A1F707560841D1B",
+      "bytes": 19846,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "E22FCD2C2D6BD6C9436DEEC9814A78F0CFB0A60AA29E03E0C55DD820DDB5514A",
+      "bytes": 1951,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\baseline\\run.json"
+    },
+    {
+      "sha256": "D6A74646895E2AA63EAE92EAF734A838642EB82BD93936DE5D5845DFC6520DB6",
+      "bytes": 8106,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\baseline\\telemetry.jsonl"
+    },
+    {
+      "sha256": "F6F8606E0926D3110E42474F44772A78151D18920A95FB14FDE808965DEA5B94",
+      "bytes": 1142,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\tune\\analysis-0e2641e4-745c-41e8-80d9-c7de3c792be2.json"
+    },
+    {
+      "sha256": "841D00BB15268908EDA4E8AA836052CD05C37EE7A74002CF103F22B0A48B3C68",
+      "bytes": 1074,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\tune\\analysis-150c30e4-772b-4184-816b-d0fc99e7a46a.json"
+    },
+    {
+      "sha256": "8FE1017829A9471CEEAC3F4EC0DABD9C767D5D5E4895F01B42F5FB4B34B740E6",
+      "bytes": 20766,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\tune\\raw.jsonl"
+    },
+    {
+      "sha256": "92485EC634E9EBC7913D674319D7E4A62196C5326CCCDEE137B67021231F0AEA",
+      "bytes": 1998,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\tune\\run.json"
+    },
+    {
+      "sha256": "AB0DA24DD3ABE65813E21123F853E4A8E6424484A65A36CABE9169DBC7525926",
+      "bytes": 8854,
+      "archiveRelative": "public\\runs\\live\\live-20261014-5\\tune\\telemetry.jsonl"
+    },
+    {
+      "sha256": "842D57300ED2AFCAF35B5405496A34FD12ADB6E795D8475FCDAE1C1125BCC6D9",
+      "bytes": 1836,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\events.jsonl"
+    },
+    {
+      "sha256": "97F939B1DA9EDE6667C9FD4469EFB4449D77E0C8F498AEC48FEA9991FABA8DFC",
+      "bytes": 881,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\observations.jsonl"
+    },
+    {
+      "sha256": "725FBB00ADA3825833FEF4DD29D16331930DF613A71C48CD6595E8F240291B05",
+      "bytes": 1174,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\plan.json"
+    },
+    {
+      "sha256": "A888053423BAE241E2C6B4B32103A0F8F13F3A80064EFC6D3F12D164CB6AE155",
+      "bytes": 6887,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\state.json"
+    },
+    {
+      "sha256": "E28B9C9552711AA8DFF0B8DE93E63A490A8C87B4B8F9056F4927879A4811EB95",
+      "bytes": 1506,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\worker-baseline.log"
+    },
+    {
+      "sha256": "AE2051DD94EAE91D07E30595F508753E32DB8D0F2F27A80AD302147F94986FBE",
+      "bytes": 1505,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\worker-tune.log"
+    },
+    {
+      "sha256": "17D004DEF3EF8F2AD763D660A8C86817C220151FBCB665AE11FD40713B976B17",
+      "bytes": 443,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "1E7D010C62DC6E9CE19F22F4E348D75DBFAFB6E1052AB4C9E733FCD44DE9C2E2",
+      "bytes": 474,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\approvals\\tune.json"
+    },
+    {
+      "sha256": "F9F8D6A6BFA231E2A846CA53B52ABAD31B4631E40E29E3D363E09F163E81464C",
+      "bytes": 1105,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\baseline\\analysis-b906e0da-69c8-4ef3-8a67-9941ff77d6bd.json"
+    },
+    {
+      "sha256": "B30D480A8B5F8CAFF716DA6A6CE1111B2337B742CD9BE7546F754B9FA43486B9",
+      "bytes": 1105,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\baseline\\analysis-c88ecfe0-f08f-49af-b1cd-9b9f271b407b.json"
+    },
+    {
+      "sha256": "7DC96632BE554E926DA36D13E8B90091291A0230200AB91AA4731B16540B0259",
+      "bytes": 19403,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "7043B00E636C144BE14B23DC39431E73C69BBE67C008EAAE19FDA05657363B71",
+      "bytes": 1949,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\baseline\\run.json"
+    },
+    {
+      "sha256": "9585523824AFDE39858F6874E0F9018A69F69552C49E0B90474A2D83BF65FAF5",
+      "bytes": 8140,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\baseline\\telemetry.jsonl"
+    },
+    {
+      "sha256": "1A376AE08715D278DB3B9120CE6B66D0078ABC672F1409F5FAD191835367C2A0",
+      "bytes": 54893,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\tune\\raw.jsonl"
+    },
+    {
+      "sha256": "6A17B30A58D6F21D9F84B859E8121F86646B9B71E359C8DAE4DDE3320E93413F",
+      "bytes": 1948,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\tune\\run.json"
+    },
+    {
+      "sha256": "5DF7B74FA8A09EAF17196D7AAB43AA11A37EFCAFEA07DBC1F6B0ACAFB85C2F97",
+      "bytes": 30736,
+      "archiveRelative": "public\\runs\\live\\live-20261014-6\\tune\\telemetry.jsonl"
+    },
+    {
+      "sha256": "4BB21C6C60FD607CB66AB1C052614BD9F6AE33FCFFF8678BCED809E962AA2609",
+      "bytes": 677,
+      "archiveRelative": "public\\runs\\live\\live-20261014-7\\events.jsonl"
+    },
+    {
+      "sha256": "D054FC70CB34627E2084835F6611CC91DC66B362CABC600CD33BA8D2EEDFF7A9",
+      "bytes": 1155,
+      "archiveRelative": "public\\runs\\live\\live-20261014-7\\plan.json"
+    },
+    {
+      "sha256": "D91390FC49EAFCC3A3373A249982F3EDF994D00F37FB18A02A0DEE064A8020ED",
+      "bytes": 1364,
+      "archiveRelative": "public\\runs\\live\\live-20261014-7\\state.json"
+    },
+    {
+      "sha256": "6B1CF9A261925A598D47CFDC278165AE12A302EFDB5DE57FAB62AAA8FFAA82DA",
+      "bytes": 335,
+      "archiveRelative": "public\\runs\\live\\live-20261014-7\\worker-baseline.log"
+    },
+    {
+      "sha256": "44124C4852ADB4D7650D7D631BF62867363BA64DBFC4D9D9C5FB680616E1D0AC",
+      "bytes": 345,
+      "archiveRelative": "public\\runs\\live\\live-20261014-7\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "F4CBA8DFFED67E6ED9B689128F6267B028540E702BCC7D260D8199F0A9F86795",
+      "bytes": 833,
+      "archiveRelative": "public\\runs\\live\\live-20261014-7\\baseline\\run.json"
+    },
+    {
+      "sha256": "C1C219A49185DD705131F4823F62BAEB37CED7749E0A201204F7390F044F5452",
+      "bytes": 1061,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\events.jsonl"
+    },
+    {
+      "sha256": "6E854A3DEBF339DC7379210FF309A4B4A8602DB86B8D6E8138D45F1CE26F5A47",
+      "bytes": 352,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\observations.jsonl"
+    },
+    {
+      "sha256": "D054FC70CB34627E2084835F6611CC91DC66B362CABC600CD33BA8D2EEDFF7A9",
+      "bytes": 1155,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\plan.json"
+    },
+    {
+      "sha256": "A87F3AC28E2EF3BA9BD65E4A874D9AE7485C235888783382092B22EEBB55A53A",
+      "bytes": 5229,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\state.json"
+    },
+    {
+      "sha256": "A2F10A6085AD483B305DAC42EBF1A1D9223FECC6ADE8D91B980DC40D0FBFA57B",
+      "bytes": 1552,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\worker-baseline.log"
+    },
+    {
+      "sha256": "43510DA1BBC996B39B2DFA15FF44A40A0C968CD64F3DAE966A86E648C7AC0135",
+      "bytes": 356,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "DC0CA088F46A18202894F2BF02A63092FC6073726A995AE9DF25E14075B3779D",
+      "bytes": 2397,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\baseline\\analysis-490076d0-a637-44b9-93a4-8581ceb39169.json"
+    },
+    {
+      "sha256": "B30DFCCE4F12EFB4B30E461868585F7B517E26C7049203729F086EFFC82E81D7",
+      "bytes": 1985,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\baseline\\analysis-c4dd9130-0176-4bcc-8486-c3d819f5b734.json"
+    },
+    {
+      "sha256": "B239FD099EFB6139EC31492A8E5E31E200B78611000CE41405ECD21B01D18967",
+      "bytes": 14470,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "DBC5E6BDE9427BC55B2BF100293A638114635E00D2569223DBE394F8687F79E4",
+      "bytes": 2003,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\baseline\\run.json"
+    },
+    {
+      "sha256": "50F38DCB7AB1FC0B190B78007D2956C16F3CF280DEEAF801C16E5269DE2BABEA",
+      "bytes": 4334,
+      "archiveRelative": "public\\runs\\live\\live-20261014-8\\baseline\\telemetry.jsonl"
+    },
+    {
+      "sha256": "DFB47D4C3398D26C82EB78267B4F3870309E3590FD72FD16DE7467D03BE18E80",
+      "bytes": 668,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\events.jsonl"
+    },
+    {
+      "sha256": "D054FC70CB34627E2084835F6611CC91DC66B362CABC600CD33BA8D2EEDFF7A9",
+      "bytes": 1155,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\plan.json"
+    },
+    {
+      "sha256": "189A0DDAB35C33382BFD7890AED5D545DD74079B19CEB0559D833968BE82D08C",
+      "bytes": 2569,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\state.json"
+    },
+    {
+      "sha256": "10738DB8782577396690243DF6FF082C273C17E4EFDDC7BFC3C5BC161BD9EFA6",
+      "bytes": 1454,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\worker-baseline.log"
+    },
+    {
+      "sha256": "CC5BBE9D81B06045B4DA73715CD3AD07D4A7D78E8880A24CD749E931E85531BB",
+      "bytes": 345,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "F46456A3663254A3DDD21C1925D34E522013CAA799556D52938776A447D7C50F",
+      "bytes": 7747,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "3F8817F1AF7C42DA62689DCB9C4DDA086EEC8F196F4D5BA6C37D349E8B0D9F08",
+      "bytes": 1801,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\baseline\\run.json"
+    },
+    {
+      "sha256": "3BF0797D317984DFB0FD7BF8125809D78619F7E36FA5256E259949F1FCB94CFB",
+      "bytes": 204,
+      "archiveRelative": "public\\runs\\live\\live-20261014-9\\baseline\\telemetry.jsonl"
+    },
+    {
+      "sha256": "4131F1F79DD847001C4E424A9C64CA53B8D8348426CFB18F005710EA0820DC66",
+      "bytes": 668,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\events.jsonl"
+    },
+    {
+      "sha256": "D054FC70CB34627E2084835F6611CC91DC66B362CABC600CD33BA8D2EEDFF7A9",
+      "bytes": 1155,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\plan.json"
+    },
+    {
+      "sha256": "C963C5FF2A35281342095F16BCEB8FEC60535891B210B6482AD19D92E4E274D3",
+      "bytes": 2572,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\state.json"
+    },
+    {
+      "sha256": "CAFE36674238324E3D37C41D23066FF72779A43B280F0B3FF293C47D6F79F13F",
+      "bytes": 1457,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\worker-baseline.log"
+    },
+    {
+      "sha256": "18FAB68E466BEBA8A694A2A8403769D92DB3E03CD7E99A3A8F729634A2F88133",
+      "bytes": 345,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "17001D89ECEABB700F932B33469C91BC833359465E7CD27749EEF7C7E3DB0A79",
+      "bytes": 7615,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "01010BAE5E3C6CD03E31E518B2E9744BF7E52B5CC3D7747A2CE08DBE1D44A770",
+      "bytes": 1804,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\baseline\\run.json"
+    },
+    {
+      "sha256": "1DFF1EA952437F02448BBA163BC2DA331DBC4C1BB62563B746DE7C620592B741",
+      "bytes": 209,
+      "archiveRelative": "public\\runs\\live\\live-20261015-1\\baseline\\telemetry.jsonl"
+    },
+    {
+      "sha256": "27F8993FE58D50A3D3537BC07405EC92A9E697B7C8E3A4F01FE4A1785F001493",
+      "bytes": 918,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\events.jsonl"
+    },
+    {
+      "sha256": "714EAA667B24BAB6E600116EF15E0D8DE95297734C436119F825CC0ACF04BA16",
+      "bytes": 351,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\observations.jsonl"
+    },
+    {
+      "sha256": "D054FC70CB34627E2084835F6611CC91DC66B362CABC600CD33BA8D2EEDFF7A9",
+      "bytes": 1155,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\plan.json"
+    },
+    {
+      "sha256": "00969E375140B41FADA0548E8532E3A6719D09AA970E9B46607F3FFA1285C5F7",
+      "bytes": 5209,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\state.json"
+    },
+    {
+      "sha256": "2AB0416E526691C638C7BC0E2FFD86F88E56EBF1FC4D1C430153F0C4E0792207",
+      "bytes": 1545,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\worker-baseline.log"
+    },
+    {
+      "sha256": "59AD27ED6504D3CB835A7216C661FB3A138FDA289E5FB14B0B208D58318F20CF",
+      "bytes": 345,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\approvals\\baseline.json"
+    },
+    {
+      "sha256": "28E8226510F12529DEFF0129AAE2BDAD077925BF023B9A893D8A51FEF26B9F07",
+      "bytes": 1983,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\baseline\\analysis-36642a1e-ed03-4020-bbb7-f9622e39e28a.json"
+    },
+    {
+      "sha256": "11E137AE3595AA9A3DACE31BCFB2694CF74DC1EBC1F5F1AC0A8C0AD8396D5FEC",
+      "bytes": 13526,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\baseline\\raw.jsonl"
+    },
+    {
+      "sha256": "2AAFEBC94FE26CC478E2572AD3F7D5F7EC1EF0155CE7E8046CBBED9750BEF576",
+      "bytes": 1996,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\baseline\\run.json"
+    },
+    {
+      "sha256": "AECE15186B2A4FC9C979AFF05D62141F65C0EC3C7DBC0EA2E5EC82A6FA250C21",
+      "bytes": 4083,
+      "archiveRelative": "public\\runs\\live\\live-20261015-2\\baseline\\telemetry.jsonl"
+    },
+    {
+      "sha256": "C12B45EEB707C4B0931F739179E64353C8937D3C31862D745A5A056335FE4577",
+      "bytes": 500,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-1\\live-config.json"
+    },
+    {
+      "sha256": "6D52AC744A35A9D28E0ADE87B8A3179CC10782762FB3A7037FE1B4F925C71C41",
+      "bytes": 397,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-1\\observation-baseline.json"
+    },
+    {
+      "sha256": "D96E32041645234EC841D91A3E6C99E3AD28E805AC3EF52E3467473192B46478",
+      "bytes": 574,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-4\\live-config.json"
+    },
+    {
+      "sha256": "59A63EBC498005B1ACE234DCB653778231D121DF371F3C86D7053A753C35B18B",
+      "bytes": 382,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-5\\observation-baseline.json"
+    },
+    {
+      "sha256": "932D7E05EA881A4FF50A5C9971F53F79C4D10A668E689617010CE61C8B820E92",
+      "bytes": 445,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-5\\observation-tune.json"
+    },
+    {
+      "sha256": "01C1C960912FB9745962F3C1B7904758AAAC6319EA5283EFF2DFA79FA0D8F967",
+      "bytes": 658,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-6\\live-config.json"
+    },
+    {
+      "sha256": "C06C2D148EA4BB80CBA861606ADAE33354B147EBD59B112C421051F291B1A33E",
+      "bytes": 364,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-6\\observation-baseline.json"
+    },
+    {
+      "sha256": "D8D75F6B55CD9B95CB7CD68080CFC5BCAE27CB9DB0E6643343AD50C1D7F0FC6A",
+      "bytes": 639,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-7\\live-config.json"
+    },
+    {
+      "sha256": "D8D75F6B55CD9B95CB7CD68080CFC5BCAE27CB9DB0E6643343AD50C1D7F0FC6A",
+      "bytes": 639,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-8\\live-config.json"
+    },
+    {
+      "sha256": "2B404CD7872C9D98A7A3D64B4EA6102184624F4665265F089B2BADFD701935D3",
+      "bytes": 307,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-8\\observation-baseline.json"
+    },
+    {
+      "sha256": "D8D75F6B55CD9B95CB7CD68080CFC5BCAE27CB9DB0E6643343AD50C1D7F0FC6A",
+      "bytes": 639,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261014-9\\live-config.json"
+    },
+    {
+      "sha256": "D8D75F6B55CD9B95CB7CD68080CFC5BCAE27CB9DB0E6643343AD50C1D7F0FC6A",
+      "bytes": 639,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261015-1\\live-config.json"
+    },
+    {
+      "sha256": "D8D75F6B55CD9B95CB7CD68080CFC5BCAE27CB9DB0E6643343AD50C1D7F0FC6A",
+      "bytes": 639,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261015-2\\live-config.json"
+    },
+    {
+      "sha256": "8CE37D484DB14D07CB15D2B4B0D893106E26DAB8DC12CA9F832D080F2CDAB7A2",
+      "bytes": 306,
+      "archiveRelative": "public\\runs\\live-inputs\\live-20261015-2\\observation-baseline.json"
+    },
+    {
+      "sha256": "5B260DF2D224D55653E049A1B97B366431F9A4797A78EA71A1B345B073CF78F4",
+      "bytes": 275,
+      "archiveRelative": "public\\state\\README.md"
+    },
+    {
+      "sha256": "8D82AA6E1EAE21CE6443D30DF00A6FD9F12F22D46FFD4B8DAEE5B5144BCC9718",
+      "bytes": 28043,
+      "archiveRelative": "public\\state\\agnes-web\\38ea5299-53b1-4f4a-819c-8aded71494d7\\initial-context.txt"
+    },
+    {
+      "sha256": "D54C5FC6C8F41C84DF450C7E4C363D7193F9BE4CBE94BC8DD5757E7AF940AA14",
+      "bytes": 1570,
+      "archiveRelative": "public\\state\\agnes-web\\38ea5299-53b1-4f4a-819c-8aded71494d7\\initial-result.jsonl"
+    },
+    {
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0,
+      "archiveRelative": "public\\state\\agnes-web\\38ea5299-53b1-4f4a-819c-8aded71494d7\\initial-stderr.log"
+    },
+    {
+      "sha256": "F370D5AEFC67B1EE102FB561510AD4FAED86BDA36056B352879FD10B22CB57CE",
+      "bytes": 705,
+      "archiveRelative": "public\\state\\agnes-web\\38ea5299-53b1-4f4a-819c-8aded71494d7\\launch.json"
+    },
+    {
+      "sha256": "99395C0D8440AF7764D58ACF9BBF3A1E74E203FE5FDE595104206E5E1B16744E",
+      "bytes": 23,
+      "archiveRelative": "public\\state\\agnes-web\\38ea5299-53b1-4f4a-819c-8aded71494d7\\web.log"
+    },
+    {
+      "sha256": "8D82AA6E1EAE21CE6443D30DF00A6FD9F12F22D46FFD4B8DAEE5B5144BCC9718",
+      "bytes": 28043,
+      "archiveRelative": "public\\state\\agnes-web\\6b066974-9ea3-4870-ad75-7694ff2b7858\\initial-context.txt"
+    },
+    {
+      "sha256": "00BA787A4E2B50528BA18529B5C99D9F4A66199D4548AA712F2AF20694D7DA03",
+      "bytes": 1598,
+      "archiveRelative": "public\\state\\agnes-web\\6b066974-9ea3-4870-ad75-7694ff2b7858\\initial-result.jsonl"
+    },
+    {
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0,
+      "archiveRelative": "public\\state\\agnes-web\\6b066974-9ea3-4870-ad75-7694ff2b7858\\initial-stderr.log"
+    },
+    {
+      "sha256": "DC602F85ADF90266445023014BB2BF201554E5161C14629609A0E92EF228F43F",
+      "bytes": 895,
+      "archiveRelative": "public\\state\\agnes-web\\6b066974-9ea3-4870-ad75-7694ff2b7858\\launch.json"
+    },
+    {
+      "sha256": "8D82AA6E1EAE21CE6443D30DF00A6FD9F12F22D46FFD4B8DAEE5B5144BCC9718",
+      "bytes": 28043,
+      "archiveRelative": "public\\state\\agnes-web\\9e671858-0707-4a9c-9368-9b2ddc77e171\\initial-context.txt"
+    },
+    {
+      "sha256": "F307CDF9AF33065A999B0477DBAF0B811EBB0CC433591EC2DE8E94C9A2B47771",
+      "bytes": 2283,
+      "archiveRelative": "public\\state\\agnes-web\\9e671858-0707-4a9c-9368-9b2ddc77e171\\initial-result.jsonl"
+    },
+    {
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0,
+      "archiveRelative": "public\\state\\agnes-web\\9e671858-0707-4a9c-9368-9b2ddc77e171\\initial-stderr.log"
+    },
+    {
+      "sha256": "5F38589878ED8CEB5857091911D7FB73B6F63FED88BCF5403B67467764A80B2B",
+      "bytes": 937,
+      "archiveRelative": "public\\state\\agnes-web\\9e671858-0707-4a9c-9368-9b2ddc77e171\\launch.json"
+    },
+    {
+      "sha256": "6E4D4C65C6C4D78534C9D62538597A31B70D4A891B5BC38BAF482D8C4C36AD75",
+      "bytes": 4099,
+      "archiveRelative": "public\\test\\agent-launcher.test.js"
+    },
+    {
+      "sha256": "94322F6BB3FD49A665D0AB59FA03783AC691AF8C7282E40C3495B3EA3B2614E7",
+      "bytes": 7059,
+      "archiveRelative": "public\\test\\agnes-web-launch.test.js"
+    },
+    {
+      "sha256": "BE9D1D048E050CF6C04915FA4A3F8D68BAD8D421DDDC14175D43EDA1924ABEA9",
+      "bytes": 10773,
+      "archiveRelative": "public\\test\\bridge.test.js"
+    },
+    {
+      "sha256": "9DD841A3C2B9DD73EE8CE00C3768908F6875289EB4733F0082172FEEFA0107F8",
+      "bytes": 3818,
+      "archiveRelative": "public\\test\\cli-index.test.js"
+    },
+    {
+      "sha256": "0139028D1E3AF0EC9824EF4CBBDB3BD0A35D90B81301DC043F339DFB9DF26B23",
+      "bytes": 2771,
+      "archiveRelative": "public\\test\\diagnostics.test.js"
+    },
+    {
+      "sha256": "05D74B1C56F3D95BF8C0EDBF59A37B6A8BA6E9D9E973C450BD0F6D717FF99013",
+      "bytes": 4901,
+      "archiveRelative": "public\\test\\live-cli.test.js"
+    },
+    {
+      "sha256": "DD925998E72DAEDF7B1EE168FB43D24FC18125E5884D2B14D3AA622AF9CA1801",
+      "bytes": 1798,
+      "archiveRelative": "public\\test\\live-evidence.test.js"
+    },
+    {
+      "sha256": "A8C0F79ABCDD90C8E51934D4706D713437476D56476A807B5E42BAF5C7E27825",
+      "bytes": 2765,
+      "archiveRelative": "public\\test\\live-metrics.test.js"
+    },
+    {
+      "sha256": "9BC83155A1359E875ABBD7C160DE466DC2A783D471B5DCA2A3403888DA0B9B08",
+      "bytes": 3258,
+      "archiveRelative": "public\\test\\live-policy.test.js"
+    },
+    {
+      "sha256": "284458885467FE7C0DDD5B5008BBCCEAA42939078914D08B48E6CA64FC07800D",
+      "bytes": 1000,
+      "archiveRelative": "public\\test\\live-readback.test.js"
+    },
+    {
+      "sha256": "240400AF2C32160F814BA6025FF00CA70DEA88B9EE72F125263CCCDB8E1222B3",
+      "bytes": 1603,
+      "archiveRelative": "public\\test\\live-transport.test.js"
+    },
+    {
+      "sha256": "6F19B59B265ABBE098BF05F5DE8A90A6E7C7B6EDDB3B1A2406737E30002C1BB4",
+      "bytes": 11983,
+      "archiveRelative": "public\\test\\live-worker.test.js"
+    },
+    {
+      "sha256": "6CEDD9A25DC5C85ADB68C932872CB35AF04DE8DE5D098921DF80AB5A6C59A7AD",
+      "bytes": 29956,
+      "archiveRelative": "public\\test\\serial-backend.test.js"
+    },
+    {
+      "sha256": "8DD7E7EEF24AC89994CBE00FAFF5B6BC7A8B1D476EC9C48BABFB46B7003C7C8F",
+      "bytes": 2016,
+      "archiveRelative": "public\\test\\serial-inspect.test.js"
+    },
+    {
+      "sha256": "A8965F2B76B07CA5202B36D93CCDD4A839D3E85D7133DB65973A897AF3108AC8",
+      "bytes": 2287,
+      "archiveRelative": "public\\test\\sim-controller.test.js"
+    },
+    {
+      "sha256": "C8DFBF3997EEBA49ECF81A8E0914AEAC474D6117DE16F18495EBB6E12AB66D08",
+      "bytes": 4619,
+      "archiveRelative": "public\\test\\sim-pressure.test.js"
+    },
+    {
+      "sha256": "185C3307CD39A05D46DACA9FC3C0BAB8B7C8FCF1FCE6643ABD3BDB4C61D46C68",
+      "bytes": 1758,
+      "archiveRelative": "public\\test\\sim-timing.test.js"
+    },
+    {
+      "sha256": "A5B356AD5024F7EAEB6BF7562FFA6F9898253B8D34C1085714BF2A5A2D696868",
+      "bytes": 1946,
+      "archiveRelative": "public\\test\\store-last-good.test.js"
+    },
+    {
+      "sha256": "5F4A915B1A68F7B8726C3CFCE79C3C666EBC984D820984CF99C4783E0612A1A3",
+      "bytes": 4874,
+      "archiveRelative": "public\\tools\\audit-sessions.js"
+    },
+    {
+      "sha256": "242468E898151DF4A45D8D29FC689509157F49D3C2C736B22943A52867A2B549",
+      "bytes": 3027,
+      "archiveRelative": "public\\tools\\diagnose.js"
+    },
+    {
+      "sha256": "B66898E433F7A1DA6E3951DF0BE55514698A6C3C48E47EF1EC3E86C13FA2AD9A",
+      "bytes": 1578,
+      "archiveRelative": "public\\tools\\historical-runtime.js"
+    },
+    {
+      "sha256": "5CA4DDBAB0128E0A80DED82B45E4BF8F4B15EE889B4702DCB38548A7B577DE5C",
+      "bytes": 8640,
+      "archiveRelative": "public\\tools\\launch-agnes-web.mjs"
+    },
+    {
+      "sha256": "1EDC3B105A42AD5C58A7E4B59A34D85C3A38DDC96ACE825C2C9398585AC73549",
+      "bytes": 1172,
+      "archiveRelative": "public\\tools\\make_sample_csv.js"
+    },
+    {
+      "sha256": "4E20CE1785115C8F539E93EDFDFE272B2D8BCBA8683969903670DF4427D2CD76",
+      "bytes": 58305,
+      "archiveRelative": "public\\tools\\plot-evidence.js"
+    },
+    {
+      "sha256": "7395EC1F71D2AF25018CE19B87F8D847249709E071F14A10D460F5123A7BFA42",
+      "bytes": 2288,
+      "archiveRelative": "public\\tools\\probe-stage-d2.js"
+    },
+    {
+      "sha256": "5A2EAD05FC483283F60E395EB15152A3EE9C923916D36493C5BA695B8F1550E8",
+      "bytes": 4392,
+      "archiveRelative": "public\\tools\\scan.js"
+    },
+    {
+      "sha256": "ED10855AC77C0C96784DDC8FCBC3561E784390148F460486DBCF452F5158BB0A",
+      "bytes": 2673,
+      "archiveRelative": "public\\tools\\start-live-agnes.ps1"
+    },
+    {
+      "sha256": "6C16E1191391220E55B915071225707EA66405B95A6CE096F7C7CFB48CC50186",
+      "bytes": 6134,
+      "archiveRelative": "public\\tools\\verify-campaign.js"
+    },
+    {
+      "sha256": "E82B9C83E44FBBCC0FE297B69CCDA61B8D9C8AB6ADA2BC3E24E2F866D3AD37F6",
+      "bytes": 9411,
+      "archiveRelative": "public\\tools\\verify-evidence-figures.js"
+    },
+    {
+      "sha256": "7174D75697BB071CB164590D80DDC4179E5F32439FBDBC601D82DF4BF6D3A4A0",
+      "bytes": 3166,
+      "archiveRelative": "public\\tools\\verify-history.js"
+    }
+  ],
+  "reason": "用户停止实车路线并转为纯仿真"
+}

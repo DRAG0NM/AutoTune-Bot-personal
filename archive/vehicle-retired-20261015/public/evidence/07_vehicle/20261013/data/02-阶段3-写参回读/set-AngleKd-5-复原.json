@@ -1,0 +1,18 @@
+{
+  "_source": "转录：2026-10-13 会话中 node bridge/cli.js set AngleKd 5 --port COM4 --baud 9600 --json 的原始输出",
+  "_note": "把 AngleKd 改回出厂原值 5，收尾核对见 data/01-阶段1-只读读回/inspect-阶段3收尾.json",
+  "output": {
+    "hostStatus": "complete",
+    "set": { "AngleKd": 5 },
+    "parameterAcks": { "AngleKd": { "status": "acknowledged", "acknowledgement": "OK,AngleKd" } },
+    "firmwareReadback": {
+      "version": "1.0.0",
+      "initialStatus": { "tick": 211501, "running": false, "owner": 2, "fault": 0, "leftPWM": 0, "rightPWM": 0, "ready": true },
+      "parameters": { "AngleKd": 5 },
+      "finalStatus": { "tick": 212036, "running": false, "owner": 2, "fault": 0, "leftPWM": 0, "rightPWM": 0, "ready": true }
+    },
+    "stopAcknowledgement": "acknowledged",
+    "deviceState": "unknown"
+  },
+  "_derived": { "deviceTickSpanMs": 535, "formula": "212036 - 211501" }
+}

@@ -1,0 +1,17 @@
+✔ strict CLI rejects ambiguous flags, relative campaign and phase traversal before any transport (1.7091ms)
+✔ current observations cannot cross phases or certify the future; final anomalies cannot be erased (82.3793ms)
+✔ status marks old running snapshots unknown instead of claiming current remaining time (12.4037ms)
+✔ plan/status and a missing-approval start never load or open a serial driver (24.1614ms)
+✔ two phase worker/IPC chain exports both starts and refuses an update without time for its window (38071.9778ms)
+✔ live adjustment confirms actual application tick and fresh next-segment analysis (11189.7034ms)
+✔ independent no-frame monitor stops a silent device and blocks balance eligibility (1307.1284ms)
+✔ confirmed rejected candidate keeps prior controller running; unknown ACK stops despite actual device update (13970.8935ms)
+✔ operator interrupt during stopped parameter preparation prevents any later Start (338.5993ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65111.1972

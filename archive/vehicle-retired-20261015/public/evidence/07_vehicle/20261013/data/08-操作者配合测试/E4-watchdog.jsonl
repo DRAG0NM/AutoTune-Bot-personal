@@ -1,0 +1,1 @@
+{"ts":"2026-10-13T07:25:35.672Z","label":"E4-watchdog-priority","sub":"watchdog","port":"COM4","baud":9600,"verdict":"stopped","heartbeatRunMs":400,"faultFrame":"S,161081,1,2,0,61,61,1","faultCode":0,"stopLatencyMs":-2330,"finalStatus":"S,165979,0,2,1,0,0,1","telemetryCount":31,"deviceState":"unknown"}

@@ -1,0 +1,25 @@
+{
+  "mode": "read-only-diagnostic",
+  "port": "COM4",
+  "openDeadlineMs": 12000,
+  "transmitted": [
+    "[read,Version]",
+    "[read,Status]"
+  ],
+  "startSent": false,
+  "openMs": 941,
+  "version": {
+    "name": "AutoTune-HC04",
+    "version": "1.1.0"
+  },
+  "status": {
+    "tick": 488277,
+    "running": false,
+    "owner": 0,
+    "fault": 0,
+    "leftPWM": 0,
+    "rightPWM": 0,
+    "ready": true
+  },
+  "closed": true
+}

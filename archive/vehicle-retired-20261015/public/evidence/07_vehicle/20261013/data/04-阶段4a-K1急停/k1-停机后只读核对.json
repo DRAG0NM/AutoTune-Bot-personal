@@ -1,0 +1,25 @@
+{
+  "_source": "转录：2026-10-13 会话中按 K1 之后立刻执行的只读读回 node bridge/cli.js inspect --port COM4 --baud 9600 --json",
+  "_note": "独立佐证 K1 的停机结果：fault=6（AT_KEY）且 PWM 归零，参数仍为出厂原值（K1 不会改参数）",
+  "output": {
+    "hostStatus": "complete",
+    "version": "1.0.0",
+    "status": {
+      "tick": 180588,
+      "running": false,
+      "owner": 2,
+      "fault": 6,
+      "leftPWM": 0,
+      "rightPWM": 0,
+      "ready": true
+    },
+    "parameters": {
+      "AngleKp": 5, "AngleKi": 0.1, "AngleKd": 5,
+      "SpeedKp": 2, "SpeedKi": 0.05, "SpeedKd": 0,
+      "TurnKp": 4, "TurnKi": 3, "TurnKd": 0, "Offset": 3
+    },
+    "deviceState": "unknown",
+    "verification": "firmware-reported"
+  },
+  "_note2": "这次读回是与 probe-k1.js 那次被中断的尝试之后、启动前做的，用于确认车处于可启动的冷状态（fault=0）"
+}

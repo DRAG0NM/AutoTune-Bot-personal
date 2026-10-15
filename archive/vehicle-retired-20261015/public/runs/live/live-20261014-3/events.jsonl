@@ -1,0 +1,7 @@
+{"at":"2026-10-14T14:15:05.233Z","type":"planned","planHash":"f6a7a9bccbeabfcb8e6e9eec5fc3eec31cf7d955063a5fdb4e22229d509d3ae3"}
+{"at":"2026-10-14T14:15:13.854Z","type":"approved","phase":"baseline","nonce":"072fef49-c92f-41be-83e1-f13d10bb95f4","messageRef":"AGH-user-msg-10","quote":"同意第一次基线启动，8秒，从-2.3度开始，保护人员到位，断电保护可触达"}
+{"at":"2026-10-14T14:15:16.038Z","type":"start-intent","phase":"baseline","nonce":"072fef49-c92f-41be-83e1-f13d10bb95f4"}
+{"at":"2026-10-14T14:15:22.377Z","type":"started","phase":"baseline","startTick":632225}
+{"at":"2026-10-14T14:15:30.201Z","type":"stopped","phase":"baseline","normalStop":true,"reason":"deadline","safetyReasons":[]}
+{"at":"2026-10-14T14:19:09.729Z","type":"observation","phase":"baseline"}
+{"at":"2026-10-14T14:19:12.436Z","type":"analysis","phase":"baseline","id":"5d712fb4-7e68-4ee8-8549-09f65c94b39e","eligible":true}

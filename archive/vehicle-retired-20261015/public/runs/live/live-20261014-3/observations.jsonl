@@ -1,0 +1,1 @@
+{"phase":"baseline","quote":"电机通电时轻微前后移动保持平衡，断电后电机停转自然会倒下来；正常离开并在2s内脱离，运行中无辅助，仅停机后失去动力自然倾倒，停止前无接触，无人工中止","releasedWithin2s":true,"midwayTouch":false,"obstacleContact":false,"recontactBeforeStop":false,"operatorAbort":false,"recordedAt":"2026-10-14T14:19:09.728Z","source":"operator-report","postHoc":true}

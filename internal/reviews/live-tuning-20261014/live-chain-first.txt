@@ -1,0 +1,31 @@
+✔ strict CLI rejects ambiguous flags, relative campaign and phase traversal before any transport (0.6372ms)
+✔ plan/status and a missing-approval start never load or open a serial driver (16.577ms)
+✖ two phase real worker/IPC chain: normal baseline, autonomous analyze reference, one applied adjustment and final export (15288.0186ms)
+✔ independent no-frame monitor stops a silent device and blocks balance eligibility (1051.4573ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16416.6333
+
+✖ failing tests:
+
+test at test\live-worker.test.js:47:1
+✖ two phase real worker/IPC chain: normal baseline, autonomous analyze reference, one applied adjustment and final export (15288.0186ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/Stranger_things/hacksong/autotune-public/test/live-worker.test.js:57:31)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

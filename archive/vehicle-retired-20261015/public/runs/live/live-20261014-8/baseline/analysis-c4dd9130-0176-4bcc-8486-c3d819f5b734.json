@@ -1,0 +1,64 @@
+{
+  "id": "c4dd9130-0176-4bcc-8486-c3d819f5b734",
+  "createdAt": 1792022345739,
+  "phase": "baseline",
+  "sequence": 0,
+  "eligible": false,
+  "decisionEligible": false,
+  "reasons": [
+    "missing-explicit-release-observation",
+    "incomplete-fixed-3000ms-window",
+    "run-did-not-stop-normally"
+  ],
+  "samples": 23,
+  "tickFrom": 188420,
+  "tickTo": 190620,
+  "sampleHostEndMs": 13716.9631,
+  "windowSelection": "first-fixed-3000ms",
+  "observationCoverage": "final-run",
+  "metrics": null,
+  "balancePoint": {
+    "identified": false,
+    "angleMeanProxy": null,
+    "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+  },
+  "evidence": "operator-reported-release-with-conservative-bound",
+  "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+  "gains": {
+    "AngleKp": 5,
+    "AngleKd": 5
+  },
+  "planHash": "abc60c50f63d6a2a972936675b8f177c7eced5f0b9bf3ff6e181f43c5d53d13e",
+  "segments": [
+    {
+      "id": "986d7ba5-5e1a-435c-abc0-f1782459354b",
+      "createdAt": 1792022345741,
+      "phase": "baseline",
+      "sequence": 0,
+      "eligible": false,
+      "decisionEligible": false,
+      "reasons": [
+        "missing-explicit-release-observation",
+        "incomplete-fixed-3000ms-window"
+      ],
+      "samples": 23,
+      "tickFrom": 188420,
+      "tickTo": 190620,
+      "sampleHostEndMs": 13716.9631,
+      "windowSelection": "first-fixed-3000ms",
+      "observationCoverage": "final-run",
+      "metrics": null,
+      "balancePoint": {
+        "identified": false,
+        "angleMeanProxy": null,
+        "reason": "姿态均值与轮速仅为线索；缺少独立物理平衡点测量，不自动修改AngleCalibration"
+      },
+      "evidence": "operator-reported-release-with-conservative-bound",
+      "comparison": "同次连续参数段，仅探索；不等同独立重启验证",
+      "gains": {
+        "AngleKp": 5,
+        "AngleKd": 5
+      }
+    }
+  ]
+}

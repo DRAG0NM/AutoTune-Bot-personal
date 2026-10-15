@@ -1,0 +1,274 @@
+{
+  "runId": "8f15d66b-474b-473c-9874-a742550e75de",
+  "ts": "2026-10-15T00:48:24.160Z",
+  "backend": "sim",
+  "gains": {
+    "AngleKp": 4,
+    "AngleKi": 0,
+    "AngleKd": 8
+  },
+  "target": 0,
+  "durationMs": 3000,
+  "csv": "run_2026-10-15T00-48-24-156Z_b987e8e3_sim.csv",
+  "csvHash": "cd05bb20249114f099b7b316303971c4f5cb04a63bbf0d35d4440bc5d56f1a52",
+  "campaign": "tool-demo-1792025303262",
+  "decision": {
+    "reason": "固定演示：冻结已测最优，运行预声明验证",
+    "parent": "cf643080-c5c4-4d4e-9095-2c3e25ba9d02",
+    "purpose": "robustness"
+  },
+  "experimentPlan": {
+    "campaign": "tool-demo-1792025303262",
+    "objective": "regulation",
+    "maxSearch": 3,
+    "gainRanges": {
+      "AngleKp": [
+        0,
+        20
+      ],
+      "AngleKi": [
+        0,
+        5
+      ],
+      "AngleKd": [
+        0,
+        20
+      ]
+    },
+    "search": {
+      "durationMs": 3000,
+      "target": 0,
+      "x0": 3,
+      "seed": 20261008,
+      "disturbance": null,
+      "simProfile": {
+        "actuatorLagMs": 0,
+        "deadZoneOutput": 0,
+        "measurementDelayMs": 0,
+        "noise": 0.05,
+        "controlScale": 1,
+        "dampingScale": 1
+      },
+      "simController": {
+        "name": "baseline",
+        "derivativeFilterMs": null
+      }
+    },
+    "validation": [
+      {
+        "durationMs": 3000,
+        "target": 0,
+        "x0": 3,
+        "seed": 20261009,
+        "disturbance": null,
+        "simProfile": {
+          "actuatorLagMs": 0,
+          "deadZoneOutput": 0,
+          "measurementDelayMs": 0,
+          "noise": 0.05,
+          "controlScale": 1,
+          "dampingScale": 1
+        },
+        "simController": {
+          "name": "baseline",
+          "derivativeFilterMs": null
+        }
+      },
+      {
+        "durationMs": 3000,
+        "target": 0,
+        "x0": -3,
+        "seed": 20261008,
+        "disturbance": null,
+        "simProfile": {
+          "actuatorLagMs": 0,
+          "deadZoneOutput": 0,
+          "measurementDelayMs": 0,
+          "noise": 0.05,
+          "controlScale": 1,
+          "dampingScale": 1
+        },
+        "simController": {
+          "name": "baseline",
+          "derivativeFilterMs": null
+        }
+      },
+      {
+        "durationMs": 3000,
+        "target": 0,
+        "x0": 3,
+        "seed": 20261008,
+        "disturbance": 10,
+        "simProfile": {
+          "actuatorLagMs": 0,
+          "deadZoneOutput": 0,
+          "measurementDelayMs": 0,
+          "noise": 0.05,
+          "controlScale": 1,
+          "dampingScale": 1
+        },
+        "simController": {
+          "name": "baseline",
+          "derivativeFilterMs": null
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "version": "2.3",
+    "metrics": {
+      "settleBand": 0.02,
+      "tolFloor": 0.1,
+      "ssWindow": 0.3,
+      "headWindow": 0.05,
+      "fallLimitDeg": 50,
+      "minSamples": 20,
+      "settleHoldMs": 300
+    },
+    "weights": {
+      "overshoot": 0.4,
+      "settling": 0.3,
+      "ssErr": 0.2,
+      "energy": 0.1
+    }
+  },
+  "sourceHash": "ead2c9a523c4ffa6ab01b57780475abfa8293586c60926469cdea33d7057f57b",
+  "meta": {
+    "backend": "sim",
+    "durationMs": 3000,
+    "target": 0,
+    "configSource": "bridge.example.json",
+    "sim": {
+      "modelVersion": "sim-timing-2",
+      "controllerVersion": "sim-controller-1",
+      "controller": {
+        "name": "baseline",
+        "derivativeFilterMs": null
+      },
+      "controllerStats": {
+        "controlSteps": 300,
+        "saturatedSteps": 0,
+        "integralSuppressedSteps": 0,
+        "maxAbsIntegral": 0,
+        "saturatedFraction": 0,
+        "integralSuppressedFraction": 0
+      },
+      "controlDtMs": 10,
+      "sampleMs": 50,
+      "simProfile": {
+        "actuatorLagMs": 0,
+        "deadZoneOutput": 0,
+        "measurementDelayMs": 0,
+        "noise": 0.05,
+        "controlScale": 1,
+        "dampingScale": 1
+      },
+      "timeSemantics": "state-at-t; output held on [t,t+dt); terminal output held from prior interval",
+      "x0": -3,
+      "seed": 20261008,
+      "disturbance": null,
+      "disturbanceEvent": null,
+      "termination": {
+        "reason": "duration",
+        "atMs": 3000
+      }
+    }
+  },
+  "wallMs": 11,
+  "metrics": {
+    "ok": true,
+    "fail": false,
+    "converged": true,
+    "n": 61,
+    "dtMs": 50,
+    "target": 0,
+    "y0": -2.913,
+    "step": 2.913,
+    "ss": 0.0011,
+    "overshoot": 0.0216,
+    "settlingMs": 900,
+    "ssErr": 0.0011,
+    "osc": 0,
+    "energy": 42,
+    "peakAbs": 3,
+    "j": 0.1526,
+    "jContributions": {
+      "overshoot": 0.01730175077239959,
+      "settling": 0.135,
+      "ssErr": 0.00007588487180877013,
+      "energy": 0.00020944814999999993
+    },
+    "dominantCostTerm": "settling",
+    "jWeights": {
+      "overshoot": 0.4,
+      "settling": 0.3,
+      "ssErr": 0.2,
+      "energy": 0.1
+    },
+    "jNorm": {
+      "overshoot": 0.5,
+      "settlingMs": 2000,
+      "energy": 20000
+    },
+    "tol": 0.1,
+    "settleHoldMs": 300
+  },
+  "diagnostics": {
+    "version": "1.0",
+    "method": "left-end zero-order hold",
+    "quality": {
+      "samples": 61,
+      "startMs": 0,
+      "endMs": 3000,
+      "spanMs": 3000,
+      "minGapMs": 50,
+      "maxGapMs": 50,
+      "meanGapMs": 50
+    },
+    "error": {
+      "iaeDegSec": 1.3539500000000007,
+      "iseDeg2Sec": 2.7538728500000014
+    },
+    "tail": {
+      "startMs": 2100,
+      "endMs": 3000,
+      "meanErrorDeg": 0.0010555555555555555,
+      "meanAbsErrorDeg": 0.0022777777777777774,
+      "rmsErrorDeg": 0.0027988092706244436,
+      "rmsOutput": 0.25661254840712683
+    },
+    "output": {
+      "limit": 100,
+      "observedPeakAbs": 12.1,
+      "observedSaturatedSamples": 0,
+      "observedSaturatedFraction": 0,
+      "energyOutputSquaredSec": 41.88962999999998,
+      "totalVariation": 21.81
+    },
+    "integral": {
+      "available": true,
+      "maxAbs": 0,
+      "first": 0,
+      "last": 0,
+      "observedLimitSamples": 0,
+      "unit": "degree per control-step sum",
+      "limit": 1000
+    },
+    "disturbance": null,
+    "limitations": [
+      "稀疏遥测不能排除采样之间的饱和或高频抖动",
+      "积分限幅状态不能单独证明或排除windup",
+      "恢复仅描述有限观测窗口，不代表永久稳定",
+      "整轮J与反向过冲不等于施扰后的偏差峰值",
+      "输出能量代理不等于电功率，派生轮速不等于真实运动"
+    ]
+  },
+  "decisionEligible": true,
+  "artifacts": {
+    "response": "artifacts/8f15d66b-474b-473c-9874-a742550e75de/response.svg",
+    "control": "artifacts/8f15d66b-474b-473c-9874-a742550e75de/control.svg",
+    "phase": "artifacts/8f15d66b-474b-473c-9874-a742550e75de/phase.svg",
+    "report": "artifacts/8f15d66b-474b-473c-9874-a742550e75de/report.html",
+    "record": "artifacts/8f15d66b-474b-473c-9874-a742550e75de/record.json"
+  }
+}

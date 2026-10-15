@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import {sourceIdentity} from '../../../../autotune-public/bridge/lib/live-store.js';
+const publicRoot='D:/Stranger_things/hacksong/autotune-public',privateRoot='D:/Stranger_things/hacksong/autotune-personal/development/live-tuning';
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex').toUpperCase();
+const pairs=[['agent.md','agent.md'],['.agh/skills/pid-live-tuning/SKILL.md','AGNES-SKILL.md'],['configs/live.example.json','live.example.json'],['docs/live-tuning-design.md','DESIGN.md'],['docs/live-agent-hardening.md','HARDENING.md'],['firmware/stm32-hc04/AutoTune-HC04-live111.hex','firmware/AutoTune-HC04-live111.hex']].map(([pub,priv])=>{const hash=sha(publicRoot+'/'+pub);assert.equal(hash,sha(privateRoot+'/'+priv));return {public:pub,private:priv,sha256:hash};});
+const log=readFileSync(new URL('npm-test-final-2.txt',import.meta.url),'utf8');assert.match(log,/tests 134/);assert.match(log,/pass 134/);assert.match(log,/fail 0/);
+assert(!existsSync(publicRoot+'/state/live-owner.lock'));
+const files=['bridge/live-cli.js','bridge/live-worker.js','bridge/lib/live-policy.js','bridge/lib/live-store.js','bridge/lib/live-metrics.js','bridge/lib/device-readback.js','agent.md','.agh/skills/pid-live-tuning/SKILL.md','tools/start-live-agnes.ps1','firmware/stm32-hc04/User/AutoTune.h','test/live-cli.test.js','test/live-policy.test.js','test/live-metrics.test.js','test/live-worker.test.js','test/live-evidence.test.js','firmware/stm32-hc04/tests/test_live.c'].map(path=>({path,sha256:sha(publicRoot+'/'+path)}));
+const result={at:new Date().toISOString(),sourceHash:sourceIdentity(),node:{tests:134,pass:134,fail:0,log:'npm-test-final-2.txt'},c:{groups:5,exitCode:0,evidence:'c-check-record.md'},firmware:JSON.parse(readFileSync(new URL('hex-check.json',import.meta.url))),synced:pairs,files,realHardwareOpened:false,flashed:false,realMotorStarted:false,modelInvoked:false};
+writeFileSync(new URL('verification.json',import.meta.url),JSON.stringify(result,null,2));console.log(JSON.stringify({sourceHash:result.sourceHash,synced:pairs.length,node:result.node,flashed:false}));

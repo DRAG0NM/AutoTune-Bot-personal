@@ -1,0 +1,24 @@
+{
+  "_source": "转录：2026-10-13 阶段 3 收尾核对，node bridge/cli.js inspect --port COM4 --baud 9600 --json",
+  "_note": "证明写参测试后十项参数已恢复原值、电机停、无故障；owner=2 表示控制权停在 COM4（Stop 认领不会自动释放）",
+  "output": {
+    "hostStatus": "complete",
+    "version": "1.0.0",
+    "status": {
+      "tick": 221379,
+      "running": false,
+      "owner": 2,
+      "fault": 0,
+      "leftPWM": 0,
+      "rightPWM": 0,
+      "ready": true
+    },
+    "parameters": {
+      "AngleKp": 5, "AngleKi": 0.1, "AngleKd": 5,
+      "SpeedKp": 2, "SpeedKi": 0.05, "SpeedKd": 0,
+      "TurnKp": 4, "TurnKi": 3, "TurnKd": 0, "Offset": 3
+    },
+    "deviceState": "unknown",
+    "verification": "firmware-reported"
+  }
+}

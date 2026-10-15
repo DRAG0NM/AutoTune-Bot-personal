@@ -1,0 +1,1 @@
+{"v":"agnes-cli-result/v1","sessionId":"cedae5af-2686-4e75-bddb-f9079834f642","reason":"completed","exitCode":0,"lastSeq":100,"credits":{"used":0,"source":"estimated"},"text":"我这次需要调用 `node bridge/cli.js selftest --json`（项目 Skill 要求的自检第一步）。\n\n刚才这次 shell 调用被你拒绝了，所以没有继续执行。请允许我运行自检命令；或者如果你希望我用其他方式继续，请明确说。自检通过后我才会创建 `agnes-sim-acceptance` 开头的唯一 campaign、冻结 plan，并跑基线 5/0.1/5。"}
