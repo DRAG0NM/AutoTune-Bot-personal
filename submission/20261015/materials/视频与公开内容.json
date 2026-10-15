@@ -1,6 +1,50 @@
 {
-  "video": {"mainUrl":null,"backupUrl":null,"accessCode":null,"durationSeconds":294.88725,"localFileName":"演示视频.mp4","localFileBytes":236652067,"localFileSha256":"8C7936F850BAB230366A970C1EA1DE3870AD88163368D3591FA18D0D0F952623"},
-  "publicContent": {"platform":"GitHub","url":"https://github.com/DRAG0NM/AutoTune-Bot","publishedAt":null,"screenshot":null},
-  "diagnosticsExport": {"fileName":"AGH诊断导出-原始.zip","sha256":"B29975DF95E97180BCA78A36EC4345847BF6E679B64C23B440F57F7EF6C4FC5C","preservedWithoutExtraction":true},
-  "note": "桌面演示视频已核得时长4分54.887秒，符合3–5分钟要求；正式材料只提交视频链接，不把236MB本地视频塞入ZIP。AGH自带诊断导出ZIP以原文件完整纳入材料，未解压或提取。GitHub仓库由负责人指定为项目证明链接并计划提交后公开；核验时仍为私有，公开日期与页面截图待公开后补充。"
+  "video": {
+    "mainUrl": "https://www.bilibili.com/video/BV1FkJ66vE9Z/",
+    "backupUrl": null,
+    "accessCode": null,
+    "durationSeconds": 294.88725,
+    "localFileName": "演示视频.mp4",
+    "localFileBytes": 236652067,
+    "localFileSha256": "8C7936F850BAB230366A970C1EA1DE3870AD88163368D3591FA18D0D0F952623",
+    "publishedAt": "2026-10-15T09:48:58+08:00",
+    "contentReviewedByOwner": true
+  },
+  "publicContent": {
+    "platform": "GitHub",
+    "url": "https://github.com/DRAG0NM/AutoTune-Bot",
+    "publishedAt": "2026-10-15",
+    "screenshot": null,
+    "publicationDateBasis": "负责人确认仓库已公开；2026-10-15匿名访问核验为Public，非精确变更时间",
+    "screenshotNote": "负责人因提交时间紧明确要求跳过截图，未附，不标为已完成。",
+    "additionalPublication": {
+      "platform": "Bilibili",
+      "url": "https://www.bilibili.com/video/BV1FkJ66vE9Z/",
+      "publishedAt": "2026-10-15T09:48:58+08:00"
+    }
+  },
+  "diagnosticsExport": {
+    "fileName": "agh-diagnostics-cedae5af-20261015-015121.zip",
+    "bytes": 111455,
+    "sha256": "052C31514A23B3F17824789FC51DFAB0D1EF6C057FF689D18857616F3EC5E82C",
+    "preservedWithoutExtraction": true,
+    "role": "GitHub展示会话官方诊断导出（文件名标识cedae5af）"
+  },
+  "note": "主视频链接已补齐，负责人已审核视频；本地视频时长294.887秒，符合3–5分钟。GitHub已公开并经匿名访问核实，视频页面显示2026-10-15 09:48:58发布。两份AGH官方诊断ZIP原样纳入，不解压、不自行提取。按负责人要求跳过公开页面截图，故此项仍列未附；官网表单上传和最终提交由负责人完成。",
+  "diagnosticsExports": [
+    {
+      "fileName": "agh-diagnostics-cedae5af-20261015-015121.zip",
+      "bytes": 111455,
+      "sha256": "052C31514A23B3F17824789FC51DFAB0D1EF6C057FF689D18857616F3EC5E82C",
+      "preservedWithoutExtraction": true,
+      "role": "GitHub展示会话官方诊断导出（文件名标识cedae5af）"
+    },
+    {
+      "fileName": "AGH诊断导出-原始.zip",
+      "bytes": 126411,
+      "sha256": "B29975DF95E97180BCA78A36EC4345847BF6E679B64C23B440F57F7EF6C4FC5C",
+      "preservedWithoutExtraction": true,
+      "role": "此前保存的官方诊断原始导出，作为补充一并保留"
+    }
+  ]
 }
