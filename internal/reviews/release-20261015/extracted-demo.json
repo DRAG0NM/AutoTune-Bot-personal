@@ -1,12 +1,12 @@
 {
   "kind": "deterministic-tool-demo-not-AI",
   "schema": "pendulum-campaign-report/1",
-  "campaign": "tool-demo-1792031076039",
+  "campaign": "tool-demo-1792031633750",
   "total": 6,
   "failed": 0,
   "converged": 4,
   "best": {
-    "runId": "c2c4d3fb-59b1-4671-bcbf-3a4f8eeadb26",
+    "runId": "86202a8b-1ab0-42ba-a1df-c04d2ee1456c",
     "gains": {
       "AngleKp": 4,
       "AngleKi": 0,
@@ -53,11 +53,11 @@
   },
   "sourceHash": "ead2c9a523c4ffa6ab01b57780475abfa8293586c60926469cdea33d7057f57b",
   "files": {
-    "metricsCsv": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-eu0q24hn\\fresh-demo\\reports\\tool-demo-1792031076039\\metrics.csv",
-    "historySvg": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-eu0q24hn\\fresh-demo\\reports\\tool-demo-1792031076039\\objective-history.svg",
-    "gainsSvg": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-eu0q24hn\\fresh-demo\\reports\\tool-demo-1792031076039\\pid-history.svg",
-    "html": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-eu0q24hn\\fresh-demo\\reports\\tool-demo-1792031076039\\report.html",
-    "json": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-eu0q24hn\\fresh-demo\\reports\\tool-demo-1792031076039\\summary.json"
+    "metricsCsv": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-enyd73nf\\fresh-demo\\reports\\tool-demo-1792031633750\\metrics.csv",
+    "historySvg": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-enyd73nf\\fresh-demo\\reports\\tool-demo-1792031633750\\objective-history.svg",
+    "gainsSvg": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-enyd73nf\\fresh-demo\\reports\\tool-demo-1792031633750\\pid-history.svg",
+    "html": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-enyd73nf\\fresh-demo\\reports\\tool-demo-1792031633750\\report.html",
+    "json": "C:\\Users\\21224\\AppData\\Local\\Temp\\autotune-release-enyd73nf\\fresh-demo\\reports\\tool-demo-1792031633750\\summary.json"
   },
   "modelEvidence": "记录证明工具执行；AI自主决策还需真实AGNES会话",
   "scope": "已测同工况search候选的最优，非全局最优；验证轮不参与冠军排序",
