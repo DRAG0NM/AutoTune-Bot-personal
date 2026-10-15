@@ -4,6 +4,8 @@
   "teamName": "我没赶上组",
   "captain": "张志成",
   "members": [{"name":"张志成","role":"单人参赛负责人"}],
-  "declarationConfirmed": false,
-  "confirmationNote": "报名信息由负责人提供；分工和独立完成声明需负责人核实确认，不代签。"
+  "declarationConfirmed": true,
+  "declarationConfirmedAt": "2026-10-15",
+  "confirmationMethod": "负责人在Codex对话中明确确认",
+  "confirmationNote": "负责人已明确确认成员分工及独立完成声明。"
 }

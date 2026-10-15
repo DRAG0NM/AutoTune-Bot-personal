@@ -1,5 +1,6 @@
 {
-  "video": {"mainUrl":null,"backupUrl":null,"accessCode":null,"durationSeconds":null},
-  "publicContent": {"platform":null,"url":null,"publishedAt":null,"screenshot":null},
-  "note": "视频须3–5分钟、评审期间可访问且不要求登录个人账号；当前均未填写，不能按已完成提交。公开视频可同时准备为真实公开项目内容的证明。"
+  "video": {"mainUrl":null,"backupUrl":null,"accessCode":null,"durationSeconds":294.88725,"localFileName":"演示视频.mp4","localFileBytes":236652067,"localFileSha256":"8C7936F850BAB230366A970C1EA1DE3870AD88163368D3591FA18D0D0F952623"},
+  "publicContent": {"platform":"GitHub","url":"https://github.com/DRAG0NM/AutoTune-Bot","publishedAt":null,"screenshot":null},
+  "diagnosticsExport": {"fileName":"AGH诊断导出-原始.zip","sha256":"B29975DF95E97180BCA78A36EC4345847BF6E679B64C23B440F57F7EF6C4FC5C","preservedWithoutExtraction":true},
+  "note": "桌面演示视频已核得时长4分54.887秒，符合3–5分钟要求；正式材料只提交视频链接，不把236MB本地视频塞入ZIP。AGH自带诊断导出ZIP以原文件完整纳入材料，未解压或提取。GitHub仓库由负责人指定为项目证明链接并计划提交后公开；核验时仍为私有，公开日期与页面截图待公开后补充。"
 }
