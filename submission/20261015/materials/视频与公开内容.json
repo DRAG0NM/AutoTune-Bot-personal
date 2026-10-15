@@ -11,16 +11,27 @@
     "contentReviewedByOwner": true
   },
   "publicContent": {
-    "platform": "GitHub",
-    "url": "https://github.com/DRAG0NM/AutoTune-Bot",
-    "publishedAt": "2026-10-15",
-    "screenshot": null,
-    "publicationDateBasis": "负责人确认仓库已公开；2026-10-15匿名访问核验为Public，非精确变更时间",
-    "screenshotNote": "负责人因提交时间紧明确要求跳过截图，未附，不标为已完成。",
+    "platform": "Bilibili",
+    "url": "https://www.bilibili.com/video/BV1FkJ66vE9Z/",
+    "publishedAt": "2026-10-15T09:48:58+08:00",
+    "screenshot": "Bilibili项目演示视频公开截图.png",
+    "publicationDateBasis": "Bilibili视频页面显示发布时间；截图保留页面标题、时间和地址栏",
+    "screenshots": [
+      {
+        "fileName": "Bilibili项目演示视频公开截图.png",
+        "purpose": "视频公开页面、标题与发布时间"
+      },
+      {
+        "fileName": "Github公开页面截图.png",
+        "purpose": "GitHub仓库地址及Public状态"
+      }
+    ],
     "additionalPublication": {
-      "platform": "Bilibili",
-      "url": "https://www.bilibili.com/video/BV1FkJ66vE9Z/",
-      "publishedAt": "2026-10-15T09:48:58+08:00"
+      "platform": "GitHub",
+      "url": "https://github.com/DRAG0NM/AutoTune-Bot",
+      "publishedAt": "2026-10-15",
+      "publicationDateBasis": "负责人确认仓库已公开；2026-10-15匿名访问核验为Public，非精确变更时间",
+      "screenshot": "Github公开页面截图.png"
     }
   },
   "diagnosticsExport": {
@@ -30,7 +41,7 @@
     "preservedWithoutExtraction": true,
     "role": "GitHub展示会话官方诊断导出（文件名标识cedae5af）"
   },
-  "note": "主视频链接已补齐，负责人已审核视频；本地视频时长294.887秒，符合3–5分钟。GitHub已公开并经匿名访问核实，视频页面显示2026-10-15 09:48:58发布。两份AGH官方诊断ZIP原样纳入，不解压、不自行提取。按负责人要求跳过公开页面截图，故此项仍列未附；官网表单上传和最终提交由负责人完成。",
+  "note": "主视频链接已补齐，负责人已审核视频；本地视频时长294.887秒，符合3–5分钟。Bilibili公开页显示2026-10-15 09:48:58发布，截图记录标题、时间和地址栏；GitHub公开页截图记录仓库地址和Public状态。两份AGH官方诊断ZIP原样纳入，不解压、不自行提取。官网表单上传和最终提交由负责人完成。",
   "diagnosticsExports": [
     {
       "fileName": "agh-diagnostics-cedae5af-20261015-015121.zip",

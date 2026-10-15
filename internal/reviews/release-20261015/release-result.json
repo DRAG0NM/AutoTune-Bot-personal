@@ -1,12 +1,10 @@
 {
   "zip": "D:\\Stranger_things\\hacksong\\交付\\本科生组-U281-我没赶上组-张志成.zip",
-  "bytes": 2591404,
-  "sha256": "d2c4ade05fd722cb7d03e2ddf58a13d2f1129c6e0cc5b1e6e6e97025b7d53337",
-  "fileCount": 377,
+  "bytes": 4673352,
+  "sha256": "d1a80c657ba1e5820c1ae920bc7bb282b3d1cae50ced0311366a19fe5c153ef3",
+  "fileCount": 379,
   "sourceCommit": "2729e11fece6a65a219a5c85d9309906314d1bc3",
-  "status": "PENDING_HUMAN_MATERIALS",
-  "pending": [
-    "公开项目内容的平台/链接/发布日期/截图"
-  ],
+  "status": "MATERIALS_COMPLETE_NOT_UPLOADED",
+  "pending": [],
   "extractedChecks": "tests/selftest/submission/history/demo passed; no node_modules or private repo required"
 }
